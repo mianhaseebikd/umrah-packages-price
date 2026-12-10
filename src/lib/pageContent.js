@@ -2,7 +2,7 @@ export const UMRAH_HOME_CONTENT_HTML = `
 <p>Choosing an Umrah package from Pakistan is easier when you compare package style, duration, departure city and hotel distance in one place. On this page you can shortlist economy, family, couple, group, Ramadan and seasonal options, then open a category page for clearer inclusions and starting prices. The goal is simple: keep worship first, while making comfort and budget decisions transparent before you pay any deposit.</p>
 <p>Most Pakistani pilgrims begin with leave days and family needs. A 7 or 10 day plan suits short leave, while 14 to 21 day options give more rest between Makkah and Madinah. Families usually check quad or triple sharing, couples prefer double rooms, and elders benefit from nearer hotels even when the package costs more. Package style does not change Umrah validity — rituals do — but style does change walking effort, privacy and seasonal airfare.</p>
 <h2>How to use this Umrah packages page</h2>
-<p>Start with the comparison table and package type cards, then open a linked category such as <a href="/umrah/category/family">Family Umrah packages</a> or <a href="/umrah/category/couple">Couple Umrah packages</a>. After that, check month cards if your travel date is fixed, and review hotel distance guidance before requesting a quote. If hotel comfort is your first filter, browse our <a href="/hotels">Umrah hotels in Makkah and Madinah</a> and match a stay to your package style.</p>
+<p>Start with the comparison table and package type cards, then open a linked category such as <a href="/family-umrah-package">Family Umrah packages</a> or <a href="/couple-umrah-package">Couple Umrah packages</a>. After that, check month cards if your travel date is fixed, and review hotel distance guidance before requesting a quote. If hotel comfort is your first filter, browse our <a href="/hotels">Umrah hotels in Makkah and Madinah</a> and match a stay to your package style.</p>
 <ul>
   <li>Confirm Makkah and Madinah night split</li>
   <li>Check whether return airfare is included for your city</li>
@@ -23,7 +23,7 @@ export const HOTELS_HOME_CONTENT_HTML = `
   <li>Open hotel detail pages for distance notes and FAQs</li>
   <li>Request a quote with hotel names written clearly</li>
 </ul>
-<p>Peak seasons such as Ramadan and December school holidays require earlier booking for near-Haram and near-Nabawi properties. If dates are flexible, compare a nearer hotel against a value hotel with a reliable shuttle. You can also review focused lists like <a href="/hotels/category/5-star">5 star Umrah hotels</a> or <a href="/hotels/category/makkah">Makkah hotels</a> before sending an enquiry.</p>
+<p>Peak seasons such as Ramadan and December school holidays require earlier booking for near-Haram and near-Nabawi properties. If dates are flexible, compare a nearer hotel against a value hotel with a reliable shuttle. You can also review focused lists like <a href="/5-star-umrah-hotels">5 star Umrah hotels</a> or <a href="/makkah-umrah-hotels">Makkah hotels</a> before sending an enquiry.</p>
 <p>Use this page as your hotel shortlist hub, then confirm package inclusions in writing: night split, room type, transport and whether flights are included for Karachi, Lahore, Islamabad or another departure city. A clean hotel decision makes the rest of Umrah planning faster and less stressful.</p>
 <blockquote><p>Distance and room type decide real comfort. Compare hotels first, then match them to a transparent Umrah package quote.</p></blockquote>
 `;

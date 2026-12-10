@@ -21,7 +21,7 @@ export default function CityPackages() {
           {CITY_PACKAGES.map((item) => (
             <Link
               key={item.id}
-              href={`/umrah/city/${item.id}`}
+              href={`/${item.id}-umrah-package`}
               prefetch={false}
               className="group overflow-hidden rounded-2xl bg-white shadow-[0_2px_12px_rgba(20,45,78,0.1)] transition-shadow duration-200 hover:shadow-[0_6px_20px_rgba(20,45,78,0.14)]"
             >

@@ -13,8 +13,13 @@ import {
 export async function runSeed({ reset = false } = {}) {
   await connectDB();
 
-  const email = (process.env.ADMIN_EMAIL || "admin@umrahpackageprice.pk").toLowerCase();
-  const password = process.env.ADMIN_PASSWORD || "Admin@12345";
+  const email = String(process.env.ADMIN_EMAIL || "")
+    .trim()
+    .toLowerCase();
+  const password = String(process.env.ADMIN_PASSWORD || "");
+  if (!email || !password) {
+    throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set to seed admin");
+  }
   const passwordHash = await bcrypt.hash(password, 10);
 
   await AdminUser.findOneAndUpdate(

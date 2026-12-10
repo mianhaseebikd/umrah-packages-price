@@ -1,11 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageContent from "@/components/ui/PageContent";
-import ContactFaq from "@/components/home/ContactFaq";
+import GuideFaqs from "@/components/guides/GuideFaqs";
 import { CONTACT_CONTENT_HTML } from "@/lib/pageContent";
+import { CONTACT_FAQS } from "@/lib/homeFaqs";
 import { SITE } from "@/lib/constants";
+
+const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
+  loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
+});
 
 export const metadata = {
   title: "Contact Us | UmrahPackagePrice.pk",
@@ -87,8 +93,8 @@ export default function ContactPage() {
       </section>
 
       <PageContent html={CONTACT_CONTENT_HTML} className="bg-[#F3F8FB]" />
-
-      <ContactFaq />
+      <GuideFaqs faqs={CONTACT_FAQS} />
+      <UmrahInquiry />
     </>
   );
 }

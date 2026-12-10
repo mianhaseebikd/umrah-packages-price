@@ -26,19 +26,19 @@ const MONTH_SLUGS = {
 
 function resolveSearchHref({ city, month, packageType }) {
   if (city) {
-    return `/umrah/city/${String(city).toLowerCase()}`;
+    return `/${String(city).toLowerCase()}-umrah-package`;
   }
 
   const monthKey = String(month || "").slice(-2);
   if (MONTH_SLUGS[monthKey]) {
-    return `/umrah/month/${MONTH_SLUGS[monthKey]}`;
+    return `/${MONTH_SLUGS[monthKey]}-umrah-package`;
   }
 
   if (/5|luxury|premium/i.test(packageType || "")) {
-    return "/umrah/category/5-star";
+    return "/5-star-umrah-package";
   }
   if (/economy|standard/i.test(packageType || "")) {
-    return "/umrah/category/3-star";
+    return "/3-star-umrah-package";
   }
 
   return "/umrah";

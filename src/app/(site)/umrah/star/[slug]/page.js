@@ -1,24 +1,11 @@
-import { notFound } from "next/navigation";
-import UmrahCategoryPage from "@/components/umrah/UmrahCategoryPage";
-import { STAR_CATEGORIES, getStarCategory } from "@/lib/umrahCategories";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getStarCategory, getStyleCategory } from "@/lib/umrahCategories";
 
-export function generateStaticParams() {
-  return STAR_CATEGORIES.map((item) => ({ slug: item.slug }));
-}
+export const instant = false;
 
-export async function generateMetadata({ params }) {
+export default async function LegacyStarRedirect({ params }) {
   const { slug } = await params;
-  const category = getStarCategory(slug);
-  if (!category) return { title: "Star Umrah | UmrahPackagePrice.pk" };
-  return {
-    title: `${category.heroTitle} | UmrahPackagePrice.pk`,
-    description: category.description,
-  };
-}
-
-export default async function StarUmrahPage({ params }) {
-  const { slug } = await params;
-  const category = getStarCategory(slug);
-  if (!category) notFound();
-  return <UmrahCategoryPage category={category} />;
+  const category = getStyleCategory(slug) || getStarCategory(slug);
+  if (!category?.href) notFound();
+  permanentRedirect(category.href);
 }

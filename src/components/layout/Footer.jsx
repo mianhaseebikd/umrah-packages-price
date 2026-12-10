@@ -12,10 +12,10 @@ import Container from "@/components/ui/Container";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 
 const SUPPORT_LINKS = [
-  { label: "7 Days Umrah", href: "/umrah/duration/7-days" },
-  { label: "City packages", href: "/umrah/city/karachi" },
+  { label: "7 Days Umrah", href: "/7-days-umrah-package" },
+  { label: "City packages", href: "/karachi-umrah-package" },
   { label: "Hotels", href: "/hotels" },
-  { label: "5-Star packages", href: "/umrah/category/5-star" },
+  { label: "5-Star packages", href: "/5-star-umrah-package" },
   { label: "About us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -196,7 +196,7 @@ export default function Footer() {
                   Lahore, Pakistan
                 </p>
                 <Link
-                  href="/umrah"
+                  href="#umrah-inquiry"
                   className="mt-2 inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-teal px-5 text-sm font-semibold text-white transition-colors hover:bg-teal-hover hover:text-white"
                 >
                   {SITE.ctaLabel}

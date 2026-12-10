@@ -1,20 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
-import { MapPin, MessageCircle, Star } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import Container from "@/components/ui/Container";
 import UmrahCategoryWhy from "@/components/umrah/UmrahCategoryWhy";
 import UmrahCategoryContent from "@/components/umrah/UmrahCategoryContent";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahInquiry from "@/components/umrah/UmrahInquiry";
-import { SITE } from "@/lib/constants";
 
 export default function HotelDetailPage({ hotel }) {
-  const waNumber = SITE.phone.replace(/[^\d]/g, "");
-  const waHref = `https://wa.me/${waNumber || "923000000000"}?text=${encodeURIComponent(
-    `Assalamualaikum, I want details for hotel: ${hotel.name}`,
-  )}`;
-
   return (
     <>
       <section className="relative w-full px-5 pt-1">
@@ -53,23 +46,6 @@ export default function HotelDetailPage({ hotel }) {
                   {hotel.city}
                 </span>
               </div>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="#inquiry"
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-teal px-6 text-sm font-semibold text-white transition-colors hover:bg-teal-hover hover:text-white"
-                >
-                  Request Quote
-                </Link>
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-                >
-                  <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
-                  WhatsApp
-                </a>
-              </div>
             </div>
           </Container>
         </div>
@@ -90,13 +66,11 @@ export default function HotelDetailPage({ hotel }) {
         </Container>
       </section>
 
-      <UmrahCategoryWhy category={hotel} />
       <UmrahCategoryContent category={hotel} />
+      <UmrahCategoryWhy category={hotel} />
       <UmrahCta />
       <GuideFaqs faqs={hotel.faqs || []} />
-      <div id="inquiry">
-        <UmrahInquiry />
-      </div>
+      <UmrahInquiry />
     </>
   );
 }

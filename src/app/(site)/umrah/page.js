@@ -30,8 +30,8 @@ export default function UmrahPage() {
       <UmrahMonths />
       <UmrahPlusCity />
       <HowItWorks id="how-to-choose" />
-      <UmrahChooseGuide />
       <PageContent html={UMRAH_HOME_CONTENT_HTML} />
+      <UmrahChooseGuide />
       <UmrahCta />
       <UmrahFaqs />
       <UmrahInquiry />

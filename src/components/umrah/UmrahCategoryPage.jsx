@@ -11,8 +11,8 @@ export default function UmrahCategoryPage({ category }) {
     <>
       <UmrahCategoryHero category={category} />
       <UmrahCategoryPackages category={category} />
-      <UmrahCategoryWhy category={category} />
       <UmrahCategoryContent category={category} />
+      <UmrahCategoryWhy category={category} />
       <UmrahCta />
       <GuideFaqs faqs={category.faqs || []} />
       <UmrahInquiry />

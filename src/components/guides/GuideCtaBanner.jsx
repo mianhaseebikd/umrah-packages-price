@@ -46,7 +46,7 @@ export default function GuideCtaBanner() {
               </div>
 
               <Link
-                href="/umrah"
+                href="#umrah-inquiry"
                 className="relative z-20 inline-flex h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-teal px-6 text-sm font-bold text-white transition-colors hover:bg-teal-hover hover:text-white lg:self-center"
               >
                 Book Now

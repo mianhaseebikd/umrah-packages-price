@@ -10,7 +10,7 @@ function DurationCard({ item }) {
 
   return (
     <Link
-      href={`/umrah/duration/${item.id}`}
+      href={`/${item.days}-days-umrah-package`}
       prefetch={false}
       className="card-shadow card-shadow-lift group relative block h-[168px] overflow-hidden rounded-[18px] bg-white font-sans text-navy hover:text-navy"
     >

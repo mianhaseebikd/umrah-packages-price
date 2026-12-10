@@ -1,24 +1,11 @@
-import { notFound } from "next/navigation";
-import UmrahCategoryPage from "@/components/umrah/UmrahCategoryPage";
-import { CITY_CATEGORIES, getCityCategory } from "@/lib/umrahCategories";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getCityCategory } from "@/lib/umrahCategories";
 
-export function generateStaticParams() {
-  return CITY_CATEGORIES.map((item) => ({ slug: item.slug }));
-}
+export const instant = false;
 
-export async function generateMetadata({ params }) {
+export default async function LegacyCityRedirect({ params }) {
   const { slug } = await params;
   const category = getCityCategory(slug);
-  if (!category) return { title: "City Umrah | UmrahPackagePrice.pk" };
-  return {
-    title: `${category.heroTitle} | UmrahPackagePrice.pk`,
-    description: category.description,
-  };
-}
-
-export default async function CityUmrahPage({ params }) {
-  const { slug } = await params;
-  const category = getCityCategory(slug);
-  if (!category) notFound();
-  return <UmrahCategoryPage category={category} />;
+  if (!category?.href) notFound();
+  permanentRedirect(category.href);
 }

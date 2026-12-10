@@ -163,8 +163,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -209,8 +209,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -255,8 +255,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -301,8 +301,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -347,8 +347,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -393,8 +393,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -439,8 +439,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -485,8 +485,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -531,8 +531,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -577,8 +577,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -623,8 +623,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -669,8 +669,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -715,8 +715,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>
@@ -761,8 +761,8 @@ export const GUIDE_ARTICLES = {
     <p>Shortlist your month and departure city, then open package detail pages and enquire with passenger count.</p>
     <ul>
       <li>Browse <a href="/umrah">Umrah package types</a></li>
-      <li>Compare <a href="/umrah/duration/7-days">7 Days Umrah</a> options</li>
-      <li>Review <a href="/umrah/category/5-star">5-star</a> vs economy comfort</li>
+      <li>Compare <a href="/7-days-umrah-package">7 Days Umrah</a> options</li>
+      <li>Review <a href="/5-star-umrah-package">5-star</a> vs economy comfort</li>
     </ul>
   </div>
 </div>

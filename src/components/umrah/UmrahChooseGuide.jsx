@@ -36,7 +36,7 @@ export default function UmrahChooseGuide() {
             <p>
               If you are travelling in Ramadan or December, expect higher demand
               and earlier booking. Shortlist{" "}
-              <Link href="/umrah/category/family">family</Link> or{" "}
+              <Link href="/family-umrah-package">family</Link> or{" "}
               <Link href="/hotels">hotel distance</Link> first when elders are
               travelling, then compare inclusions line by line.
             </p>

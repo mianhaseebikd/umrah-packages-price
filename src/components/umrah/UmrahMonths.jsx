@@ -26,7 +26,7 @@ export default function UmrahMonths() {
             return (
               <Link
                 key={item.value}
-                href={`/umrah/month/${item.label.toLowerCase()}`}
+                href={`/${item.label.toLowerCase()}-umrah-package`}
                 prefetch={false}
                 className="card-shadow card-shadow-lift group grid grid-cols-[78px_1fr] items-center gap-3 rounded-[15px] bg-white p-3 text-navy hover:text-navy"
               >

@@ -2,12 +2,21 @@
 
 import { useState } from "react";
 import Container from "@/components/ui/Container";
-import { PACKAGE_TYPES } from "@/lib/constants";
+import Select from "@/components/ui/Select";
+import {
+  INQUIRY_DURATIONS,
+  PACKAGE_TYPES,
+} from "@/lib/constants";
 
 const fieldClass =
   "w-full border-0 border-b border-border bg-transparent px-0 py-2.5 text-sm text-navy outline-none transition-colors placeholder:text-muted/70 focus:border-teal";
 
 const labelClass = "mb-1.5 block text-[12px] font-medium text-muted";
+
+const passengerOptions = Array.from({ length: 12 }, (_, i) => ({
+  label: String(i + 1),
+  value: String(i + 1),
+}));
 
 export default function UmrahInquiry() {
   const [submitted, setSubmitted] = useState(false);
@@ -26,6 +35,7 @@ export default function UmrahInquiry() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    if (!form.duration || !form.packageType || !form.passengers) return;
     setSubmitted(true);
   }
 
@@ -80,55 +90,44 @@ export default function UmrahInquiry() {
               />
             </label>
 
-            <label className="block">
+            <div className="block">
               <span className={labelClass}>Duration of Umrah *</span>
-              <input
-                required
-                type="text"
+              <Select
                 name="duration"
-                placeholder="Enter Umrah Duration"
+                required
+                tone="light"
+                placeholder="Select Duration"
+                options={INQUIRY_DURATIONS}
                 value={form.duration}
-                onChange={(e) => updateField("duration", e.target.value)}
-                className={fieldClass}
+                onChange={(value) => updateField("duration", value)}
               />
-            </label>
+            </div>
 
-            <label className="block">
+            <div className="block">
               <span className={labelClass}>Package Type *</span>
-              <select
-                required
+              <Select
                 name="packageType"
-                value={form.packageType}
-                onChange={(e) => updateField("packageType", e.target.value)}
-                className={`${fieldClass} appearance-none pr-6`}
-              >
-                <option value="" disabled>
-                  Select Package Type
-                </option>
-                {PACKAGE_TYPES.map((type) => (
-                  <option key={type.value} value={type.value}>
-                    {type.label}
-                  </option>
-                ))}
-                <option value="5-Star">5 Star</option>
-                <option value="Ramadan">Ramadan</option>
-                <option value="December">December</option>
-              </select>
-            </label>
-
-            <label className="block">
-              <span className={labelClass}>Number of Passengers *</span>
-              <input
                 required
-                type="number"
-                min="1"
-                name="passengers"
-                placeholder="Enter Number of Passengers"
-                value={form.passengers}
-                onChange={(e) => updateField("passengers", e.target.value)}
-                className={fieldClass}
+                tone="light"
+                placeholder="Select Package Type"
+                options={PACKAGE_TYPES}
+                value={form.packageType}
+                onChange={(value) => updateField("packageType", value)}
               />
-            </label>
+            </div>
+
+            <div className="block">
+              <span className={labelClass}>Number of Passengers *</span>
+              <Select
+                name="passengers"
+                required
+                tone="light"
+                placeholder="Select Passengers"
+                options={passengerOptions}
+                value={form.passengers}
+                onChange={(value) => updateField("passengers", value)}
+              />
+            </div>
           </div>
 
           <div>

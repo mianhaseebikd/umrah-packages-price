@@ -1,7 +1,7 @@
 export const COMPARE_ROWS = [
   {
     name: "Economy",
-    href: "/umrah/category/economy",
+    href: "/economy-umrah-package",
     bestFor: "Budget-conscious pilgrims",
     duration: "7–21 days",
     price: "PKR 249,000",
@@ -9,7 +9,7 @@ export const COMPARE_ROWS = [
   },
   {
     name: "5-Star",
-    href: "/umrah/category/5-star",
+    href: "/5-star-umrah-package",
     bestFor: "Premium hotels and shorter walks",
     duration: "7–21 days",
     price: "PKR 485,000",
@@ -17,7 +17,7 @@ export const COMPARE_ROWS = [
   },
   {
     name: "Family",
-    href: "/umrah/category/family",
+    href: "/family-umrah-package",
     bestFor: "Families needing suitable rooms",
     duration: "7–15 days",
     price: "PKR 269,000",
@@ -25,7 +25,7 @@ export const COMPARE_ROWS = [
   },
   {
     name: "Couple",
-    href: "/umrah/category/couple",
+    href: "/couple-umrah-package",
     bestFor: "Private double-room travel",
     duration: "7–15 days",
     price: "PKR 329,000",
@@ -33,7 +33,7 @@ export const COMPARE_ROWS = [
   },
   {
     name: "Group",
-    href: "/umrah/category/group",
+    href: "/group-umrah-package",
     bestFor: "Shared departures and guided support",
     duration: "10–21 days",
     price: "PKR 259,000",
@@ -41,7 +41,7 @@ export const COMPARE_ROWS = [
   },
   {
     name: "Ramadan",
-    href: "/umrah/category/ramadan",
+    href: "/ramadan-umrah-package",
     bestFor: "First, middle or last Ashra travel",
     duration: "10 days",
     price: "PKR 399,000",
@@ -59,7 +59,7 @@ export const UMRAH_PACKAGES = [
     price: "249,000",
     priceNote: "Starting price per person",
     image: "/images/packages/makkah-2.jpg",
-    href: "/umrah/category/economy",
+    href: "/economy-umrah-package",
   },
   {
     id: "five-star",
@@ -70,7 +70,7 @@ export const UMRAH_PACKAGES = [
     price: "485,000",
     priceNote: "Starting price per person",
     image: "/images/packages/hotel-1.jpg",
-    href: "/umrah/category/5-star",
+    href: "/5-star-umrah-package",
   },
   {
     id: "family",
@@ -81,7 +81,7 @@ export const UMRAH_PACKAGES = [
     price: "269,000",
     priceNote: "Starting price per person",
     image: "/images/packages/madinah-1.jpg",
-    href: "/umrah/category/family",
+    href: "/family-umrah-package",
   },
   {
     id: "couple",
@@ -92,7 +92,7 @@ export const UMRAH_PACKAGES = [
     price: "329,000",
     priceNote: "Starting price per person",
     image: "/images/packages/pkg-4.jpg",
-    href: "/umrah/category/couple",
+    href: "/couple-umrah-package",
   },
   {
     id: "group",
@@ -103,7 +103,7 @@ export const UMRAH_PACKAGES = [
     price: "259,000",
     priceNote: "Starting price per person",
     image: "/images/packages/pkg-7.jpg",
-    href: "/umrah/category/group",
+    href: "/group-umrah-package",
   },
   {
     id: "customized",
@@ -114,7 +114,7 @@ export const UMRAH_PACKAGES = [
     price: "Quote",
     priceNote: "Within 24 hours",
     image: "/images/packages/pkg-8.jpg",
-    href: "/umrah/category/customized",
+    href: "/customized-umrah-package",
   },
   {
     id: "ramadan",
@@ -125,7 +125,7 @@ export const UMRAH_PACKAGES = [
     price: "399,000",
     priceNote: "Starting price per person",
     image: "/images/packages/makkah-1.jpg",
-    href: "/umrah/category/ramadan",
+    href: "/ramadan-umrah-package",
   },
   {
     id: "december",
@@ -136,7 +136,7 @@ export const UMRAH_PACKAGES = [
     price: "289,000",
     priceNote: "Starting price per person",
     image: "/images/packages/hotel-2.jpg",
-    href: "/umrah/category/december",
+    href: "/december-umrah-package",
   },
 ];
 

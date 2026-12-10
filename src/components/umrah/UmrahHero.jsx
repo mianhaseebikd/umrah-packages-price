@@ -1,13 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { MessageCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
-import { SITE } from "@/lib/constants";
-
-const waNumber = SITE.phone.replace(/[^\d]/g, "");
-const waHref = `https://wa.me/${waNumber || "923000000000"}?text=${encodeURIComponent(
-  "Assalamualaikum, I want to compare Umrah packages from Pakistan.",
-)}`;
 
 export default function UmrahHero() {
   return (
@@ -39,23 +31,6 @@ export default function UmrahHero() {
               and starting prices, then request a date-specific quote with clear
               hotel, transport and airfare details.
             </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="#packages"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-teal px-6 text-sm font-semibold text-white transition-colors hover:bg-teal-hover hover:text-white"
-              >
-                {SITE.ctaLabel}
-              </Link>
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-              >
-                <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
-                WhatsApp
-              </a>
-            </div>
           </div>
         </Container>
       </div>

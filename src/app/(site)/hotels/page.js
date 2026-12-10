@@ -58,8 +58,8 @@ export default function HotelsPage() {
         title="Featured Umrah Hotels"
         subtitle="Open a hotel page for distance details, FAQs and enquiry. Browse categories above for more stays."
       />
-      <HotelsChooseGuide />
       <PageContent html={HOTELS_HOME_CONTENT_HTML} />
+      <HotelsChooseGuide />
       <UmrahCta />
       <GuideFaqs faqs={HOTELS_FAQS} />
       <UmrahInquiry />

@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import Hero from "@/components/home/Hero";
 import TrustPoints from "@/components/home/TrustPoints";
 import BrowseByMonth from "@/components/home/BrowseByMonth";
@@ -6,7 +7,12 @@ import CityPackages from "@/components/home/CityPackages";
 import ExplorePackages from "@/components/home/ExplorePackages";
 import PackageCategories from "@/components/home/PackageCategories";
 import HowItWorks from "@/components/home/HowItWorks";
-import ContactFaq from "@/components/home/ContactFaq";
+import GuideFaqs from "@/components/guides/GuideFaqs";
+import { HOME_FAQS } from "@/lib/homeFaqs";
+
+const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
+  loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
+});
 
 export default function HomePage() {
   return (
@@ -19,7 +25,8 @@ export default function HomePage() {
       <DurationPackages />
       <CityPackages />
       <HowItWorks />
-      <ContactFaq />
+      <GuideFaqs faqs={HOME_FAQS} />
+      <UmrahInquiry />
     </>
   );
 }

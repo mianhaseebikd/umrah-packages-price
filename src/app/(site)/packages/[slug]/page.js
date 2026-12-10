@@ -4,7 +4,9 @@ import PackageDetailContent from "@/components/packages/PackageDetailContent";
 import PackageWhyChoose from "@/components/packages/PackageWhyChoose";
 import UmrahInquiry from "@/components/umrah/UmrahInquiry";
 import UmrahMonthContent from "@/components/umrah/UmrahMonthContent";
-import UmrahFaqs from "@/components/umrah/UmrahFaqs";
+import UmrahCta from "@/components/umrah/UmrahCta";
+import GuideFaqs from "@/components/guides/GuideFaqs";
+import UmrahCategoryContent from "@/components/umrah/UmrahCategoryContent";
 import {
   getPackageBySlug,
   getPackageDetail,
@@ -40,9 +42,11 @@ export default async function PackageDetailPage({ params }) {
     <>
       <PackageDetailHero detail={detail} />
       <PackageDetailContent detail={detail} />
-      <PackageWhyChoose detail={detail} />
+      <UmrahCategoryContent category={detail} />
       <UmrahMonthContent />
-      <UmrahFaqs />
+      <PackageWhyChoose detail={detail} />
+      <UmrahCta />
+      <GuideFaqs faqs={detail.faqs || []} />
       <UmrahInquiry />
     </>
   );

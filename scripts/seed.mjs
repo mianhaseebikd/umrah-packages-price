@@ -69,8 +69,14 @@ const { SEED_HOME_PAGE, SEED_PACKAGES, SEED_SETTINGS } = await import(
   "../src/lib/seedData.js"
 );
 
-const email = (process.env.ADMIN_EMAIL || "admin@umrahpackageprice.pk").toLowerCase();
-const password = process.env.ADMIN_PASSWORD || "Admin@12345";
+const email = String(process.env.ADMIN_EMAIL || "")
+  .trim()
+  .toLowerCase();
+const password = String(process.env.ADMIN_PASSWORD || "");
+if (!email || !password) {
+  console.error("Missing ADMIN_EMAIL or ADMIN_PASSWORD");
+  process.exit(1);
+}
 const passwordHash = await bcrypt.hash(password, 10);
 
 await AdminUser.findOneAndUpdate(

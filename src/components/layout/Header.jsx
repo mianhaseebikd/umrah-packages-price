@@ -60,6 +60,7 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(null);
   const navRef = useRef(null);
+  const closeTimer = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -76,10 +77,29 @@ export default function Header() {
     }
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
   }, []);
 
   const closeMenus = () => setOpenMenu(null);
+
+  function openMenuNow(label) {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setOpenMenu(label);
+  }
+
+  function scheduleCloseMenu() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setOpenMenu(null);
+      closeTimer.current = null;
+    }, 160);
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-white">
@@ -106,7 +126,6 @@ export default function Header() {
             ref={navRef}
             className="hidden items-center gap-1 lg:flex"
             aria-label="Primary"
-            onMouseLeave={() => setOpenMenu(null)}
           >
             {NAV_LINKS.map((link) => {
               const hasChildren = Boolean(link.children?.length);
@@ -122,12 +141,16 @@ export default function Header() {
               }
 
               return (
-                <div key={link.label} className="relative">
+                <div
+                  key={link.label}
+                  className="relative"
+                  onMouseEnter={() => openMenuNow(link.label)}
+                  onMouseLeave={scheduleCloseMenu}
+                >
                   <div
                     className={`nav-link inline-flex items-center gap-1 rounded-lg ${
                       isActive ? "bg-light-blue text-navy" : ""
                     }`}
-                    onMouseEnter={() => setOpenMenu(link.label)}
                   >
                     <Link
                       href={link.href}
@@ -158,24 +181,26 @@ export default function Header() {
                   </div>
 
                   {isActive && isMega ? (
-                    <div className="absolute top-full left-1/2 z-50 mt-3 w-[min(860px,72vw)] -translate-x-[42%]">
+                    <div className="absolute top-full left-1/2 z-50 w-[min(860px,72vw)] -translate-x-[42%] pt-3">
                       <MegaMenuPanel onClose={closeMenus} />
                     </div>
                   ) : null}
 
                   {isActive && hasChildren ? (
-                    <div className="absolute top-full left-0 z-50 mt-1 min-w-[200px] rounded-xl border border-border bg-white py-2 shadow-[0_8px_24px_rgba(20,45,78,0.12)]">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.href + child.label}
-                          href={child.href}
-                          prefetch={false}
-                          className="block px-4 py-2.5 text-sm font-medium text-navy transition-colors hover:bg-light-blue hover:text-teal"
-                          onClick={closeMenus}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
+                    <div className="absolute top-full left-0 z-50 min-w-[200px] pt-2">
+                      <div className="rounded-xl border border-border bg-white py-2 shadow-[0_8px_24px_rgba(20,45,78,0.12)]">
+                        {link.children.map((child) => (
+                          <Link
+                            key={child.href + child.label}
+                            href={child.href}
+                            prefetch={false}
+                            className="block px-4 py-2.5 text-sm font-medium text-navy transition-colors hover:bg-light-blue hover:text-teal"
+                            onClick={closeMenus}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   ) : null}
                 </div>
@@ -185,7 +210,7 @@ export default function Header() {
 
           <div className="hidden items-center lg:flex">
             <Link
-              href="/umrah"
+              href="/contact"
               className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-teal px-6 text-sm font-semibold text-white transition-colors hover:bg-teal-hover hover:text-white"
             >
               {SITE.ctaLabel}
@@ -315,7 +340,7 @@ export default function Header() {
 
               <div className="mt-5 border-t border-border pt-5">
                 <Link
-                  href="/umrah"
+                  href="/contact"
                   onClick={() => setIsOpen(false)}
                   className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-teal px-5 text-base font-semibold text-white transition-colors hover:bg-teal-hover hover:text-white"
                 >

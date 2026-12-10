@@ -14,16 +14,14 @@ export default function HotelCategoryPage({ category }) {
         title={category.heroTitle}
         description={category.intro || category.description}
         image={category.image}
-        ctaHref="#hotels-list"
-        ctaLabel="View Hotels"
       />
       <HotelsGrid
         hotels={category.hotels || []}
         title={category.title}
         subtitle={category.tagline}
       />
-      <UmrahCategoryWhy category={category} />
       <UmrahCategoryContent category={category} />
+      <UmrahCategoryWhy category={category} />
       <UmrahCta />
       <GuideFaqs faqs={category.faqs || []} />
       <UmrahInquiry />

@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import Container from "@/components/ui/Container";
 import PageContent from "@/components/ui/PageContent";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import { ABOUT_CONTENT_HTML } from "@/lib/pageContent";
 import { SITE } from "@/lib/constants";
+
+const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
+  loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
+});
 
 export const metadata = {
   title: "About Us | UmrahPackagePrice.pk",
@@ -41,20 +46,6 @@ export default function AboutPage() {
                 We organise packages, hotels and guides so you can compare
                 comfort, distance and price before you enquire.
               </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/umrah"
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-teal px-6 text-sm font-semibold text-white hover:bg-teal-hover"
-                >
-                  Browse Umrah Packages
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 text-sm font-semibold text-white hover:bg-white/20"
-                >
-                  Contact Us
-                </Link>
-              </div>
             </div>
           </Container>
         </div>
@@ -100,6 +91,7 @@ export default function AboutPage() {
       </section>
 
       <UmrahCta />
+      <UmrahInquiry />
     </>
   );
 }

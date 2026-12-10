@@ -35,7 +35,7 @@ export default function HotelsChooseGuide() {
             <p>
               After shortlisting hotels, match them with{" "}
               <Link href="/umrah">Umrah packages</Link> or open{" "}
-              <Link href="/hotels/category/makkah">Makkah hotels</Link> for a
+              <Link href="/makkah-umrah-hotels">Makkah hotels</Link> for a
               tighter list. Always ask for hotel names in writing before you
               pay.
             </p>

@@ -1,24 +1,11 @@
-import { notFound } from "next/navigation";
-import UmrahCategoryPage from "@/components/umrah/UmrahCategoryPage";
-import { MONTH_CATEGORIES, getMonthCategory } from "@/lib/umrahCategories";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getMonthCategory } from "@/lib/umrahCategories";
 
-export function generateStaticParams() {
-  return MONTH_CATEGORIES.map((item) => ({ slug: item.slug }));
-}
+export const instant = false;
 
-export async function generateMetadata({ params }) {
+export default async function LegacyMonthRedirect({ params }) {
   const { slug } = await params;
   const category = getMonthCategory(slug);
-  if (!category) return { title: "Month Umrah | UmrahPackagePrice.pk" };
-  return {
-    title: `${category.heroTitle} | UmrahPackagePrice.pk`,
-    description: category.description,
-  };
-}
-
-export default async function MonthUmrahPage({ params }) {
-  const { slug } = await params;
-  const category = getMonthCategory(slug);
-  if (!category) notFound();
-  return <UmrahCategoryPage category={category} />;
+  if (!category?.href) notFound();
+  permanentRedirect(category.href);
 }
