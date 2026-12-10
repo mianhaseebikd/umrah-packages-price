@@ -6,25 +6,25 @@ import PageContent from "@/components/ui/PageContent";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
-import {
-  ABOUT_BEFORE_CTA_HTML,
-  ABOUT_CONTENT_HTML,
-  ABOUT_FAQS,
-} from "@/lib/pageContent";
-import { ABOUT_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
+import { getCmsPage } from "@/lib/cmsPages";
 import { SITE } from "@/lib/constants";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
 });
 
-export const metadata = {
-  title: "About Us | UmrahPackagePrice.pk",
-  description:
-    "Learn how UmrahPackagePrice.pk helps Pakistani pilgrims compare Umrah packages and hotels with clearer distance, pricing and inclusions.",
-};
+export async function generateMetadata() {
+  const page = await getCmsPage("about");
+  return {
+    title: page.seo?.metaTitle || "About Us | UmrahPackagePrice.pk",
+    description: page.seo?.metaDescription || undefined,
+    keywords: page.seo?.metaKeywords || undefined,
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const page = await getCmsPage("about");
+
   return (
     <>
       <section className="relative w-full px-5 pt-1">
@@ -47,18 +47,19 @@ export default function AboutPage() {
                 About {SITE.shortName}
               </p>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.45rem]">
-                Clearer Umrah planning for Pakistani pilgrims
+                {page.h1}
               </h1>
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base">
-                We organise packages, hotels and guides so you can compare
-                comfort, distance and price before you enquire.
-              </p>
+              {page.shortDescription ? (
+                <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base">
+                  {page.shortDescription}
+                </p>
+              ) : null}
             </div>
           </Container>
         </div>
       </section>
 
-      <PageContent html={ABOUT_CONTENT_HTML} />
+      {page.description1 ? <PageContent html={page.description1} /> : null}
 
       <section className="bg-[#F3F8FB] py-10 sm:py-12">
         <Container>
@@ -97,11 +98,15 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <PageContent html={ABOUT_BEFORE_CTA_HTML} className="bg-white" />
       <UmrahCta />
-      <GuideFaqs faqs={ABOUT_FAQS} />
+      {page.description2 ? (
+        <PageContent html={page.description2} className="bg-white" />
+      ) : null}
+      <GuideFaqs faqs={page.faqs || []} />
       <UmrahInquiry />
-      <PostInquiryContent html={ABOUT_POST_INQUIRY_HTML} />
+      {page.description3 ? (
+        <PostInquiryContent html={page.description3} />
+      ) : null}
     </>
   );
 }

@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Page } from "@/models/Page";
+import { ensureCmsPagesSeeded } from "@/lib/cmsPages";
 
 export async function GET() {
   try {
     await requireAdmin();
     await connectDB();
-    const items = await Page.find().sort({ updatedAt: -1 }).lean();
+    await ensureCmsPagesSeeded();
+    const items = await Page.find().sort({ title: 1 }).lean();
     return NextResponse.json({ items });
   } catch (error) {
     const status = error.status || 500;

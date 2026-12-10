@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 
-export default function GuidesHero() {
+export default function GuidesHero({
+  title = "Umrah Guides & Articles",
+  subtitle = "Practical, honest guides covering everything from how to perform Umrah step by step, to choosing the right travel agency in Pakistan — with clear focus on real package prices and what you will actually pay.",
+}) {
   return (
     <section className="relative w-full px-5 pt-1">
       <div className="relative w-full">
@@ -24,15 +27,13 @@ export default function GuidesHero() {
               Umrah Knowledge Hub
             </p>
             <h1 className="text-3xl leading-[1.25] font-semibold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.28]">
-              Umrah Guides &amp; Articles
+              {title}
             </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-              Practical, honest guides covering everything from how to perform
-              Umrah step by step, to choosing the right travel agency in
-              Pakistan — with clear focus on{" "}
-              <span className="font-semibold text-teal">real package prices</span>{" "}
-              and what you will actually pay.
-            </p>
+            {subtitle ? (
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
         </Container>
       </div>

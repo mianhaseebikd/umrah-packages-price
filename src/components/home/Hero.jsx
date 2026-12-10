@@ -1,7 +1,14 @@
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import SearchForm from "@/components/home/SearchForm";
-export default function Hero() {
+
+export default function Hero({
+  title = "Find Umrah packages & get the best price for your journey",
+  subtitle = "Browse packages by month, duration and departure city — with clear hotel, flight and sharing details.",
+}) {
+  const highlight = "best price";
+  const parts = String(title).split(new RegExp(`(${highlight})`, "i"));
+
   return (
     <section className="relative w-full px-5 pt-1">
       <div className="relative w-full">
@@ -21,14 +28,22 @@ export default function Hero() {
         <Container className="relative z-10 py-8 pb-12 sm:py-10 sm:pb-14 lg:py-12 lg:pb-16">
           <div className="mx-auto w-full max-w-3xl text-center text-white">
             <h1 className="text-3xl leading-[1.25] font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.28]">
-              Find Umrah packages & get the{" "}
-              <span className="text-teal">best price</span> for your journey
+              {parts.map((part, idx) =>
+                part.toLowerCase() === highlight ? (
+                  <span key={idx} className="text-teal">
+                    {part}
+                  </span>
+                ) : (
+                  <span key={idx}>{part}</span>
+                ),
+              )}
             </h1>
 
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-              Browse packages by month, duration and departure city — with clear
-              hotel, flight and sharing details.
-            </p>
+            {subtitle ? (
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
 
           <div className="relative z-20 mx-auto mt-7 w-full max-w-5xl sm:mt-8">

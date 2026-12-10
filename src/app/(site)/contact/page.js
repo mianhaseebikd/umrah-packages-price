@@ -6,22 +6,26 @@ import Container from "@/components/ui/Container";
 import PageContent from "@/components/ui/PageContent";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
-import { CONTACT_CONTENT_HTML } from "@/lib/pageContent";
-import { CONTACT_FAQS } from "@/lib/homeFaqs";
-import { CONTACT_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
+import UmrahCta from "@/components/umrah/UmrahCta";
+import { getCmsPage } from "@/lib/cmsPages";
 import { SITE } from "@/lib/constants";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
 });
 
-export const metadata = {
-  title: "Contact Us | UmrahPackagePrice.pk",
-  description:
-    "Contact UmrahPackagePrice.pk for Umrah package and hotel quotations from Pakistan. Share your month, city and passenger details for a clear written quote.",
-};
+export async function generateMetadata() {
+  const page = await getCmsPage("contact");
+  return {
+    title: page.seo?.metaTitle || "Contact Us | UmrahPackagePrice.pk",
+    description: page.seo?.metaDescription || undefined,
+    keywords: page.seo?.metaKeywords || undefined,
+  };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const page = await getCmsPage("contact");
+
   return (
     <>
       <section className="relative w-full px-5 pt-1">
@@ -44,12 +48,13 @@ export default function ContactPage() {
                 Contact
               </p>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.45rem]">
-                Get a clear Umrah quotation
+                {page.h1}
               </h1>
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base">
-                Share your dates, city and passengers — we help you shortlist
-                packages and hotels with written inclusions.
-              </p>
+              {page.shortDescription ? (
+                <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base">
+                  {page.shortDescription}
+                </p>
+              ) : null}
             </div>
           </Container>
         </div>
@@ -82,11 +87,17 @@ export default function ContactPage() {
           </div>
           <p className="mt-5 text-center text-sm text-muted">
             Prefer browsing first?{" "}
-            <Link href="/umrah" className="font-semibold text-teal hover:text-teal-hover">
+            <Link
+              href="/umrah"
+              className="font-semibold text-teal hover:text-teal-hover"
+            >
               Umrah packages
             </Link>{" "}
             or{" "}
-            <Link href="/hotels" className="font-semibold text-teal hover:text-teal-hover">
+            <Link
+              href="/hotels"
+              className="font-semibold text-teal hover:text-teal-hover"
+            >
               hotels
             </Link>
             .
@@ -94,10 +105,18 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <PageContent html={CONTACT_CONTENT_HTML} className="bg-white" />
-      <GuideFaqs faqs={CONTACT_FAQS} />
+      {page.description1 ? (
+        <PageContent html={page.description1} className="bg-white" />
+      ) : null}
+      <UmrahCta />
+      {page.description2 ? (
+        <PageContent html={page.description2} className="bg-white" />
+      ) : null}
+      <GuideFaqs faqs={page.faqs || []} />
       <UmrahInquiry />
-      <PostInquiryContent html={CONTACT_POST_INQUIRY_HTML} />
+      {page.description3 ? (
+        <PostInquiryContent html={page.description3} />
+      ) : null}
     </>
   );
 }

@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 
-export default function UmrahHero() {
+export default function UmrahHero({
+  title = "Compare Umrah Package Prices by Type, Duration & City",
+  subtitle = "Browse economy to 5-star Umrah packages, check typical trip length and starting prices, then request a date-specific quote with clear hotel, transport and airfare details.",
+}) {
   return (
     <section className="relative w-full px-5 pt-1">
       <div className="relative w-full">
@@ -24,13 +27,13 @@ export default function UmrahHero() {
               Umrah packages from Pakistan
             </p>
             <h1 className="text-3xl leading-[1.25] font-semibold tracking-tight sm:text-4xl lg:text-[2.55rem] lg:leading-[1.28]">
-              Compare Umrah Package Prices by Type, Duration &amp; City
+              {title}
             </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-              Browse economy to 5-star Umrah packages, check typical trip length
-              and starting prices, then request a date-specific quote with clear
-              hotel, transport and airfare details.
-            </p>
+            {subtitle ? (
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
         </Container>
       </div>

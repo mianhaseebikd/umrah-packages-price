@@ -4,6 +4,7 @@ import { AdminUser } from "@/models/AdminUser";
 import { Package } from "@/models/Package";
 import { Page } from "@/models/Page";
 import { Setting } from "@/models/Setting";
+import { CMS_PAGE_DEFS } from "@/lib/cmsPageDefaults";
 import {
   SEED_HOME_PAGE,
   SEED_PACKAGES,
@@ -41,10 +42,29 @@ export async function runSeed({ reset = false } = {}) {
     });
   }
 
-  await Page.findOneAndUpdate({ slug: SEED_HOME_PAGE.slug }, SEED_HOME_PAGE, {
-    upsert: true,
-    new: true,
-  });
+  const homeDef = CMS_PAGE_DEFS.find((p) => p.slug === "home");
+  await Page.findOneAndUpdate(
+    { slug: "home" },
+    {
+      ...homeDef,
+      sections: SEED_HOME_PAGE.sections,
+      seo: {
+        ...homeDef.seo,
+        ...SEED_HOME_PAGE.seo,
+        metaKeywords: homeDef.seo.metaKeywords,
+      },
+      isPublished: true,
+    },
+    { upsert: true, new: true },
+  );
+
+  for (const def of CMS_PAGE_DEFS.filter((p) => p.slug !== "home")) {
+    await Page.findOneAndUpdate(
+      { slug: def.slug },
+      { ...def, isPublished: true },
+      { upsert: true, new: true },
+    );
+  }
 
   await Setting.findOneAndUpdate({ key: "site" }, SEED_SETTINGS, {
     upsert: true,
@@ -54,6 +74,6 @@ export async function runSeed({ reset = false } = {}) {
   return {
     adminEmail: email,
     packages: SEED_PACKAGES.length,
-    pages: 1,
+    pages: CMS_PAGE_DEFS.length,
   };
 }

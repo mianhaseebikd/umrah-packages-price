@@ -39,11 +39,14 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-navy">Settings</h1>
-        <p className="mt-1 text-sm text-muted">Site contact and brand details.</p>
+        <h1 className="text-lg font-semibold text-[#222e3c]">Settings</h1>
+        <p className="mt-0.5 text-[12px] text-[#6c757d]">
+          Site contact and brand details.
+        </p>
       </div>
 
-      <form onSubmit={onSave} className="space-y-4 rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)]">
+      <form onSubmit={onSave} className="space-y-4 rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)]">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {[
           ["siteName", "Site name"],
           ["tagline", "Tagline"],
@@ -53,24 +56,25 @@ export default function AdminSettingsPage() {
           ["address", "Address"],
           ["ctaLabel", "CTA label"],
         ].map(([key, label]) => (
-          <label key={key} className="block text-sm">
-            <span className="mb-1 block font-medium text-navy">{label}</span>
+          <label key={key} className={`block text-[12px] ${key === "tagline" || key === "address" ? "md:col-span-2 xl:col-span-3" : ""}`}>
+            <span className="mb-1 block font-semibold text-[#3e4676]">{label}</span>
             <input
               value={form[key] || ""}
               onChange={(e) => setField(key, e.target.value)}
-              className="h-10 w-full rounded-xl border border-border px-3 outline-none focus:border-teal"
+              className="h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-[13px] outline-none focus:border-[#3b7ddd]"
             />
           </label>
         ))}
+        </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="rounded-xl bg-teal px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-hover disabled:opacity-60"
+          className="rounded-md bg-[#3b7ddd] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#326abc] disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save settings"}
         </button>
-        {message ? <p className="text-sm text-teal">{message}</p> : null}
+        {message ? <p className="text-[12px] text-teal">{message}</p> : null}
       </form>
     </div>
   );

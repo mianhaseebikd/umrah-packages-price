@@ -5,39 +5,52 @@ import UmrahPackageCards from "@/components/umrah/UmrahPackageCards";
 import UmrahPlusCity from "@/components/umrah/UmrahPlusCity";
 import UmrahMonths from "@/components/umrah/UmrahMonths";
 import UmrahChooseGuide from "@/components/umrah/UmrahChooseGuide";
-import UmrahFaqs from "@/components/umrah/UmrahFaqs";
+import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import HowItWorks from "@/components/home/HowItWorks";
 import PageContent from "@/components/ui/PageContent";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
-import { UMRAH_HOME_CONTENT_HTML } from "@/lib/pageContent";
-import { UMRAH_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
+import { getCmsPage } from "@/lib/cmsPages";
+import { UMRAH_PAGE_FAQS } from "@/lib/umrahPage";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-white" aria-hidden />,
 });
 
-export const metadata = {
-  title: "Umrah Packages from Pakistan | Compare Types, Durations & Prices",
-  description:
-    "Compare Umrah package prices from Pakistan by type, duration and city. Economy, 5-star, family, couple, group, Ramadan and December packages with clear starting prices.",
-};
+export async function generateMetadata() {
+  const page = await getCmsPage("umrah");
+  return {
+    title:
+      page.seo?.metaTitle ||
+      "Umrah Packages from Pakistan | Compare Types, Durations & Prices",
+    description: page.seo?.metaDescription || undefined,
+    keywords: page.seo?.metaKeywords || undefined,
+  };
+}
 
-export default function UmrahPage() {
+export default async function UmrahPage() {
+  const page = await getCmsPage("umrah");
+  const faqs = page.faqs?.length ? page.faqs : UMRAH_PAGE_FAQS;
+
   return (
     <>
-      <UmrahHero />
+      <UmrahHero title={page.h1} subtitle={page.shortDescription} />
       <UmrahCompareTable />
       <UmrahPackageCards />
       <UmrahMonths />
       <UmrahPlusCity />
       <HowItWorks id="how-to-choose" />
-      <PageContent html={UMRAH_HOME_CONTENT_HTML} />
+      {page.description1 ? <PageContent html={page.description1} /> : null}
       <UmrahChooseGuide />
       <UmrahCta />
-      <UmrahFaqs />
+      {page.description2 ? (
+        <PageContent html={page.description2} className="bg-white" />
+      ) : null}
+      <GuideFaqs faqs={faqs} />
       <UmrahInquiry />
-      <PostInquiryContent html={UMRAH_POST_INQUIRY_HTML} />
+      {page.description3 ? (
+        <PostInquiryContent html={page.description3} />
+      ) : null}
     </>
   );
 }

@@ -107,8 +107,8 @@ export default function AdminPackagesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-navy">Packages</h1>
-        <p className="mt-1 text-sm text-muted">
+        <h1 className="text-lg font-semibold text-[#222e3c]">Packages</h1>
+        <p className="mt-0.5 text-[12px] text-[#6c757d]">
           Create and edit Umrah packages shown on the homepage.
         </p>
       </div>
@@ -117,7 +117,7 @@ export default function AdminPackagesPage() {
         <h2 className="text-lg font-semibold text-navy">
           {editingId ? "Edit package" : "Add package"}
         </h2>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {[
             ["title", "Title"],
             ["slug", "Slug"],
@@ -164,7 +164,7 @@ export default function AdminPackagesPage() {
               className="h-10 w-full rounded-xl border border-border px-3 text-sm outline-none focus:border-teal"
             />
           </label>
-          <label className="block text-sm md:col-span-2">
+          <label className="block text-sm md:col-span-2 xl:col-span-3">
             <span className="mb-1 block font-medium text-navy">Includes (comma separated)</span>
             <input
               value={form.includes}

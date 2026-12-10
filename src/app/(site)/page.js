@@ -8,18 +8,30 @@ import ExplorePackages from "@/components/home/ExplorePackages";
 import PackageCategories from "@/components/home/PackageCategories";
 import HowItWorks from "@/components/home/HowItWorks";
 import GuideFaqs from "@/components/guides/GuideFaqs";
+import PageContent from "@/components/ui/PageContent";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
-import { HOME_FAQS } from "@/lib/homeFaqs";
-import { HOME_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
+import UmrahCta from "@/components/umrah/UmrahCta";
+import { getCmsPage } from "@/lib/cmsPages";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
 });
 
-export default function HomePage() {
+export async function generateMetadata() {
+  const page = await getCmsPage("home");
+  return {
+    title: page.seo?.metaTitle || undefined,
+    description: page.seo?.metaDescription || undefined,
+    keywords: page.seo?.metaKeywords || undefined,
+  };
+}
+
+export default async function HomePage() {
+  const page = await getCmsPage("home");
+
   return (
     <>
-      <Hero />
+      <Hero title={page.h1} subtitle={page.shortDescription} />
       <TrustPoints />
       <ExplorePackages />
       <PackageCategories />
@@ -27,9 +39,16 @@ export default function HomePage() {
       <DurationPackages />
       <CityPackages />
       <HowItWorks />
-      <GuideFaqs faqs={HOME_FAQS} />
+      {page.description1 ? <PageContent html={page.description1} /> : null}
+      <UmrahCta />
+      {page.description2 ? (
+        <PageContent html={page.description2} className="bg-white" />
+      ) : null}
+      <GuideFaqs faqs={page.faqs || []} />
       <UmrahInquiry />
-      <PostInquiryContent html={HOME_POST_INQUIRY_HTML} />
+      {page.description3 ? (
+        <PostInquiryContent html={page.description3} />
+      ) : null}
     </>
   );
 }

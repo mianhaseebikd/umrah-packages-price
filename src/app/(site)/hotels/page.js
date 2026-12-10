@@ -8,18 +8,11 @@ import GuideFaqs from "@/components/guides/GuideFaqs";
 import PageContent from "@/components/ui/PageContent";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import { HOTELS } from "@/lib/hotels";
-import { HOTELS_HOME_CONTENT_HTML } from "@/lib/pageContent";
-import { HOTELS_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
+import { getCmsPage } from "@/lib/cmsPages";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-white" aria-hidden />,
 });
-
-export const metadata = {
-  title: "Umrah Hotels in Makkah & Madinah | UmrahPackagePrice.pk",
-  description:
-    "Compare 3 star, 4 star, 5 star and luxury Umrah hotels in Makkah and Madinah. Check distance, comfort and request a package quote.",
-};
 
 const HOTELS_FAQS = [
   {
@@ -48,10 +41,24 @@ const HOTELS_FAQS = [
   },
 ];
 
-export default function HotelsPage() {
+export async function generateMetadata() {
+  const page = await getCmsPage("hotels");
+  return {
+    title:
+      page.seo?.metaTitle ||
+      "Umrah Hotels in Makkah & Madinah | UmrahPackagePrice.pk",
+    description: page.seo?.metaDescription || undefined,
+    keywords: page.seo?.metaKeywords || undefined,
+  };
+}
+
+export default async function HotelsPage() {
+  const page = await getCmsPage("hotels");
+  const faqs = page.faqs?.length ? page.faqs : HOTELS_FAQS;
+
   return (
     <>
-      <HotelsHero />
+      <HotelsHero title={page.h1} description={page.shortDescription} />
       <div id="hotel-categories">
         <HotelsCategories />
       </div>
@@ -60,12 +67,17 @@ export default function HotelsPage() {
         title="Featured Umrah Hotels"
         subtitle="Open a hotel page for distance details, FAQs and enquiry. Browse categories above for more stays."
       />
-      <PageContent html={HOTELS_HOME_CONTENT_HTML} />
+      {page.description1 ? <PageContent html={page.description1} /> : null}
       <HotelsChooseGuide />
       <UmrahCta />
-      <GuideFaqs faqs={HOTELS_FAQS} />
+      {page.description2 ? (
+        <PageContent html={page.description2} className="bg-white" />
+      ) : null}
+      <GuideFaqs faqs={faqs} />
       <UmrahInquiry />
-      <PostInquiryContent html={HOTELS_POST_INQUIRY_HTML} />
+      {page.description3 ? (
+        <PostInquiryContent html={page.description3} />
+      ) : null}
     </>
   );
 }

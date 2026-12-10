@@ -41,7 +41,7 @@ export default function AdminDashboardPage() {
         return;
       }
       setMessage(
-        `Seeded ${data.packages} packages + CMS home page from Trips.pk / umrah-packages.pk research.`,
+        `Seeded ${data.packages} packages + ${data.pages || "CMS"} pages.`,
       );
       await load();
     } catch {
@@ -53,76 +53,82 @@ export default function AdminDashboardPage() {
 
   const cards = [
     {
-      label: "Packages",
+      label: "Total packages",
       value: stats.packages,
       href: "/admin/packages",
       Icon: Package,
       hint: "Live package listings",
     },
     {
-      label: "CMS Pages",
+      label: "Total CMS pages",
       value: stats.pages,
       href: "/admin/pages",
       Icon: FileText,
-      hint: "Editable page content",
+      hint: "Editable site pages",
     },
     {
       label: "Settings",
       value: "Site",
       href: "/admin/settings",
       Icon: Settings,
-      hint: "Contact & site config",
+      hint: "Contact & brand config",
     },
   ];
 
   return (
-    <div className="w-full space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-navy">
-          Dashboard
-        </h1>
-        <p className="mt-1 text-sm text-muted">
-          Manage live Umrah content for the public website.
-        </p>
+    <div className="w-full space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-lg font-semibold text-[#222e3c]">Dashboard</h1>
+          <p className="mt-0.5 text-[12px] text-[#6c757d]">
+            Manage live Umrah content for the public website.
+          </p>
+        </div>
+        <Link
+          href="/admin/pages"
+          className="rounded-md bg-[#3b7ddd] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#326abc]"
+        >
+          Open CMS Pages
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {cards.map(({ label, value, href, Icon, hint }) => (
           <Link
             key={label}
             href={href}
-            className="rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,28,46,0.08)]"
+            className="rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)] transition-shadow hover:shadow-[0_6px_16px_rgba(34,46,60,0.08)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-medium text-muted">{label}</p>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-navy">
+                <p className="text-[12px] font-medium text-[#6c757d]">{label}</p>
+                <p className="mt-1.5 text-2xl font-bold tracking-tight text-[#222e3c]">
                   {value}
                 </p>
-                <p className="mt-1 text-xs text-muted">{hint}</p>
+                <p className="mt-1 text-[11px] text-[#6c757d]">{hint}</p>
               </div>
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef6f8] text-teal">
-                <Icon className="h-5 w-5" strokeWidth={2} />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#e8f1fb] text-[#3b7ddd]">
+                <Icon className="h-4 w-4" strokeWidth={2} />
               </span>
             </div>
           </Link>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)] sm:p-6">
-        <h2 className="text-lg font-semibold text-navy">
+      <div className="rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)] sm:p-5">
+        <h2 className="text-[14px] font-semibold text-[#222e3c]">
           Import researched content
         </h2>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">
-          Loads real-style packages and home CMS copy researched from
-          umrah-packages.pk and trips.pk (Dec 2026 price guidance).
+        <p className="mt-1 max-w-3xl text-[12px] leading-5 text-[#6c757d]">
+          Loads packages and CMS pages (Home, About, Contact, Umrah, Hotels,
+          Guides, Terms, Privacy) with H1, SEO, editors and FAQs.
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
             disabled={seeding}
             onClick={() => seed(false)}
-            className="rounded-xl bg-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-hover disabled:opacity-60"
+            className="rounded-md bg-[#3b7ddd] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#326abc] disabled:opacity-60"
           >
             {seeding ? "Seeding..." : "Seed / update content"}
           </button>
@@ -130,12 +136,12 @@ export default function AdminDashboardPage() {
             type="button"
             disabled={seeding}
             onClick={() => seed(true)}
-            className="rounded-xl border border-[#d7e0ea] bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:bg-[#eef2f6] disabled:opacity-60"
+            className="rounded-md border border-[#dce3ee] bg-white px-3 py-2 text-[12px] font-semibold text-[#3e4676] hover:bg-[#f5f7fb] disabled:opacity-60"
           >
             Reset & reseed
           </button>
         </div>
-        {message ? <p className="mt-3 text-sm text-teal">{message}</p> : null}
+        {message ? <p className="mt-2 text-[12px] text-teal">{message}</p> : null}
       </div>
     </div>
   );

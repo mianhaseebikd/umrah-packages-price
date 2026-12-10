@@ -5,8 +5,7 @@ import PageContent from "@/components/ui/PageContent";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
-import { GUIDES_HOME_CONTENT_HTML } from "@/lib/pageContent";
-import { GUIDES_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
+import { getCmsPage } from "@/lib/cmsPages";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
@@ -27,22 +26,33 @@ const GUIDES_FAQS = [
   },
 ];
 
-export const metadata = {
-  title: "Umrah Guides & Articles | UmrahPackagePrice.pk",
-  description:
-    "Practical Umrah guides for Pakistani pilgrims — rituals, packing, agencies, and honest package price breakdowns from Pakistan.",
-};
+export async function generateMetadata() {
+  const page = await getCmsPage("guides");
+  return {
+    title: page.seo?.metaTitle || "Umrah Guides & Articles | UmrahPackagePrice.pk",
+    description: page.seo?.metaDescription || undefined,
+    keywords: page.seo?.metaKeywords || undefined,
+  };
+}
 
-export default function GuidesPage() {
+export default async function GuidesPage() {
+  const page = await getCmsPage("guides");
+  const faqs = page.faqs?.length ? page.faqs : GUIDES_FAQS;
+
   return (
     <>
-      <GuidesHero />
+      <GuidesHero title={page.h1} subtitle={page.shortDescription} />
       <GuidesList />
-      <PageContent html={GUIDES_HOME_CONTENT_HTML} />
+      {page.description1 ? <PageContent html={page.description1} /> : null}
       <UmrahCta />
-      <GuideFaqs faqs={GUIDES_FAQS} />
+      {page.description2 ? (
+        <PageContent html={page.description2} className="bg-white" />
+      ) : null}
+      <GuideFaqs faqs={faqs} />
       <UmrahInquiry />
-      <PostInquiryContent html={GUIDES_POST_INQUIRY_HTML} />
+      {page.description3 ? (
+        <PostInquiryContent html={page.description3} />
+      ) : null}
     </>
   );
 }
