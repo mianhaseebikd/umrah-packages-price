@@ -1,17 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { useCompare } from "@/context/CompareContext";
 import { formatPKR } from "@/lib/packages";
 
-export default function CompareBar() {
-  const pathname = usePathname();
+export default function CompareBar({ onCompare }) {
   const { selected, count, max, removeCompare, clearCompare } = useCompare();
 
-  if (count === 0 || pathname === "/compare") return null;
+  if (count === 0) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 bg-navy px-4 py-3 text-white">
@@ -30,13 +27,16 @@ export default function CompareBar() {
                   src={pkg.image}
                   alt={pkg.title}
                   fill
+                  quality={35}
                   className="object-cover"
                   sizes="40px"
                 />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-semibold">{pkg.title}</p>
-                <p className="text-[11px] text-teal">{formatPKR(pkg.pricePerPerson)}</p>
+                <p className="text-[11px] text-teal">
+                  {formatPKR(pkg.pricePerPerson)}
+                </p>
               </div>
               <button
                 type="button"
@@ -59,12 +59,13 @@ export default function CompareBar() {
             Clear
           </button>
           {count >= 2 ? (
-            <Link
-              href="/compare"
+            <button
+              type="button"
+              onClick={onCompare}
               className="inline-flex h-10 cursor-pointer items-center justify-center rounded-xl bg-teal px-4 text-sm font-semibold text-white transition-colors hover:bg-teal-hover"
             >
               Compare Packages
-            </Link>
+            </button>
           ) : (
             <p className="text-xs text-white/70">Select 1 more package</p>
           )}

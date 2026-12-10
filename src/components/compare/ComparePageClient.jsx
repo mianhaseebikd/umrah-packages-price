@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import CompareSearchForm from "@/components/compare/CompareSearchForm";
 import CompareResultsList from "@/components/compare/CompareResultsList";
+import CompareBar from "@/components/home/CompareBar";
 import Container from "@/components/ui/Container";
 import { useCompare } from "@/context/CompareContext";
 import {
@@ -35,7 +36,7 @@ const GuideFaqs = dynamic(() => import("@/components/guides/GuideFaqs"), {
 const COMPARE_FAQS = [
   {
     q: "How do I compare Umrah packages?",
-    a: "Use the hero search, add packages from the listing, then review the side-by-side table once two or more are selected.",
+    a: "Search and add packages from the list. Selected packages appear in the bottom bar. Click Compare Packages to open the side-by-side result.",
   },
   {
     q: "Why do I see packages before searching?",
@@ -43,7 +44,7 @@ const COMPARE_FAQS = [
   },
   {
     q: "How many packages can I compare?",
-    a: "Up to 4 packages at a time. Remove one from the selected strip to add another.",
+    a: "Up to 4 packages at a time. Remove one from the bottom bar to add another.",
   },
   {
     q: "Are prices final?",
@@ -52,7 +53,7 @@ const COMPARE_FAQS = [
 ];
 
 export default function ComparePageClient() {
-  const { selected, count, max, hydrated, removeCompare } = useCompare();
+  const { selected, count, max, removeCompare } = useCompare();
   const [city, setCity] = useState(DEFAULT_COMPARE_CITY);
   const [month, setMonth] = useState("");
   const [packageType, setPackageType] = useState("");
@@ -63,6 +64,7 @@ export default function ComparePageClient() {
   });
   const [userSearched, setUserSearched] = useState(false);
   const [ipReady, setIpReady] = useState(false);
+  const [showResult, setShowResult] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -79,6 +81,10 @@ export default function ComparePageClient() {
     };
   }, [userSearched]);
 
+  useEffect(() => {
+    if (count < 2) setShowResult(false);
+  }, [count]);
+
   const result = useMemo(
     () =>
       searchPackages({
@@ -90,15 +96,25 @@ export default function ComparePageClient() {
   );
 
   const packages = useMemo(() => result.packages.slice(0, 8), [result.packages]);
-  const compared = count >= 2 ? enrichPackages(selected) : [];
+  const compared = showResult && count >= 2 ? enrichPackages(selected) : [];
 
   const handleSearch = () => {
     setUserSearched(true);
     setQuery({ city, month, packageType });
   };
 
+  const handleCompare = () => {
+    if (count < 2) return;
+    setShowResult(true);
+    requestAnimationFrame(() => {
+      document
+        .getElementById("compare-result")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
   return (
-    <div className="bg-white">
+    <div className={`bg-white ${count > 0 ? "pb-28" : ""}`}>
       <section className="relative w-full px-5 pt-1">
         <div className="relative w-full">
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]">
@@ -122,7 +138,7 @@ export default function ComparePageClient() {
               </h1>
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
                 Search by city, month and package type — add packages one by one,
-                then compare hotels, flights and prices side by side.
+                then tap Compare Packages in the bottom bar.
               </p>
             </div>
 
@@ -158,8 +174,8 @@ export default function ComparePageClient() {
         </Container>
       </section>
 
-      {hydrated && count >= 2 ? (
-        <section id="compare-result" className="bg-white py-8 sm:py-12">
+      {showResult && count >= 2 ? (
+        <section id="compare-result" className="scroll-mt-24 bg-white py-8 sm:py-12">
           <Container className="space-y-6">
             <div className="mx-auto max-w-3xl text-center">
               <p className="mb-1.5 text-sm font-medium text-teal">
@@ -180,6 +196,8 @@ export default function ComparePageClient() {
 
       <GuideFaqs faqs={COMPARE_FAQS} />
       <UmrahInquiry />
+
+      <CompareBar onCompare={handleCompare} />
     </div>
   );
 }

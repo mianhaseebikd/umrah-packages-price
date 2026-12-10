@@ -34,7 +34,7 @@ export const UMRAH_MEGA_MENU = {
         { label: "14 Days Umrah", href: "/14-days-umrah-package" },
         { label: "15 Days Umrah", href: "/15-days-umrah-package" },
         { label: "21 Days Umrah", href: "/21-days-umrah-package" },
-        { label: "Compare All Packages", href: "/umrah", bold: true },
+        { label: "Compare All Packages", href: "/compare", bold: true },
       ],
     },
     {
@@ -53,7 +53,7 @@ export const UMRAH_MEGA_MENU = {
     "Compare hotel level, room sharing, duration and package price before requesting a date-specific airfare quote.",
   footerCta: {
     label: "Compare All Umrah Packages",
-    href: "/umrah",
+    href: "/compare",
   },
 };
 
