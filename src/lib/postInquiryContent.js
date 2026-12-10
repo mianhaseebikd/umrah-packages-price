@@ -6,124 +6,143 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-/**
- * Closing editor-style content shown after the inquiry form.
- * Always includes 2 headings, 2–3 paragraphs and one blockquote note.
- */
-export function buildPostInquiryHtml({
-  topic = "Umrah packages from Pakistan",
-  focus = "hotel distance, duration and departure city",
-  nextStep = "share your travel month, city and passenger count in the form above",
-  linkHtml = `<a href="/umrah">Umrah packages</a> and <a href="/hotels">Umrah hotels</a>`,
-} = {}) {
-  const safeTopic = escapeHtml(topic);
-  const safeFocus = escapeHtml(focus);
-  const safeNext = escapeHtml(nextStep);
-
+function wrap({ intro, heading, body, note }) {
   return `
-<p>After shortlisting ${safeTopic}, take one calm step before you pay: confirm the details that affect daily worship and family comfort. Most confusion comes from unclear hotel names, night splits or airfare notes — not from the rituals themselves. A short written quotation keeps ${safeFocus} transparent for your exact dates.</p>
-<h2>What to confirm before you book</h2>
-<p>Ask for Makkah and Madinah hotel names, walking distance or shuttle plan, room sharing for every passenger, transport type, visa handling and whether return flights are included for your city. If elders are travelling, prioritise shorter walks even when the package costs a little more. Compare two or three options side by side using ${linkHtml}, then lock only the quote that lists every inclusion clearly.</p>
-<h2>How UmrahPackagePrice.pk helps next</h2>
-<p>Use the enquiry form above and ${safeNext}. We help you shortlist practical options so worship stays the focus. Peak periods such as Ramadan and December school holidays need earlier booking for nearer hotels, while flexible dates can open better value stays with reliable transport.</p>
-<blockquote><p>Book with written hotel names and inclusions — not marketing labels alone. Clear planning protects both your budget and your worship time.</p></blockquote>
+<p>${intro}</p>
+<h2>${heading}</h2>
+<p>${body}</p>
+<blockquote><p>${note}</p></blockquote>
 `;
 }
 
-export const HOME_POST_INQUIRY_HTML = buildPostInquiryHtml({
-  topic: "Umrah packages on the home page",
-  focus: "month, duration, city and hotel comfort",
-  nextStep:
-    "tell us your preferred month, departure city and how many passengers are travelling",
-  linkHtml: `<a href="/umrah">all Umrah packages</a> or <a href="/7-days-umrah-package">7 Days Umrah</a>`,
+export const HOME_POST_INQUIRY_HTML = wrap({
+  intro:
+    "Once you have a shortlist from the home page, lock the basics that change price and comfort: travel month, departure city, trip length and hotel walking distance.",
+  heading: "Ready for a home-page shortlist quote?",
+  body: `Share month, city and passengers in the form above. You can also jump to <a href="/7-days-umrah-package">7 Days Umrah</a> or <a href="/umrah">all package styles</a> before you enquire.`,
+  note: "A clear home shortlist saves time — quote only the options your family can actually travel on.",
 });
 
-export const UMRAH_POST_INQUIRY_HTML = buildPostInquiryHtml({
-  topic: "Umrah package styles, durations and cities",
-  focus: "package type, trip length and hotel distance",
-  nextStep: "mention the package style you liked and your travel month",
-  linkHtml: `<a href="/family-umrah-package">Family packages</a>, <a href="/5-star-umrah-package">5 Star packages</a> and <a href="/hotels">hotel shortlists</a>`,
+export const UMRAH_POST_INQUIRY_HTML = wrap({
+  intro:
+    "This Umrah packages hub is for comparing styles, durations and cities side by side. Pick one direction first so your enquiry stays focused.",
+  heading: "Which package style should we quote?",
+  body: `Tell us economy, family, couple, 5-star or a duration you liked. Browse <a href="/family-umrah-package">family</a>, <a href="/5-star-umrah-package">5-star</a> or <a href="/hotels">hotels</a> if you still need a closer match.`,
+  note: "Style labels are a filter — hotel names and night split still need to be written on the quote.",
 });
 
-export const HOTELS_POST_INQUIRY_HTML = buildPostInquiryHtml({
-  topic: "Umrah hotels in Makkah and Madinah",
-  focus: "walking distance, room sharing and star category",
-  nextStep: "name your preferred hotel or star level with travel dates",
-  linkHtml: `<a href="/3-star-umrah-hotels">3 Star hotels</a>, <a href="/5-star-umrah-hotels">5 Star hotels</a> and <a href="/umrah">matching packages</a>`,
+export const HOTELS_POST_INQUIRY_HTML = wrap({
+  intro:
+    "Hotel shortlists work best when you already know city priority (Makkah vs Madinah) and how far your group can walk after prayer.",
+  heading: "Ask for a hotel-matched package",
+  body: `Name a star band or property in the form. Compare <a href="/3-star-umrah-hotels">3-star</a>, <a href="/5-star-umrah-hotels">5-star</a> or return to <a href="/umrah">packages</a> once distance is decided.`,
+  note: "Distance and room type decide comfort more than the star badge alone.",
 });
 
-export const CONTACT_POST_INQUIRY_HTML = buildPostInquiryHtml({
-  topic: "your Umrah enquiry",
-  focus: "dates, city, passengers and hotel preference",
-  nextStep: "include any special needs for elders or children in your message",
-  linkHtml: `<a href="/umrah">package categories</a> and <a href="/guides">Umrah guides</a>`,
+export const CONTACT_POST_INQUIRY_HTML = wrap({
+  intro:
+    "A useful contact message includes month, departure city, passenger count and any elder or room preference — that is enough for a written reply.",
+  heading: "What happens after you message us?",
+  body: `We shortlist practical options around your dates. If you want context first, skim <a href="/umrah">packages</a> or <a href="/guides">guides</a>, then send the form above.`,
+  note: "Write the details once — incomplete messages delay clear hotel and airfare notes.",
 });
 
-export const ABOUT_POST_INQUIRY_HTML = buildPostInquiryHtml({
-  topic: "a clearer Umrah plan with UmrahPackagePrice.pk",
-  focus: "transparent package and hotel comparisons",
-  nextStep: "ask for a written quote after browsing packages or hotels",
-  linkHtml: `<a href="/umrah">Umrah packages</a> and <a href="/about">our approach</a>`,
+export const ABOUT_POST_INQUIRY_HTML = wrap({
+  intro:
+    "UmrahPackagePrice.pk exists to make package and hotel comparisons calmer for Pakistani pilgrims before any deposit.",
+  heading: "Use our approach on your next quote",
+  body: `Browse <a href="/umrah">packages</a> or <a href="/hotels">hotels</a>, then enquire with month, city and passengers so inclusions stay written and specific.`,
+  note: "Transparent planning protects worship time more than marketing labels.",
 });
 
-export const GUIDES_POST_INQUIRY_HTML = buildPostInquiryHtml({
-  topic: "Umrah preparation guides",
-  focus: "rituals, packing, costs and agency checks",
-  nextStep: "share your month and city after reading the guides that match your trip",
-  linkHtml: `<a href="/guides">all guides</a> and <a href="/umrah">package shortlists</a>`,
+export const GUIDES_POST_INQUIRY_HTML = wrap({
+  intro:
+    "Guides prepare the “why”. Packages and hotels handle the “what”. Read one article that matches your stage, then enquire with real dates.",
+  heading: "From reading to a practical quote",
+  body: `After a guide, open <a href="/umrah">Umrah packages</a> or <a href="/hotels">hotels</a>, then use the form above with your month and city.`,
+  note: "Preparation reduces confusion — a written quote still confirms hotels and flights.",
 });
 
 export function categoryPostInquiryHtml(category) {
-  const title = category?.title || category?.heroTitle || "this Umrah page";
+  const title = escapeHtml(
+    category?.title || category?.heroTitle || "this Umrah page",
+  );
   const type = category?.type || "category";
-  const focusByType = {
-    duration: "trip length, night split and flight timing",
-    city: "departure city airfare, hotels and room sharing",
-    month: "seasonal hotel availability and travel-month pricing",
-    star: "hotel category, walking distance and comfort level",
-    category: "package style, hotel distance and inclusions",
-    "hotel-category": "hotel band, distance and package fit",
+
+  const byType = {
+    duration: wrap({
+      intro: `For <strong>${title}</strong>, trip length and flight timing matter as much as hotel distance. Keep leave days realistic before you pay.`,
+      heading: "Confirm this duration on your quote",
+      body: `Mention this day plan in the form with month and passengers. Compare nearby lengths on <a href="/umrah">Umrah packages</a> if leave is flexible.`,
+      note: "Shorter trips need tighter flight buffers — write nights and hotel names clearly.",
+    }),
+    city: wrap({
+      intro: `Departures on <strong>${title}</strong> mainly change airfare and airport timing. Hotel comfort still decides daily energy.`,
+      heading: "City departure checklist",
+      body: `Ask for return flights from your city plus hotel names. Also review <a href="/hotels">Umrah hotels</a> and <a href="/umrah">package styles</a> before locking dates.`,
+      note: "City choice affects tickets first — distance still affects elders most.",
+    }),
+    month: wrap({
+      intro: `<strong>${title}</strong> pricing moves with season, school holidays and hotel demand. Earlier booking protects nearer stays.`,
+      heading: "Month-specific booking tip",
+      body: `Send this travel month with city and passengers. Peak months fill fast — shortlist via <a href="/umrah">packages</a> then enquire above.`,
+      note: "Month is a timing filter; hotel names still belong on the written quote.",
+    }),
+    star: wrap({
+      intro: `<strong>${title}</strong> changes comfort and walking effort — not Umrah validity. Always verify exact hotel names.`,
+      heading: "Star band vs real hotel",
+      body: `Request this hotel level with your dates. Cross-check stays on <a href="/hotels">hotel pages</a> and matching <a href="/umrah">packages</a>.`,
+      note: "Star labels vary by operator — distance on the voucher is what matters.",
+    }),
+    "hotel-category": wrap({
+      intro: `This <strong>${title}</strong> list helps you shortlist stays before choosing a full package from Pakistan.`,
+      heading: "Match hotels to a package quote",
+      body: `Name this hotel band in the enquiry. Then align it with <a href="/umrah">Umrah packages</a> for flights and visa notes.`,
+      note: "Pick distance first, then star — not the other way around.",
+    }),
+    category: wrap({
+      intro: `<strong>${title}</strong> is a package style filter. Room sharing, hotel distance and airfare still need a written check.`,
+      heading: "Lock this style the right way",
+      body: `Mention this style with month, city and passengers. Compare related pages on <a href="/umrah">Umrah packages</a> or <a href="/hotels">hotels</a> if needed.`,
+      note: "Style helps shortlisting — inclusions decide the final booking.",
+    }),
   };
 
-  return buildPostInquiryHtml({
-    topic: title,
-    focus: focusByType[type] || focusByType.category,
-    nextStep: `mention “${title}” with your month and passenger count`,
-    linkHtml: `<a href="/umrah">Umrah packages</a>, <a href="/hotels">Umrah hotels</a> and <a href="/contact">contact support</a>`,
-  });
+  return byType[type] || byType.category;
 }
 
 export function packagePostInquiryHtml(detail) {
-  const title = detail?.title || "this Umrah package";
-  const city = detail?.departureCity || "Pakistan";
-  const days = detail?.days || detail?.duration || "your";
+  const title = escapeHtml(detail?.title || "this Umrah package");
+  const city = escapeHtml(detail?.departureCity || "Pakistan");
+  const days = escapeHtml(detail?.days || detail?.duration || "");
 
-  return buildPostInquiryHtml({
-    topic: title,
-    focus: `${days}-day planning, hotels from ${city} and clear airfare notes`,
-    nextStep: `request a quote for “${title}” with your exact travel month`,
-    linkHtml: `<a href="/umrah">similar packages</a> and <a href="/hotels">hotel alternatives</a>`,
+  return wrap({
+    intro: `<strong>${title}</strong> is a ${days ? `${days}-day ` : ""}plan from <strong>${city}</strong>. Before paying, match hotel names, night split and airfare notes to your exact month.`,
+    heading: "Request this package in writing",
+    body: `Use the form above and name this package. Compare similar options on <a href="/umrah">Umrah packages</a> or tweak hotels via <a href="/hotels">hotel pages</a>.`,
+    note: "One written quote with hotel names beats three vague screenshots.",
   });
 }
 
 export function hotelPostInquiryHtml(hotel) {
-  const name = hotel?.name || hotel?.heroTitle || "this Umrah hotel";
-  const city = hotel?.city || "Makkah or Madinah";
+  const name = escapeHtml(hotel?.name || hotel?.heroTitle || "this Umrah hotel");
+  const city = escapeHtml(hotel?.city || "Makkah or Madinah");
 
-  return buildPostInquiryHtml({
-    topic: name,
-    focus: `location in ${city}, room type and package fit`,
-    nextStep: `ask for a package quote with “${name}” preferred`,
-    linkHtml: `<a href="/hotels">more hotels</a> and <a href="/umrah">Umrah packages</a>`,
+  return wrap({
+    intro: `<strong>${name}</strong> in <strong>${city}</strong> should be quoted with room type, dates and the matching Makkah–Madinah package plan.`,
+    heading: "Prefer this hotel on your package",
+    body: `Ask for a quote with this hotel preference. Browse <a href="/hotels">more hotels</a> or return to <a href="/umrah">packages</a> once distance feels right.`,
+    note: "Hotel preference is useful only when the voucher names the same property.",
   });
 }
 
 export function guidePostInquiryHtml(guide) {
-  const title = guide?.title || "this Umrah guide";
-  return buildPostInquiryHtml({
-    topic: title,
-    focus: "practical preparation before you compare package prices",
-    nextStep: "enquire with your dates after applying the tips from this guide",
-    linkHtml: `<a href="/guides">related guides</a> and <a href="/umrah">package pages</a>`,
+  const title = escapeHtml(guide?.title || "this Umrah guide");
+
+  return wrap({
+    intro: `After reading <strong>${title}</strong>, turn the tips into dates, city and passenger details so your next quote stays practical.`,
+    heading: "Apply this guide to a real enquiry",
+    body: `Use the form above with your month and city. Continue with <a href="/guides">related guides</a> or move to <a href="/umrah">package pages</a> when you are ready to compare prices.`,
+    note: "Guides teach preparation — hotel names and flights still need a written quotation.",
   });
 }

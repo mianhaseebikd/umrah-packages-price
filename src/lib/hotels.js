@@ -1,3 +1,5 @@
+import { buildHotelFaqs, buildHotelCategoryFaqs } from "@/lib/pageFaqs";
+
 function paragraphs(...chunks) {
   return chunks.map((text) => `<p>${text}</p>`).join("\n");
 }
@@ -36,40 +38,7 @@ ${paragraphs(
 }
 
 function buildFaqs(hotel) {
-  return [
-    {
-      q: `Where is ${hotel.name} located?`,
-      a: `${hotel.name} is in ${hotel.city}. It is commonly listed as ${hotel.distance}. Confirm the exact entrance and walking route on your voucher.`,
-    },
-    {
-      q: `Is ${hotel.name} good for families from Pakistan?`,
-      a: `Yes for many families, especially when room sharing and lift access are confirmed. Ask about connecting rooms and elder-friendly floors before booking.`,
-    },
-    {
-      q: `Does a higher star hotel make Umrah more valid?`,
-      a: `No. Umrah validity depends on correctly performing the rituals. Hotel category mainly affects comfort, distance and price.`,
-    },
-    {
-      q: `Can I request ${hotel.name} in a custom package?`,
-      a: `Yes. Share your month, city and passengers in the enquiry form and ask for a written quote with this hotel preference.`,
-    },
-    {
-      q: `Is shuttle service always included?`,
-      a: `Not always. Some stays are walking distance; others rely on shuttle or package transport. Confirm frequency and timing in writing.`,
-    },
-    {
-      q: `What room types are commonly offered?`,
-      a: `Quad, triple and double sharing are common in Pakistan Umrah packages. Couples usually prefer double rooms; families often choose quad or triple.`,
-    },
-    {
-      q: `How early should I book ${hotel.name}?`,
-      a: `Book earlier for Ramadan, December and peak school holidays. Nearer hotels in ${hotel.city} fill faster in those periods.`,
-    },
-    {
-      q: `What if the operator changes the hotel?`,
-      a: `Ask for the replacement hotel name, distance and room basis immediately. Do not accept a vague “similar hotel” without written details.`,
-    },
-  ];
+  return buildHotelFaqs(hotel);
 }
 
 export const HOTEL_CATEGORIES = [
@@ -407,40 +376,11 @@ export function getHotelCategory(slug) {
 <p>Use the hotel cards on this page, open a detail page for FAQs and inclusions guidance, then send an enquiry with travel month, departure city and passenger count. For a wider shortlist across categories, return to the main <a href="/hotels">Umrah hotels</a> page and compare Makkah and Madinah options side by side.</p>
 <blockquote><p>Star labels are only a starting point. Distance, room type and written inclusions decide real comfort for Pakistani Umrah groups.</p></blockquote>
 `,
-    faqs: [
-      {
-        q: `What should I expect from ${meta.title.toLowerCase()}?`,
-        a: `${meta.tagline} Shortlist by walking distance, room sharing and how the hotel fits your Makkah–Madinah night split.`,
-      },
-      {
-        q: `Are ${meta.title.toLowerCase()} good for Pakistani family groups?`,
-        a: `Yes when room type and lifts are confirmed. Families usually compare quad/triple options and elder-friendly access before booking.`,
-      },
-      {
-        q: `Do ${meta.title.toLowerCase()} change Umrah validity?`,
-        a: "No. Rituals decide validity. This hotel band mainly changes comfort, distance and package cost.",
-      },
-      {
-        q: `How many ${meta.title.toLowerCase()} are listed here?`,
-        a: `This page currently highlights ${hotels.length || "selected"} options. Availability for your month can differ, so confirm the exact hotel on the quotation.`,
-      },
-      {
-        q: `Can I mix ${meta.title.toLowerCase()} with another hotel level?`,
-        a: "Yes. Many custom packages use one level in Makkah and another in Madinah when budget or walking needs differ.",
-      },
-      {
-        q: `When should I book ${meta.title.toLowerCase()}?`,
-        a: "Book earlier for Ramadan, December and peak school holidays — nearer properties in this band fill first.",
-      },
-      {
-        q: "What must be written on the quote?",
-        a: "Exact hotel name, distance or shuttle plan, room basis, night split and whether airfare is included for your city.",
-      },
-      {
-        q: "How do I request a date-specific quote?",
-        a: "Use the enquiry form with travel month, departure city, passengers and this hotel category preference.",
-      },
-    ],
+    faqs: buildHotelCategoryFaqs({
+      title: meta.title,
+      tagline: meta.tagline,
+      hotelCount: hotels.length,
+    }),
     whyChoose: [
       {
         title: meta.title,

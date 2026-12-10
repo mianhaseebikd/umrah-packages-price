@@ -6,6 +6,13 @@ import {
   getPackageSlug,
 } from "@/lib/packages";
 import { CITY_PACKAGES, DURATION_PACKAGES } from "@/lib/homeSections";
+import {
+  buildCityFaqs,
+  buildDurationFaqs,
+  buildMonthFaqs,
+  buildStarFaqs,
+  buildStyleFaqs,
+} from "@/lib/pageFaqs";
 
 function uniqueById(list) {
   const seen = new Set();
@@ -106,40 +113,11 @@ export const DURATION_CATEGORIES = DURATION_PACKAGES.map((item) => {
 <p>${item.tagline}. Confirm flight timings carefully — shorter trips leave less buffer for delays. Always request a written quotation for your exact travel month before booking.</p>
 <blockquote><p>Compare hotel distance first, then duration price. A slightly higher package with shorter walks often works better for elders.</p></blockquote>
 `,
-    faqs: [
-      {
-        q: `How much does a ${item.days}-day Umrah package cost from Pakistan?`,
-        a: `Starting prices commonly begin around ${formatPKR(from)} per person. Final cost depends on city, hotel category, season and airfare.`,
-      },
-      {
-        q: `Is ${item.days} days enough for a complete Umrah?`,
-        a: `Yes for many Pakistani pilgrims when flights and transfers are timed well. Keep buffer for rest, prayer and airport delays — elders may prefer a slightly longer stay.`,
-      },
-      {
-        q: `How are Makkah and Madinah nights usually split on a ${item.days}-day trip?`,
-        a: `Operators vary the night split. Always confirm nights in each city on the quotation so walking plans and Ziyarat days stay realistic.`,
-      },
-      {
-        q: `Does a ${item.days}-day package price include flights?`,
-        a: "Some listings include return airfare; others quote flights separately for your dates and city. Confirm airline and baggage rules in writing.",
-      },
-      {
-        q: `Who should choose a ${item.days}-day Umrah package?`,
-        a: `${item.tagline} It suits travellers with fixed leave who still want clear hotel distance and transport details.`,
-      },
-      {
-        q: `Can families travel on a ${item.days}-day package?`,
-        a: "Yes. Confirm room sharing for children and elders, and ask whether connecting rooms or ground-floor options are available.",
-      },
-      {
-        q: `What should I pack for a short ${item.days}-day itinerary?`,
-        a: "Keep packing light: Ihram, comfortable sandals, unscented toiletries, medicines and documents. Shorter trips leave less time for shopping.",
-      },
-      {
-        q: `How do I get a written quote for ${item.days} days?`,
-        a: "Use the enquiry form with travel month, departure city and passenger count. Mention this duration so inclusions stay date-specific.",
-      },
-    ],
+    faqs: buildDurationFaqs({
+      days: item.days,
+      fromPrice: from,
+      tagline: item.tagline,
+    }),
     whyChoose: [
       {
         title: "Clear trip length",
@@ -194,40 +172,7 @@ export const CITY_CATEGORIES = CITY_PACKAGES.map((item) => {
 <p>Published starting prices from ${item.city} commonly begin near ${formatPKR(from)}. Ramadan and peak school holidays usually cost more. Request a written quote for your month and passenger count.</p>
 <blockquote><p>City choice affects airfare more than rituals — compare ${item.city} flight quotes carefully against hotel comfort.</p></blockquote>
 `,
-    faqs: [
-      {
-        q: `What is the Umrah package price from ${item.city}?`,
-        a: `Starting guidance is around ${formatPKR(from)} per person. Exact price depends on days, hotels and airfare for your dates.`,
-      },
-      {
-        q: `Are flights from ${item.city} included in every package?`,
-        a: `Some ${item.city} packages include return airfare; others quote flights separately. Confirm airline, baggage and date-change rules on the quotation.`,
-      },
-      {
-        q: `Can families book Umrah from ${item.city}?`,
-        a: `Yes. Family and couple room options are commonly available on ${item.city} departures — check sharing and hotel distance carefully.`,
-      },
-      {
-        q: `Which durations are popular from ${item.city}?`,
-        a: `Most travellers from ${item.city} shortlist 7 to 15 day plans. Longer stays help if elders need more rest between rituals.`,
-      },
-      {
-        q: `Do ${item.city} departures cost more than other cities?`,
-        a: "Airfare is the main city-driven difference. Hotel category and walking distance still decide a large part of the total.",
-      },
-      {
-        q: `How early should ${item.city} groups book?`,
-        a: "Book earlier for Ramadan, December and peak school holidays so nearer hotels and preferred flight timings stay available.",
-      },
-      {
-        q: `What documents do ${item.city} travellers need?`,
-        a: "Valid passports, photos and any Nusuk-related steps required for your dates. Keep soft copies offline for airport checks.",
-      },
-      {
-        q: `How do I request a ${item.city} quotation?`,
-        a: `Use the enquiry form, select your duration and note departure from ${item.city} with passenger count.`,
-      },
-    ],
+    faqs: buildCityFaqs({ city: item.city, fromPrice: from }),
     whyChoose: [
       {
         title: `${item.city} departures`,
@@ -281,40 +226,7 @@ export const MONTH_CATEGORIES = CALENDAR_MONTHS.map((item) => {
 <p>Hotel category, room sharing, duration and departure city change the final quote. Always confirm Makkah–Madinah nights and transport type in writing.</p>
 <blockquote><p>Month price is a starting signal — hotel distance and airfare for your city decide the real total.</p></blockquote>
 `,
-    faqs: [
-      {
-        q: `How much is Umrah in ${item.label} from Pakistan?`,
-        a: `Starting packages commonly begin around ${formatPKR(from)} per person. Confirm hotels and flights for your dates.`,
-      },
-      {
-        q: `Is ${item.label} a good month for Umrah?`,
-        a: `${item.label} can work well depending on weather preference and leave. Check crowd expectations and hotel availability early.`,
-      },
-      {
-        q: `Do ${item.label} prices usually include airfare?`,
-        a: "Not always. If the package is hotel/visa/transport focused, airfare may be quoted separately for your city and dates.",
-      },
-      {
-        q: `How busy is Umrah travel in ${item.label}?`,
-        a: `Demand shifts with school holidays and seasonal weather. Near-Haram hotels for ${item.label} fill faster when leave periods overlap.`,
-      },
-      {
-        q: `What hotel level works best in ${item.label}?`,
-        a: "Choose by walking needs, not month alone. Elders often benefit from nearer hotels even when ${item.label} rates are higher.",
-      },
-      {
-        q: `Can I customise a ${item.label} package?`,
-        a: `Yes. Share preferred duration, city and room type for a written ${item.label} quotation with exact hotel names.`,
-      },
-      {
-        q: `When should I book for ${item.label}?`,
-        a: `Earlier booking protects hotel distance and flight options — especially if ${item.label} overlaps peak demand.`,
-      },
-      {
-        q: `How do I enquire for ${item.label} travel?`,
-        a: `Use the enquiry form, mention ${item.label} as your travel month, and include passengers plus departure city.`,
-      },
-    ],
+    faqs: buildMonthFaqs({ monthLabel: item.label, fromPrice: from }),
     whyChoose: [
       {
         title: `${item.label} timing`,
@@ -394,20 +306,11 @@ export const STAR_CATEGORIES = [
 <p>Do not compare star rating alone. Check Makkah/Madinah distance, transport type, visa handling and whether airfare is included for your city.</p>
 <blockquote><p>${item.tagline}. Confirm the exact hotel on your written quote — star labels can vary by operator.</p></blockquote>
 `,
-    faqs: [
-      {
-        q: `How much is a ${item.starLabel} Umrah package from Pakistan?`,
-        a: `Starting guidance is around ${formatPKR(from)} per person. Season, city and airfare change the final amount.`,
-      },
-      {
-        q: `Are ${item.starLabel} hotels always close to Haram?`,
-        a: "Not always. Always check published walking distance or shuttle details for both Makkah and Madinah hotels.",
-      },
-      {
-        q: "Is a higher star package more valid for Umrah?",
-        a: "No. Umrah validity depends on correctly performing the rituals. Star rating mainly affects comfort and cost.",
-      },
-    ],
+    faqs: buildStarFaqs({
+      starLabel: item.starLabel,
+      fromPrice: from,
+      tagline: item.tagline,
+    }),
     whyChoose: [
       {
         title: `${item.starLabel} comfort`,
@@ -534,40 +437,12 @@ function buildStyleCategory(meta) {
 <p>When you enquire through UmrahPackagePrice.pk, share travel month, departure city, adults/children count and any hotel preference. We help you compare inclusions clearly so worship stays the focus.</p>
 <blockquote><p>${meta.tagline} Confirm every inclusion in writing before you deposit money.</p></blockquote>
 `,
-    faqs: [
-      {
-        q: `How much does a ${meta.title} cost from Pakistan?`,
-        a: `Starting guidance is around ${formatPKR(from)} per person. Season, city, hotel distance and airfare change the final amount.`,
-      },
-      {
-        q: `Who is ${meta.title} best for?`,
-        a: meta.bestFor,
-      },
-      {
-        q: "What should I confirm before paying?",
-        a: "Exact hotels, walking distance, night split, room type, transport, visa handling and whether airfare is included.",
-      },
-      {
-        q: "Does package style change Umrah validity?",
-        a: "No. Validity depends on correctly performing the rituals. Package style mainly affects comfort and cost.",
-      },
-      {
-        q: "Can families and couples use the same category page?",
-        a: "Yes for browsing, but room sharing differs. Families often need quad/triple rooms; couples usually prefer double rooms.",
-      },
-      {
-        q: "Are flights always included?",
-        a: "Not always. Some listings include return airfare; others quote flights separately for your dates and city.",
-      },
-      {
-        q: "How early should I book?",
-        a: "Book earlier for Ramadan, December and peak school holidays so hotel distance and flight options stay flexible.",
-      },
-      {
-        q: "How do I get a written quote?",
-        a: "Use the enquiry form with your month, city and passenger count. Mention this package style and any hotel preference.",
-      },
-    ],
+    faqs: buildStyleFaqs({
+      title: meta.title,
+      fromPrice: from,
+      bestFor: meta.bestFor,
+      tagline: meta.tagline,
+    }),
     whyChoose: [
       {
         title: meta.title,

@@ -1,3 +1,5 @@
+import { buildPackageFaqs } from "@/lib/pageFaqs";
+
 export const CALENDAR_MONTHS = [
   { value: "01", label: "January", short: "Jan", fromPrice: 178000, image: "/images/packages/makkah-1.jpg" },
   { value: "02", label: "February", short: "Feb", fromPrice: 185000, image: "/images/packages/madinah-1.jpg" },
@@ -477,40 +479,7 @@ export function getPackageDetail(pkg) {
         image: "/images/packages/madinah-1.jpg",
       },
     ],
-    faqs: [
-      {
-        q: `How much does the ${pkg.title} cost from ${pkg.departureCity}?`,
-        a: `This listing starts from ${formatPKR(pkg.pricePerPerson)} per person for a ${days}-day plan. Final price depends on travel month, room sharing and whether airfare is locked for your dates.`,
-      },
-      {
-        q: `What hotels are included in this ${days}-day package?`,
-        a: `Makkah stay is planned at ${pkg.makkahHotel} (${pkg.makkahDistance}) and Madinah at ${pkg.madinahHotel} (${pkg.madinahDistance}). Confirm exact towers and night split on the written quote.`,
-      },
-      {
-        q: `Is ${days} days enough for this ${pkg.packageType} Umrah package?`,
-        a: `Many pilgrims complete Umrah comfortably in ${days} days when flights and transfers are timed well. Elders may prefer a slightly longer buffer if leave allows.`,
-      },
-      {
-        q: `Does the ${pkg.title} include flights from ${pkg.departureCity}?`,
-        a: `Flights are listed as ${pkg.flight}. Always confirm airline, baggage and date change rules on your quotation before paying a deposit.`,
-      },
-      {
-        q: `What room sharing is used on this package?`,
-        a: `This package is commonly offered on ${pkg.roomSharing || "sharing"} basis under ${pkg.hotelCategory} hotels. Couples can request double rooms where available.`,
-      },
-      {
-        q: `Who is this ${pkg.packageType} package best for?`,
-        a: `Pilgrims travelling from ${pkg.departureCity} who want a clear ${days}-day plan with ${pkg.hotelCategory} comfort and transparent hotel distance details.`,
-      },
-      {
-        q: "What should I confirm before booking?",
-        a: "Exact hotels, walking distance or shuttle plan, Makkah–Madinah nights, room type, visa handling, transport and refund policy — all in writing.",
-      },
-      {
-        q: "How do I get a written quote for this package?",
-        a: `Use the enquiry form with your month, passenger count and note “${pkg.title} from ${pkg.departureCity}”. We reply with inclusions for your dates.`,
-      },
-    ],
+    faqs: buildPackageFaqs(pkg, days),
     contentHtml: `
 <p><strong>${pkg.title}</strong> is a ${days}-day Umrah plan from <strong>${pkg.departureCity}</strong> with ${pkg.hotelCategory} hotels on ${pkg.roomSharing || "sharing"} basis. Starting guidance is ${formatPKR(pkg.pricePerPerson)} per person. The itinerary is built so worship time in Makkah and Madinah stays practical, with hotel distance and flight notes shown upfront.</p>
 <p>Makkah nights are planned at ${pkg.makkahHotel} (${pkg.makkahDistance}) and Madinah nights at ${pkg.madinahHotel} (${pkg.madinahDistance}). Flights are listed as ${pkg.flight}. Compare this option against nearby durations and hotel levels before you enquire — a slightly nearer hotel can matter more than a small price difference for elders.</p>

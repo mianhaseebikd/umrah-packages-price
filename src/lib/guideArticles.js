@@ -1,3 +1,5 @@
+import { getGuideFaqs } from "@/lib/pageFaqs";
+
 export const GUIDE_ARTICLES = {
 "how-to-perform-umrah-step-by-step": {
     readTime: "12 min read",
@@ -788,5 +790,10 @@ export const GUIDE_ARTICLES = {
 };
 
 export function getGuideArticle(slug) {
-  return GUIDE_ARTICLES[slug] || null;
+  const article = GUIDE_ARTICLES[slug] || null;
+  if (!article) return null;
+  return {
+    ...article,
+    faqs: getGuideFaqs(slug),
+  };
 }
