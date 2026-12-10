@@ -146,3 +146,27 @@ export function guidePostInquiryHtml(guide) {
     note: "Guides teach preparation — hotel names and flights still need a written quotation.",
   });
 }
+
+export function searchPostInquiryHtml({ city, month, packageType } = {}) {
+  const safeCity = escapeHtml(city || "Pakistan");
+  const safeMonth = escapeHtml(month || "");
+  const safeType = escapeHtml(packageType || "");
+  const focus = [
+    city && `departures from ${safeCity}`,
+    month && `${safeMonth} timing`,
+    packageType && `${safeType} package style`,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  return wrap({
+    intro: `Your search shortlist for <strong>${safeCity}</strong>${
+      month ? ` in <strong>${safeMonth}</strong>` : ""
+    }${packageType ? ` (${safeType})` : ""} is ready to turn into a written quote.`,
+    heading: "Send this search for a clear quotation",
+    body: `Use the form above with the same city, month and travelers. Compare more options on <a href="/umrah">Umrah packages</a> or refine hotels via <a href="/hotels">hotel pages</a>.`,
+    note: focus
+      ? `Keep ${focus} on the quote with exact hotel names.`
+      : "Confirm hotel names, nights and airfare before any deposit.",
+  });
+}

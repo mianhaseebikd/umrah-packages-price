@@ -9,56 +9,40 @@ import MonthPicker from "@/components/ui/MonthPicker";
 import TravelersPicker from "@/components/ui/TravelersPicker";
 import { DEPARTURE_CITIES, PACKAGE_TYPES } from "@/lib/constants";
 
-const MONTH_SLUGS = {
-  "01": "january",
-  "02": "february",
-  "03": "march",
-  "04": "april",
-  "05": "may",
-  "06": "june",
-  "07": "july",
-  "08": "august",
-  "09": "september",
-  "10": "october",
-  "11": "november",
-  "12": "december",
-};
-
-function resolveSearchHref({ city, month, packageType }) {
-  if (city) {
-    return `/${String(city).toLowerCase()}-umrah-package`;
-  }
-
-  const monthKey = String(month || "").slice(-2);
-  if (MONTH_SLUGS[monthKey]) {
-    return `/${MONTH_SLUGS[monthKey]}-umrah-package`;
-  }
-
-  if (/5|luxury|premium/i.test(packageType || "")) {
-    return "/5-star-umrah-package";
-  }
-  if (/economy|standard/i.test(packageType || "")) {
-    return "/3-star-umrah-package";
-  }
-
-  return "/umrah";
+function buildSearchHref({ city, month, packageType, travelers }) {
+  const params = new URLSearchParams();
+  if (city) params.set("city", city);
+  if (month) params.set("month", month);
+  if (packageType) params.set("type", packageType);
+  if (travelers?.adults) params.set("adults", String(travelers.adults));
+  if (travelers?.children) params.set("children", String(travelers.children));
+  const query = params.toString();
+  return query ? `/search?${query}` : "/search";
 }
 
-export default function SearchForm() {
+export default function SearchForm({
+  initialCity = "",
+  initialMonth = "",
+  initialPackageType = "",
+  initialTravelers = null,
+  compact = false,
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [city, setCity] = useState("");
-  const [month, setMonth] = useState("");
-  const [packageType, setPackageType] = useState("");
-  const [travelers, setTravelers] = useState({
-    adults: 2,
-    children: 0,
-    label: "2 Adults",
-  });
+  const [city, setCity] = useState(initialCity);
+  const [month, setMonth] = useState(initialMonth);
+  const [packageType, setPackageType] = useState(initialPackageType);
+  const [travelers, setTravelers] = useState(
+    initialTravelers || {
+      adults: 2,
+      children: 0,
+      label: "2 Adults",
+    },
+  );
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const href = resolveSearchHref({ city, month, packageType });
+    const href = buildSearchHref({ city, month, packageType, travelers });
     startTransition(() => {
       router.push(href);
     });
@@ -68,12 +52,16 @@ export default function SearchForm() {
     <form onSubmit={handleSubmit} className="relative z-20 overflow-visible">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl border border-white/80 bg-white/85 backdrop-blur-xl"
+        className={`pointer-events-none absolute inset-0 border border-white/80 bg-white/85 backdrop-blur-xl ${
+          compact ? "rounded-2xl" : "rounded-2xl"
+        }`}
       />
 
-      <div className="relative z-10 p-4 sm:p-5">
+      <div className={`relative z-10 ${compact ? "p-4 sm:p-5" : "p-4 sm:p-5"}`}>
         <div className="mb-3">
-          <h2 className="text-lg font-semibold text-navy">Search Umrah Packages</h2>
+          <h2 className="text-lg font-semibold text-navy">
+            {compact ? "Refine search" : "Search Umrah Packages"}
+          </h2>
           <p className="mt-0.5 text-sm text-muted">
             Choose city, travel month, package type and travelers
           </p>

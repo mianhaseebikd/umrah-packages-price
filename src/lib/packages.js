@@ -383,7 +383,196 @@ export const UMRAH_PACKAGES = [
     flight: "PIA direct · Karachi → Jeddah",
     includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
   },
+  {
+    id: "dec-isb-std",
+    title: "10 Days Standard Umrah Package from Islamabad",
+    image: "/images/packages/hotel-2.jpg",
+    pricePerPerson: 255000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Islamabad",
+    packageType: "Standard",
+    travelMonth: "12",
+    travelMonthLabel: "December",
+    makkahHotel: "Makarem Ajyad Makkah",
+    makkahDistance: "350m from Haram",
+    madinahHotel: "Shaza Al Madinah",
+    madinahDistance: "280m from Masjid Nabawi",
+    flight: "Saudia · Islamabad → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+    isPopular: true,
+  },
+  {
+    id: "dec-isb-eco",
+    title: "7 Days Economy Umrah Package from Islamabad",
+    image: "/images/packages/makkah-1.jpg",
+    pricePerPerson: 210000,
+    duration: "7 Days / 6 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Islamabad",
+    packageType: "Economy",
+    travelMonth: "12",
+    travelMonthLabel: "December",
+    makkahHotel: "Elaf Kinda Hotel",
+    makkahDistance: "550m from Haram",
+    madinahHotel: "Anwar Al Madinah",
+    madinahDistance: "450m from Masjid Nabawi",
+    flight: "Airblue · Islamabad → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Group transport"],
+  },
+  {
+    id: "dec-isb-prem",
+    title: "12 Days Premium Umrah Package from Islamabad",
+    image: "/images/packages/hotel-1.jpg",
+    pricePerPerson: 345000,
+    duration: "12 Days / 11 Nights",
+    hotelCategory: "5 Star",
+    roomSharing: "Double Sharing",
+    departureCity: "Islamabad",
+    packageType: "Premium",
+    travelMonth: "12",
+    travelMonthLabel: "December",
+    makkahHotel: "Conrad Makkah",
+    makkahDistance: "120m from Haram",
+    madinahHotel: "Oberoi Madinah",
+    madinahDistance: "200m from Masjid Nabawi",
+    flight: "Saudia · Islamabad → Madinah",
+    includes: ["Visa", "Return flights", "Hotels", "Private transfer", "Breakfast"],
+    isPopular: true,
+  },
+  {
+    id: "dec-khi-std",
+    title: "10 Days Standard Umrah Package from Karachi",
+    image: "/images/packages/makkah-2.jpg",
+    pricePerPerson: 238000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Karachi",
+    packageType: "Standard",
+    travelMonth: "12",
+    travelMonthLabel: "December",
+    makkahHotel: "Swissotel Makkah",
+    makkahDistance: "300m from Haram",
+    madinahHotel: "Saja Al Madinah",
+    madinahDistance: "400m from Masjid Nabawi",
+    flight: "PIA · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
 ];
+
+function matchesPackageType(pkg, type) {
+  const value = String(type || "").trim();
+  if (!value) return true;
+  const normalized = value.toLowerCase();
+  const pkgType = String(pkg.packageType || "").toLowerCase();
+  const hotel = String(pkg.hotelCategory || "").toLowerCase();
+  const title = String(pkg.title || "").toLowerCase();
+
+  if (normalized === "5-star" || normalized === "5 star") {
+    return hotel.includes("5") || title.includes("5 star") || pkgType.includes("5");
+  }
+  if (normalized === "ramadan") {
+    return pkgType.includes("ramadan") || title.includes("ramadan");
+  }
+  if (normalized === "december") {
+    return pkg.travelMonth === "12" || pkgType.includes("december");
+  }
+  return pkgType === normalized;
+}
+
+function matchesCity(pkg, city) {
+  if (!city) return true;
+  return (
+    String(pkg.departureCity || "").toLowerCase() ===
+    String(city).toLowerCase()
+  );
+}
+
+function matchesMonth(pkg, month) {
+  if (!month) return true;
+  const key = String(month).slice(-2);
+  return String(pkg.travelMonth || "") === key;
+}
+
+/**
+ * Filter packages for the home search form.
+ * Tries exact city+month+type first, then relaxes filters so results stay useful.
+ */
+export function searchPackages({
+  city = "",
+  month = "",
+  packageType = "",
+} = {}) {
+  const all = UMRAH_PACKAGES;
+  const filters = {
+    city: Boolean(city),
+    month: Boolean(month),
+    packageType: Boolean(packageType),
+  };
+
+  const apply = (useCity, useMonth, useType) =>
+    all.filter(
+      (pkg) =>
+        (!useCity || matchesCity(pkg, city)) &&
+        (!useMonth || matchesMonth(pkg, month)) &&
+        (!useType || matchesPackageType(pkg, packageType)),
+    );
+
+  const strategies = [
+    {
+      mode: "exact",
+      label: "Exact matches for your search",
+      packages: apply(filters.city, filters.month, filters.packageType),
+    },
+    {
+      mode: "city-type",
+      label: "Closest matches by city and package type",
+      packages: apply(filters.city, false, filters.packageType),
+    },
+    {
+      mode: "city-month",
+      label: "Closest matches by city and travel month",
+      packages: apply(filters.city, filters.month, false),
+    },
+    {
+      mode: "city",
+      label: "Packages from your selected city",
+      packages: apply(filters.city, false, false),
+    },
+    {
+      mode: "type",
+      label: "Packages matching your package type",
+      packages: apply(false, false, filters.packageType),
+    },
+    {
+      mode: "all",
+      label: "All Umrah packages from Pakistan",
+      packages: all,
+    },
+  ];
+
+  const hit = strategies.find((item) => item.packages.length > 0) || strategies.at(-1);
+  const sorted = [...hit.packages].sort(
+    (a, b) => a.pricePerPerson - b.pricePerPerson,
+  );
+
+  return {
+    packages: sorted,
+    mode: hit.mode,
+    label: hit.label,
+    exact: hit.mode === "exact" && sorted.length > 0,
+    filters: {
+      city: city || "",
+      month: month || "",
+      packageType: packageType || "",
+    },
+    total: sorted.length,
+    fromPrice: sorted[0]?.pricePerPerson || null,
+  };
+}
 
 export function formatPKR(amount) {
   return `Rs ${amount.toLocaleString("en-PK")}`;
