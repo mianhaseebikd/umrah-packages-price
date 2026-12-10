@@ -53,18 +53,25 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("login error", error);
-    const message = String(error?.message || "");
+    const message = String(error?.message || error?.errmsg || "");
+    const isBadAuth = /bad auth|authentication failed|codeName": "AtlasError"/i.test(
+      message,
+    );
     const isAtlasIp =
-      /IP that isn't whitelisted|MongoServerError|MongooseServerSelectionError|Could not connect to any servers/i.test(
+      /IP that isn't whitelisted|Could not connect to any servers|MongooseServerSelectionError|ReplicaSetNoPrimary/i.test(
         message,
       );
-    return NextResponse.json(
-      {
-        error: isAtlasIp
-          ? "Database unreachable. In MongoDB Atlas → Network Access, allow your current IP (or 0.0.0.0/0 for testing), then try again."
-          : "Login failed. Check MongoDB connection and admin credentials.",
-      },
-      { status: 500 },
-    );
+
+    let errorText =
+      "Login failed. Check MongoDB connection and admin credentials.";
+    if (isBadAuth) {
+      errorText =
+        "MongoDB Atlas username/password wrong. Open Atlas → Database Access, reset DB user password, then update MONGODB_URI in .env.local and restart npm run dev.";
+    } else if (isAtlasIp) {
+      errorText =
+        "Database unreachable. In MongoDB Atlas → Network Access, allow your current IP (or 0.0.0.0/0 for testing), then try again.";
+    }
+
+    return NextResponse.json({ error: errorText }, { status: 500 });
   }
 }
