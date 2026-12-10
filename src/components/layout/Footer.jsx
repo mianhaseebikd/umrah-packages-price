@@ -16,6 +16,7 @@ const QUICK_LINKS = [
   { label: "7 Days Umrah", href: "/7-days-umrah-package" },
   { label: "City packages", href: "/karachi-umrah-package" },
   { label: "5-Star packages", href: "/5-star-umrah-package" },
+  { label: "Compare packages", href: "/compare" },
   { label: "Hotels", href: "/hotels" },
   { label: "Guides", href: "/guides" },
 ];

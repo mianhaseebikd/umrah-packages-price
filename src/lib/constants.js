@@ -78,6 +78,7 @@ export const NAV_LINKS = [
       { label: "Anwar Al Madinah", href: "/hotels/anwar-al-madinah" },
     ],
   },
+  { label: "Compare", href: "/compare" },
   { label: "Guides", href: "/guides" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
