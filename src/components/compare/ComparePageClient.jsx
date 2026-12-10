@@ -116,7 +116,7 @@ export default function ComparePageClient() {
   };
 
   return (
-    <div className={`bg-white ${count > 0 ? "pb-28" : ""}`}>
+    <div className={`bg-white ${count > 0 ? "pb-20" : ""}`}>
       <section className="relative w-full px-5 pt-1">
         <div className="relative w-full">
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]">
@@ -198,7 +198,10 @@ export default function ComparePageClient() {
 
       <GuideFaqs faqs={COMPARE_FAQS} />
       <UmrahInquiry />
-      <PostInquiryContent html={COMPARE_POST_INQUIRY_HTML} />
+      <PostInquiryContent
+        html={COMPARE_POST_INQUIRY_HTML}
+        className="!bg-white !py-5 sm:!py-6"
+      />
 
       <CompareBar onCompare={handleCompare} />
     </div>
