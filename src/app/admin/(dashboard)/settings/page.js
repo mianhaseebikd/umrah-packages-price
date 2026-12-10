@@ -43,7 +43,7 @@ export default function AdminSettingsPage() {
         <p className="mt-1 text-sm text-muted">Site contact and brand details.</p>
       </div>
 
-      <form onSubmit={onSave} className="card-shadow space-y-4 rounded-2xl bg-white p-5">
+      <form onSubmit={onSave} className="space-y-4 rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)]">
         {[
           ["siteName", "Site name"],
           ["tagline", "Tagline"],

@@ -75,7 +75,7 @@ export default function AdminPagesPage() {
       </div>
 
       <form onSubmit={onSave} className="space-y-5">
-        <div className="card-shadow rounded-2xl bg-white p-5">
+        <div className="rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)]">
           <h2 className="text-lg font-semibold text-navy">SEO</h2>
           <div className="mt-3 grid gap-3">
             <label className="text-sm">
@@ -114,7 +114,7 @@ export default function AdminPagesPage() {
           ["durations", "Duration section", durations, ["eyebrow", "title", "subtitle"]],
           ["cities", "Cities section", cities, ["eyebrow", "title", "subtitle"]],
         ].map(([key, label, values, fields]) => (
-          <div key={key} className="card-shadow rounded-2xl bg-white p-5">
+          <div key={key} className="rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)]">
             <h2 className="text-lg font-semibold text-navy">{label}</h2>
             <div className="mt-3 grid gap-3">
               {fields.map((field) => (

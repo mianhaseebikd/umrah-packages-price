@@ -113,7 +113,7 @@ export default function AdminPackagesPage() {
         </p>
       </div>
 
-      <form onSubmit={onSave} className="card-shadow space-y-4 rounded-2xl bg-white p-5">
+      <form onSubmit={onSave} className="space-y-4 rounded-2xl border border-[#d7e0ea] bg-white p-5 shadow-[0_1px_2px_rgba(15,28,46,0.04)]">
         <h2 className="text-lg font-semibold text-navy">
           {editingId ? "Edit package" : "Add package"}
         </h2>
@@ -214,8 +214,8 @@ export default function AdminPackagesPage() {
         {message ? <p className="text-sm text-teal">{message}</p> : null}
       </form>
 
-      <div className="card-shadow overflow-hidden rounded-2xl bg-white">
-        <div className="border-b border-border px-5 py-4">
+      <div className="overflow-hidden rounded-2xl border border-[#d7e0ea] bg-white shadow-[0_1px_2px_rgba(15,28,46,0.04)]">
+        <div className="border-b border-[#d7e0ea] px-5 py-4">
           <h2 className="font-semibold text-navy">All packages ({items.length})</h2>
         </div>
         {loading ? (
