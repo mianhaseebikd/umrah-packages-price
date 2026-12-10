@@ -44,26 +44,31 @@ export async function ensureCmsPagesSeeded() {
       continue;
     }
     const patch = {};
-    if (!existing.h1 && def.h1) patch.h1 = def.h1;
-    if (!existing.shortDescription && def.shortDescription) {
+    const missing = (v) => v === undefined || v === null;
+    if (missing(existing.h1) && def.h1) patch.h1 = def.h1;
+    if (missing(existing.shortDescription) && def.shortDescription) {
       patch.shortDescription = def.shortDescription;
     }
-    if (!existing.description1 && def.description1) {
+    if (missing(existing.description1) && def.description1) {
       patch.description1 = def.description1;
     }
-    if (!existing.description2 && def.description2) {
+    if (missing(existing.description2) && def.description2) {
       patch.description2 = def.description2;
     }
-    if (!existing.description3 && def.description3) {
+    if (missing(existing.description3) && def.description3) {
       patch.description3 = def.description3;
     }
-    if ((!existing.faqs || !existing.faqs.length) && def.faqs?.length) {
+    if (
+      (missing(existing.faqs) ||
+        (Array.isArray(existing.faqs) && existing.faqs.length === 0)) &&
+      def.faqs?.length
+    ) {
       patch.faqs = def.faqs;
     }
-    if (!existing.seo?.metaKeywords && def.seo?.metaKeywords) {
+    if (missing(existing.seo?.metaKeywords) && def.seo?.metaKeywords) {
       patch.seo = { ...(existing.seo || {}), ...def.seo };
     }
-    if (!existing.pageUrl && def.pageUrl) patch.pageUrl = def.pageUrl;
+    if (missing(existing.pageUrl) && def.pageUrl) patch.pageUrl = def.pageUrl;
     if (Object.keys(patch).length) {
       await Page.findOneAndUpdate({ slug: def.slug }, { $set: patch });
     }
