@@ -73,12 +73,12 @@ export default function ComparisonTable({ packages, onRemove }) {
   const bestValue = getBestValuePackage(packages);
 
   return (
-    <div className="card-shadow overflow-hidden rounded-2xl bg-white">
+    <div className="overflow-hidden rounded-2xl border border-border bg-white">
       <div className="overflow-x-auto">
-        <table className="min-w-full border-separate border-spacing-0">
+        <table className="min-w-full border-collapse">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 min-w-[160px] bg-[#F7F9FC] px-4 py-4 text-left text-sm font-semibold text-navy">
+              <th className="sticky left-0 z-10 min-w-[160px] border border-border bg-[#F7F9FC] px-4 py-4 text-left text-sm font-semibold text-navy">
                 Feature
               </th>
               {packages.map((pkg) => {
@@ -88,7 +88,10 @@ export default function ComparisonTable({ packages, onRemove }) {
                 if (closest?.id === pkg.id) badges.push("Closest Haram");
 
                 return (
-                  <th key={pkg.id} className="min-w-[240px] px-4 py-4 text-left align-top">
+                  <th
+                    key={pkg.id}
+                    className="min-w-[240px] border border-border bg-white px-4 py-4 text-left align-top"
+                  >
                     <div className="relative mb-3 h-32 overflow-hidden rounded-xl bg-light-blue">
                       <Image
                         src={pkg.image}
@@ -129,9 +132,15 @@ export default function ComparisonTable({ packages, onRemove }) {
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((row) => (
-              <tr key={row.key} className="align-top">
-                <td className="sticky left-0 z-10 bg-[#F7F9FC] px-4 py-3 text-sm font-medium text-muted">
+            {ROWS.map((row, index) => (
+              <tr
+                key={row.key}
+                className={cn(
+                  "align-top",
+                  index % 2 === 0 ? "bg-white" : "bg-[#F8FBFD]",
+                )}
+              >
+                <td className="sticky left-0 z-10 border border-border bg-[#F7F9FC] px-4 py-3 text-sm font-medium text-muted">
                   {row.label}
                 </td>
                 {packages.map((pkg) => {
@@ -144,7 +153,7 @@ export default function ComparisonTable({ packages, onRemove }) {
                     <td
                       key={`${pkg.id}-${row.key}`}
                       className={cn(
-                        "px-4 py-3 text-sm text-navy",
+                        "border border-border px-4 py-3 text-sm text-navy",
                         isBest && "font-semibold text-teal",
                       )}
                     >
