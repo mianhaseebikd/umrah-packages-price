@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import CompareSearchForm from "@/components/compare/CompareSearchForm";
@@ -67,12 +67,6 @@ export default function ComparePageClient() {
   const [userSearched, setUserSearched] = useState(false);
   const [ipReady, setIpReady] = useState(false);
   const [showResult, setShowResult] = useState(false);
-  const selectionSignature = useMemo(
-    () => selected.map((pkg) => pkg.id).join("|"),
-    [selected],
-  );
-  const lastSelectionRef = useRef("");
-  const comparedSelectionRef = useRef("");
 
   useEffect(() => {
     let active = true;
@@ -89,31 +83,11 @@ export default function ComparePageClient() {
     };
   }, [userSearched]);
 
-  // After result is open, any add/remove should bring the bottom bar back.
+  // Keep compare panel open while any packages remain; clear only when all removed.
   useEffect(() => {
     if (!hydrated) return;
-
-    if (!lastSelectionRef.current) {
-      lastSelectionRef.current = selectionSignature;
-      return;
-    }
-
-    if (lastSelectionRef.current === selectionSignature) return;
-    lastSelectionRef.current = selectionSignature;
-
-    if (count < 2) {
-      setShowResult(false);
-      comparedSelectionRef.current = "";
-      return;
-    }
-
-    if (
-      showResult &&
-      selectionSignature !== comparedSelectionRef.current
-    ) {
-      setShowResult(false);
-    }
-  }, [selectionSignature, showResult, count, hydrated]);
+    if (count === 0) setShowResult(false);
+  }, [count, hydrated]);
 
   const result = useMemo(
     () =>
@@ -126,7 +100,7 @@ export default function ComparePageClient() {
   );
 
   const packages = useMemo(() => result.packages.slice(0, 8), [result.packages]);
-  const compared = showResult && count >= 2 ? enrichPackages(selected) : [];
+  const compared = showResult && count > 0 ? enrichPackages(selected) : [];
   const showBar = hydrated && count > 0 && !showResult;
 
   const handleSearch = () => {
@@ -136,7 +110,6 @@ export default function ComparePageClient() {
 
   const handleCompare = () => {
     if (count < 2) return;
-    comparedSelectionRef.current = selectionSignature;
     setShowResult(true);
     requestAnimationFrame(() => {
       document
@@ -206,7 +179,7 @@ export default function ComparePageClient() {
         </Container>
       </section>
 
-      {showResult && count >= 2 ? (
+      {showResult && count > 0 ? (
         <section id="compare-result" className="scroll-mt-24 bg-white py-8 sm:py-12">
           <Container className="space-y-6">
             <div className="mx-auto max-w-3xl text-center">
