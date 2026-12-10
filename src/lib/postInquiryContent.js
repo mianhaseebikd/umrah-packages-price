@@ -147,6 +147,14 @@ export function guidePostInquiryHtml(guide) {
   });
 }
 
+export const COMPARE_POST_INQUIRY_HTML = wrap({
+  intro:
+    "After comparing packages side by side, keep only the options that match your leave days, walking comfort and room sharing needs.",
+  heading: "What to send after you compare",
+  body: `Use the enquiry form above with your month, city and passengers. Mention the package titles you shortlisted, or browse <a href="/umrah">Umrah packages</a> and <a href="/hotels">hotels</a> if you still need one more option.`,
+  note: "A written quote with hotel names beats comparing screenshots alone.",
+});
+
 export function searchPostInquiryHtml({ city, month, packageType } = {}) {
   const safeCity = escapeHtml(city || "Pakistan");
   const safeMonth = escapeHtml(month || "");

@@ -6,6 +6,7 @@ import Image from "next/image";
 import CompareSearchForm from "@/components/compare/CompareSearchForm";
 import CompareResultsList from "@/components/compare/CompareResultsList";
 import CompareBar from "@/components/home/CompareBar";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import Container from "@/components/ui/Container";
 import { useCompare } from "@/context/CompareContext";
 import {
@@ -14,6 +15,7 @@ import {
 } from "@/lib/detectCity";
 import { enrichPackages } from "@/lib/packageDetails";
 import { searchPackages } from "@/lib/packages";
+import { COMPARE_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
 
 const ComparisonTable = dynamic(
   () => import("@/components/compare/ComparisonTable"),
@@ -196,6 +198,7 @@ export default function ComparePageClient() {
 
       <GuideFaqs faqs={COMPARE_FAQS} />
       <UmrahInquiry />
+      <PostInquiryContent html={COMPARE_POST_INQUIRY_HTML} />
 
       <CompareBar onCompare={handleCompare} />
     </div>
