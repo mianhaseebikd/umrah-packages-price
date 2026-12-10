@@ -12,18 +12,18 @@ function DurationCard({ item }) {
     <Link
       href={`/${item.days}-days-umrah-package`}
       prefetch={false}
-      className="card-shadow card-shadow-lift group relative block h-[168px] overflow-hidden rounded-[18px] bg-white font-sans text-navy hover:text-navy"
+      className="card-shadow card-shadow-lift group relative block h-[148px] overflow-hidden rounded-[16px] bg-white font-sans text-navy hover:text-navy"
     >
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>
           <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-            <path d="M0.02,0 C0.42,0.24 0.42,0.76 0.02,1 L1,1 L1,0 Z" />
+            <path d="M0.02,0 C0.24,0.22 0.24,0.78 0.02,1 L1,1 L1,0 Z" />
           </clipPath>
         </defs>
       </svg>
 
       <div
-        className="absolute inset-y-0 right-0 z-[1] w-[48%]"
+        className="absolute inset-y-0 right-0 z-[1] w-[46%]"
         style={{ clipPath: `url(#${clipId})` }}
       >
         <Image
@@ -38,13 +38,13 @@ function DurationCard({ item }) {
       </div>
 
       <svg
-        className="pointer-events-none absolute inset-y-0 right-0 z-[2] h-full w-[48%]"
+        className="pointer-events-none absolute inset-y-0 right-0 z-[2] h-full w-[46%]"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         aria-hidden
       >
         <path
-          d="M2,0 C42,24 42,76 2,100"
+          d="M2,0 C24,22 24,78 2,100"
           fill="none"
           stroke="var(--gold)"
           strokeWidth="2"
@@ -52,17 +52,17 @@ function DurationCard({ item }) {
         />
       </svg>
 
-      <div className="relative z-[3] flex h-full w-[58%] flex-col justify-between px-3.5 py-3">
+      <div className="relative z-[3] flex h-full w-[60%] flex-col justify-between px-3.5 py-2.5">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-md bg-teal px-2 py-[3px] text-[11px] font-semibold text-white">
             <CalendarDays className="h-3 w-3 shrink-0" strokeWidth={2.3} />
             {item.days} Days
           </span>
 
-          <h3 className="mt-2 text-[15px] leading-snug font-bold tracking-tight text-navy transition-colors group-hover:text-teal-hover sm:text-[16px]">
+          <h3 className="mt-1.5 text-[15px] leading-snug font-bold tracking-tight text-navy transition-colors group-hover:text-teal-hover sm:text-[16px]">
             {item.title}
           </h3>
-          <p className="mt-1 text-[12px] leading-4 text-muted sm:text-[13px]">
+          <p className="mt-0.5 text-[12px] leading-4 text-muted sm:text-[13px]">
             {item.tagline}
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function DurationPackages() {
   return (
     <section
       id="duration-packages"
-      className="bg-[#fffbf3] py-12 font-sans sm:py-16"
+      className="bg-[#fffbf3] py-10 font-sans sm:py-12"
     >
       <Container>
         <div className="mx-auto max-w-2xl text-center">
@@ -106,7 +106,7 @@ export default function DurationPackages() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {DURATION_PACKAGES.map((item) => (
             <DurationCard key={item.id} item={item} />
           ))}
