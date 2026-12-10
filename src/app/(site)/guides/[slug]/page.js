@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import Container from "@/components/ui/Container";
@@ -7,6 +8,7 @@ import GuideFaqs from "@/components/guides/GuideFaqs";
 import GuideCtaBanner from "@/components/guides/GuideCtaBanner";
 import RelatedGuides from "@/components/guides/RelatedGuides";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
+import RouteFallback from "@/components/ui/RouteFallback";
 import { GUIDES } from "@/lib/guides";
 import { getGuideArticle } from "@/lib/guideArticles";
 import { guidePostInquiryHtml } from "@/lib/postInquiryContent";
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function GuideDetailPage({ params }) {
+async function GuideDetailContent({ params }) {
   const { slug } = await params;
   const guide = GUIDES.find((item) => item.slug === slug);
   if (!guide) notFound();
@@ -53,5 +55,13 @@ export default async function GuideDetailPage({ params }) {
       <PostInquiryContent html={guidePostInquiryHtml(guide)} />
       <RelatedGuides currentSlug={slug} />
     </>
+  );
+}
+
+export default function GuideDetailPage({ params }) {
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <GuideDetailContent params={params} />
+    </Suspense>
   );
 }

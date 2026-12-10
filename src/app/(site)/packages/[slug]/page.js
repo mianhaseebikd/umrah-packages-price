@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import PackageDetailHero from "@/components/packages/PackageDetailHero";
 import PackageDetailContent from "@/components/packages/PackageDetailContent";
@@ -8,6 +9,7 @@ import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahCategoryContent from "@/components/umrah/UmrahCategoryContent";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
+import RouteFallback from "@/components/ui/RouteFallback";
 import { packagePostInquiryHtml } from "@/lib/postInquiryContent";
 import {
   getPackageBySlug,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function PackageDetailPage({ params }) {
+async function PackageDetailContentPage({ params }) {
   const { slug } = await params;
   const pkg = getPackageBySlug(slug);
   if (!pkg) notFound();
@@ -52,5 +54,13 @@ export default async function PackageDetailPage({ params }) {
       <UmrahInquiry />
       <PostInquiryContent html={packagePostInquiryHtml(detail)} />
     </>
+  );
+}
+
+export default function PackageDetailPage({ params }) {
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <PackageDetailContentPage params={params} />
+    </Suspense>
   );
 }

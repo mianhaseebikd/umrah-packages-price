@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import UmrahCategoryPage from "@/components/umrah/UmrahCategoryPage";
 import HotelCategoryPage from "@/components/hotels/HotelCategoryPage";
+import RouteFallback from "@/components/ui/RouteFallback";
 import { getAllSeoStaticParams, getSeoPage } from "@/lib/seoRoutes";
 
 export function generateStaticParams() {
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function SeoLandingPage({ params }) {
+async function SeoLandingContent({ params }) {
   const { seoSlug } = await params;
   const page = getSeoPage(seoSlug);
   if (!page?.category) notFound();
@@ -29,4 +31,12 @@ export default async function SeoLandingPage({ params }) {
   }
 
   return <UmrahCategoryPage category={page.category} />;
+}
+
+export default function SeoLandingPage({ params }) {
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <SeoLandingContent params={params} />
+    </Suspense>
+  );
 }

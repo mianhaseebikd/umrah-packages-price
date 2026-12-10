@@ -17,8 +17,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-white font-sans text-text">
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body
+        className="flex min-h-full flex-col bg-white font-sans text-text"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

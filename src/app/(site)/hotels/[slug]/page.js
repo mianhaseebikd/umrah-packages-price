@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import HotelDetailPage from "@/components/hotels/HotelDetailPage";
+import RouteFallback from "@/components/ui/RouteFallback";
 import { HOTELS, getHotelBySlug } from "@/lib/hotels";
 
 export function generateStaticParams() {
@@ -16,9 +18,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function HotelPage({ params }) {
+async function HotelPageContent({ params }) {
   const { slug } = await params;
   const hotel = getHotelBySlug(slug);
   if (!hotel) notFound();
   return <HotelDetailPage hotel={hotel} />;
+}
+
+export default function HotelPage({ params }) {
+  return (
+    <Suspense fallback={<RouteFallback variant="hotel" />}>
+      <HotelPageContent params={params} />
+    </Suspense>
+  );
 }
