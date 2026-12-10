@@ -1,0 +1,518 @@
+export const CALENDAR_MONTHS = [
+  { value: "01", label: "January", short: "Jan", fromPrice: 178000, image: "/images/packages/makkah-1.jpg" },
+  { value: "02", label: "February", short: "Feb", fromPrice: 185000, image: "/images/packages/madinah-1.jpg" },
+  { value: "03", label: "March", short: "Mar", fromPrice: 198000, image: "/images/packages/makkah-3.jpg" },
+  { value: "04", label: "April", short: "Apr", fromPrice: 172000, image: "/images/packages/pkg-1.jpg" },
+  { value: "05", label: "May", short: "May", fromPrice: 168000, image: "/images/packages/makkah-4.jpg" },
+  { value: "06", label: "June", short: "Jun", fromPrice: 210000, image: "/images/packages/madinah-2.jpg" },
+  { value: "07", label: "July", short: "Jul", fromPrice: 225000, image: "/images/packages/hotel-1.jpg" },
+  { value: "08", label: "August", short: "Aug", fromPrice: 205000, image: "/images/packages/makkah-night.jpg" },
+  { value: "09", label: "September", short: "Sep", fromPrice: 188000, image: "/images/packages/makkah-1.jpg" },
+  { value: "10", label: "October", short: "Oct", fromPrice: 175000, image: "/images/packages/madinah-1.jpg" },
+  { value: "11", label: "November", short: "Nov", fromPrice: 182000, image: "/images/packages/makkah-3.jpg" },
+  { value: "12", label: "December", short: "Dec", fromPrice: 195000, image: "/images/packages/pkg-1.jpg" },
+];
+
+/** @deprecated use CALENDAR_MONTHS */
+export const PACKAGE_MONTHS = [
+  { label: "All Months", value: "all" },
+  ...CALENDAR_MONTHS.map((m) => ({ label: m.label, value: m.value })),
+];
+
+export const UMRAH_PACKAGES = [
+  {
+    id: "jan-eco",
+    title: "7 Days Economy Umrah Package from Karachi",
+    image: "/images/packages/makkah-1.jpg",
+    pricePerPerson: 178000,
+    duration: "7 Days / 6 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Karachi",
+    packageType: "Economy",
+    travelMonth: "01",
+    travelMonthLabel: "January",
+    makkahHotel: "Al Kiswah Inn",
+    makkahDistance: "650m from Haram",
+    madinahHotel: "Anwar Al Madinah",
+    madinahDistance: "400m from Masjid Nabawi",
+    flight: "PIA direct · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+  {
+    id: "jan-prem",
+    title: "12 Days Premium Umrah Package from Islamabad",
+    image: "/images/packages/hotel-1.jpg",
+    pricePerPerson: 325000,
+    duration: "12 Days / 11 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Double Sharing",
+    departureCity: "Islamabad",
+    packageType: "Premium",
+    travelMonth: "01",
+    travelMonthLabel: "January",
+    makkahHotel: "Swissotel Makkah",
+    makkahDistance: "150m from Haram",
+    madinahHotel: "Shaza Al Madinah",
+    madinahDistance: "200m from Masjid Nabawi",
+    flight: "Saudia · Islamabad → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Private transport", "Meals"],
+  },
+  {
+    id: "feb-eco",
+    title: "8 Days Economy Umrah Package from Multan",
+    image: "/images/packages/madinah-1.jpg",
+    pricePerPerson: 185000,
+    duration: "8 Days / 7 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Multan",
+    packageType: "Economy",
+    travelMonth: "02",
+    travelMonthLabel: "February",
+    makkahHotel: "Elaf Kinda Hotel",
+    makkahDistance: "800m from Haram",
+    madinahHotel: "Saja Al Madinah",
+    madinahDistance: "550m from Masjid Nabawi",
+    flight: "Airblue · Multan → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Group transport"],
+  },
+  {
+    id: "feb-std",
+    title: "10 Days Standard Umrah Package from Peshawar",
+    image: "/images/packages/madinah-2.jpg",
+    pricePerPerson: 268000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Peshawar",
+    packageType: "Standard",
+    travelMonth: "02",
+    travelMonthLabel: "February",
+    makkahHotel: "Makkah Hotel",
+    makkahDistance: "450m from Haram",
+    madinahHotel: "Millennium Al Aqeeq",
+    madinahDistance: "180m from Masjid Nabawi",
+    flight: "Fly Jinnah · Peshawar → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Breakfast"],
+  },
+  {
+    id: "mar-prem",
+    title: "12 Days Premium Umrah Package from Lahore",
+    image: "/images/packages/hotel-2.jpg",
+    pricePerPerson: 355000,
+    duration: "12 Days / 11 Nights",
+    hotelCategory: "5 Star",
+    roomSharing: "Double Sharing",
+    departureCity: "Lahore",
+    packageType: "Premium",
+    travelMonth: "03",
+    travelMonthLabel: "March",
+    makkahHotel: "Conrad Makkah",
+    makkahDistance: "120m from Haram",
+    madinahHotel: "Anwar Al Madinah Movenpick",
+    madinahDistance: "220m from Masjid Nabawi",
+    flight: "PIA · Lahore → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Private transport", "Meals"],
+  },
+  {
+    id: "mar-std",
+    title: "9 Days Standard Umrah Package from Karachi",
+    image: "/images/packages/makkah-3.jpg",
+    pricePerPerson: 198000,
+    duration: "9 Days / 8 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Karachi",
+    packageType: "Standard",
+    travelMonth: "03",
+    travelMonthLabel: "March",
+    makkahHotel: "Hilton Suites Makkah",
+    makkahDistance: "300m from Haram",
+    madinahHotel: "Dallah Taibah Hotel",
+    madinahDistance: "350m from Masjid Nabawi",
+    flight: "Serene Air · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+  {
+    id: "apr-eco",
+    title: "7 Days Economy Umrah Package from Karachi",
+    image: "/images/packages/makkah-night.jpg",
+    pricePerPerson: 172000,
+    duration: "7 Days / 6 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Karachi",
+    packageType: "Economy",
+    travelMonth: "04",
+    travelMonthLabel: "April",
+    makkahHotel: "Ajyad Makkah Hotel",
+    makkahDistance: "900m from Haram",
+    madinahHotel: "Al Haram Hotel Madinah",
+    madinahDistance: "600m from Masjid Nabawi",
+    flight: "Airblue · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Group transport"],
+  },
+  {
+    id: "apr-std",
+    title: "9 Days Standard Umrah Package from Islamabad",
+    image: "/images/packages/pkg-1.jpg",
+    pricePerPerson: 255000,
+    duration: "9 Days / 8 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Islamabad",
+    packageType: "Standard",
+    travelMonth: "04",
+    travelMonthLabel: "April",
+    makkahHotel: "Hilton Suites Makkah",
+    makkahDistance: "300m from Haram",
+    madinahHotel: "Dallah Taibah Hotel",
+    madinahDistance: "350m from Masjid Nabawi",
+    flight: "Saudia · Islamabad → Madinah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+  {
+    id: "may-eco",
+    title: "7 Days Economy Umrah Package from Lahore",
+    image: "/images/packages/makkah-1.jpg",
+    pricePerPerson: 168000,
+    duration: "7 Days / 6 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Lahore",
+    packageType: "Economy",
+    travelMonth: "05",
+    travelMonthLabel: "May",
+    makkahHotel: "Al Kiswah Inn",
+    makkahDistance: "700m from Haram",
+    madinahHotel: "Saja Al Madinah",
+    madinahDistance: "500m from Masjid Nabawi",
+    flight: "PIA · Lahore → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport"],
+  },
+  {
+    id: "jun-std",
+    title: "10 Days Standard Umrah Package from Karachi",
+    image: "/images/packages/makkah-3.jpg",
+    pricePerPerson: 210000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Karachi",
+    packageType: "Standard",
+    travelMonth: "06",
+    travelMonthLabel: "June",
+    makkahHotel: "Pullman ZamZam",
+    makkahDistance: "280m from Haram",
+    madinahHotel: "Oberoi Madinah",
+    madinahDistance: "320m from Masjid Nabawi",
+    flight: "Airblue · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Breakfast"],
+  },
+  {
+    id: "jul-lux",
+    title: "14 Days Luxury Umrah Package from Karachi",
+    image: "/images/packages/makkah-4.jpg",
+    pricePerPerson: 485000,
+    duration: "14 Days / 13 Nights",
+    hotelCategory: "5 Star",
+    roomSharing: "Double Sharing",
+    departureCity: "Karachi",
+    packageType: "Luxury",
+    travelMonth: "07",
+    travelMonthLabel: "July",
+    makkahHotel: "Raffles Makkah Palace",
+    makkahDistance: "Haram facing",
+    madinahHotel: "Hilton Madinah",
+    madinahDistance: "Walking distance",
+    flight: "Emirates via DXB · Karachi → Jeddah",
+    includes: ["Visa", "Flights", "5★ hotels", "Private car", "All meals"],
+  },
+  {
+    id: "jul-std",
+    title: "10 Days Standard Umrah Package from Islamabad",
+    image: "/images/packages/hotel-1.jpg",
+    pricePerPerson: 225000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Islamabad",
+    packageType: "Standard",
+    travelMonth: "07",
+    travelMonthLabel: "July",
+    makkahHotel: "Makkah Hotel",
+    makkahDistance: "400m from Haram",
+    madinahHotel: "Millennium Al Aqeeq",
+    madinahDistance: "250m from Masjid Nabawi",
+    flight: "Saudia · Islamabad → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+  {
+    id: "aug-eco",
+    title: "8 Days Economy Umrah Package from Multan",
+    image: "/images/packages/madinah-1.jpg",
+    pricePerPerson: 205000,
+    duration: "8 Days / 7 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Multan",
+    packageType: "Economy",
+    travelMonth: "08",
+    travelMonthLabel: "August",
+    makkahHotel: "Elaf Kinda Hotel",
+    makkahDistance: "850m from Haram",
+    madinahHotel: "Al Haram Hotel Madinah",
+    madinahDistance: "580m from Masjid Nabawi",
+    flight: "Airblue · Multan → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Group transport"],
+  },
+  {
+    id: "sep-std",
+    title: "9 Days Standard Umrah Package from Lahore",
+    image: "/images/packages/pkg-1.jpg",
+    pricePerPerson: 188000,
+    duration: "9 Days / 8 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Lahore",
+    packageType: "Standard",
+    travelMonth: "09",
+    travelMonthLabel: "September",
+    makkahHotel: "Hilton Suites Makkah",
+    makkahDistance: "320m from Haram",
+    madinahHotel: "Dallah Taibah Hotel",
+    madinahDistance: "340m from Masjid Nabawi",
+    flight: "Serene Air · Lahore → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+  {
+    id: "oct-eco",
+    title: "7 Days Economy Umrah Package from Karachi",
+    image: "/images/packages/makkah-1.jpg",
+    pricePerPerson: 175000,
+    duration: "7 Days / 6 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Karachi",
+    packageType: "Economy",
+    travelMonth: "10",
+    travelMonthLabel: "October",
+    makkahHotel: "Al Kiswah Inn",
+    makkahDistance: "620m from Haram",
+    madinahHotel: "Anwar Al Madinah",
+    madinahDistance: "420m from Masjid Nabawi",
+    flight: "PIA direct · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+  {
+    id: "nov-std",
+    title: "10 Days Standard Umrah Package from Lahore",
+    image: "/images/packages/makkah-3.jpg",
+    pricePerPerson: 245000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Lahore",
+    packageType: "Standard",
+    travelMonth: "11",
+    travelMonthLabel: "November",
+    makkahHotel: "Pullman ZamZam",
+    makkahDistance: "250m from Haram",
+    madinahHotel: "Oberoi Madinah",
+    madinahDistance: "300m from Masjid Nabawi",
+    flight: "Serene Air · Lahore → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Breakfast"],
+  },
+  {
+    id: "nov-eco",
+    title: "8 Days Economy Umrah Package from Peshawar",
+    image: "/images/packages/madinah-2.jpg",
+    pricePerPerson: 182000,
+    duration: "8 Days / 7 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Peshawar",
+    packageType: "Economy",
+    travelMonth: "11",
+    travelMonthLabel: "November",
+    makkahHotel: "Ajyad Makkah Hotel",
+    makkahDistance: "880m from Haram",
+    madinahHotel: "Saja Al Madinah",
+    madinahDistance: "520m from Masjid Nabawi",
+    flight: "Fly Jinnah · Peshawar → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Group transport"],
+  },
+  {
+    id: "dec-std",
+    title: "10 Days Standard Umrah Package from Lahore",
+    image: "/images/packages/makkah-3.jpg",
+    pricePerPerson: 245000,
+    duration: "10 Days / 9 Nights",
+    hotelCategory: "4 Star",
+    roomSharing: "Triple Sharing",
+    departureCity: "Lahore",
+    packageType: "Standard",
+    travelMonth: "12",
+    travelMonthLabel: "December",
+    makkahHotel: "Pullman ZamZam",
+    makkahDistance: "250m from Haram",
+    madinahHotel: "Oberoi Madinah",
+    madinahDistance: "300m from Masjid Nabawi",
+    flight: "Serene Air · Lahore → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Breakfast"],
+  },
+  {
+    id: "dec-eco",
+    title: "7 Days Economy Umrah Package from Karachi",
+    image: "/images/packages/makkah-night.jpg",
+    pricePerPerson: 195000,
+    duration: "7 Days / 6 Nights",
+    hotelCategory: "3 Star",
+    roomSharing: "Quad Sharing",
+    departureCity: "Karachi",
+    packageType: "Economy",
+    travelMonth: "12",
+    travelMonthLabel: "December",
+    makkahHotel: "Al Kiswah Inn",
+    makkahDistance: "650m from Haram",
+    madinahHotel: "Anwar Al Madinah",
+    madinahDistance: "400m from Masjid Nabawi",
+    flight: "PIA direct · Karachi → Jeddah",
+    includes: ["Visa", "Return flights", "Hotels", "Transport", "Ziarat"],
+  },
+];
+
+export function formatPKR(amount) {
+  return `Rs ${amount.toLocaleString("en-PK")}`;
+}
+
+export function getPackageSlug(pkg) {
+  const base = String(pkg.title || pkg.id)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  return `${base}-${pkg.id}`;
+}
+
+export function getPackageBySlug(slug) {
+  if (!slug) return null;
+  return (
+    UMRAH_PACKAGES.find((pkg) => getPackageSlug(pkg) === slug) ||
+    UMRAH_PACKAGES.find((pkg) => pkg.id === slug) ||
+    null
+  );
+}
+
+export function getPackageDays(pkg) {
+  const match = String(pkg?.duration || "").match(/(\d+)\s*Days?/i);
+  return match ? Number(match[1]) : 7;
+}
+
+export function getPackageDetail(pkg) {
+  if (!pkg) return null;
+
+  const days = getPackageDays(pkg);
+  const rating = (
+    4.5 +
+    ((String(pkg.id).charCodeAt(0) || 1) % 5) * 0.1
+  ).toFixed(1);
+  const reviews = 800 + ((String(pkg.id).charCodeAt(1) || 2) % 12) * 120;
+
+  return {
+    ...pkg,
+    slug: getPackageSlug(pkg),
+    days,
+    rating,
+    reviews,
+    badge: `${pkg.packageType} Package`,
+    tagline: `A clear ${days}-day Umrah journey from ${pkg.departureCity} with hotels, flights and transport details upfront.`,
+    overviewHeading: "Package Overview",
+    overviewParagraphs: [
+      `This ${pkg.title} is built for pilgrims travelling from ${pkg.departureCity}. It covers approximately ${pkg.duration}, with ${pkg.hotelCategory} hotels on ${pkg.roomSharing?.toLowerCase() || "sharing"} and starting from ${formatPKR(pkg.pricePerPerson)} per person. The itinerary balances worship time in Makkah and Madinah with comfortable rest, clear hotel distance details and practical transport support throughout the stay.`,
+      `Makkah stay is planned at ${pkg.makkahHotel} (${pkg.makkahDistance}) and Madinah at ${pkg.madinahHotel} (${pkg.madinahDistance}). Flights are listed as ${pkg.flight}. Confirm exact dates, room basis and airfare on your written quotation before booking.`,
+    ],
+    detailParagraphs: [
+      `Makkah stay is planned at ${pkg.makkahHotel} (${pkg.makkahDistance}) and Madinah at ${pkg.madinahHotel} (${pkg.madinahDistance}). Flights are listed as ${pkg.flight}. Group or private transfers are arranged according to the package plan so you can move between the airport, hotels and Haram with less hassle.`,
+      `Before you finalize, review room sharing, hotel walking distance, visa handling and whether meals are included. A written quotation for your preferred travel month confirms the final price, airline and night split for this ${days}-day journey from ${pkg.departureCity}.`,
+    ],
+    highlights: [
+      { label: "Round Trip Flights", key: "flights" },
+      { label: `${pkg.hotelCategory} Hotels`, key: "hotels" },
+      { label: "24/7 Support", key: "support" },
+      { label: "Hassle-Free Travel", key: "travel" },
+    ],
+    inclusions: [
+      "Round Trip Flights",
+      `${pkg.hotelCategory} Hotels`,
+      "Transport in Makkah & Madinah",
+      "Visa Assistance",
+      "Guided Ziyarat",
+      "24/7 Customer Support",
+      ...(pkg.includes || [])
+        .filter(
+          (item) =>
+            !/flight|hotel|transport|visa|ziarat|support/i.test(item),
+        )
+        .slice(0, 2),
+    ],
+    hotelsHeading: `Hotels Included in ${days} Days Umrah Package`,
+    hotels: [
+      {
+        name: pkg.makkahHotel,
+        location: "Makkah",
+        distance: pkg.makkahDistance,
+        rating: "4.6",
+        reviews: "1,100+",
+        shuttle: "Haram shuttle included",
+        image: pkg.image || "/images/packages/makkah-1.jpg",
+      },
+      {
+        name: pkg.madinahHotel,
+        location: "Madinah",
+        distance: pkg.madinahDistance,
+        rating: "4.7",
+        reviews: "950+",
+        shuttle: "Masjid Nabawi shuttle included",
+        image: "/images/packages/madinah-1.jpg",
+      },
+    ],
+  };
+}
+
+export function getMonthMeta(month) {
+  if (!month || month === "all") return null;
+  return CALENDAR_MONTHS.find((item) => item.value === month) ?? null;
+}
+
+export function getPackagesByMonth(month) {
+  if (!month || month === "all") return UMRAH_PACKAGES;
+  return UMRAH_PACKAGES.filter((pkg) => pkg.travelMonth === month);
+}
+
+export function getMonthFromPrice(monthValue) {
+  const packages = getPackagesByMonth(monthValue);
+  if (!packages.length) {
+    return getMonthMeta(monthValue)?.fromPrice ?? 0;
+  }
+  return Math.min(...packages.map((pkg) => pkg.pricePerPerson));
+}
+
+export function findPackagesForBudget(budget, city) {
+  let list = [...UMRAH_PACKAGES].sort((a, b) => a.pricePerPerson - b.pricePerPerson);
+
+  if (city) {
+    const cityMatch = list.filter(
+      (pkg) => pkg.departureCity.toLowerCase() === city.toLowerCase(),
+    );
+    if (cityMatch.length) list = cityMatch;
+  }
+
+  if (budget) {
+    const under = list.filter((pkg) => pkg.pricePerPerson <= budget);
+    if (under.length >= 2) return under.slice(0, 3);
+    return list.slice(0, 3);
+  }
+
+  return list.slice(0, 3);
+}

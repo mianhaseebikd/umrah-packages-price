@@ -1,0 +1,25 @@
+import Hero from "@/components/home/Hero";
+import TrustPoints from "@/components/home/TrustPoints";
+import BrowseByMonth from "@/components/home/BrowseByMonth";
+import DurationPackages from "@/components/home/DurationPackages";
+import CityPackages from "@/components/home/CityPackages";
+import ExplorePackages from "@/components/home/ExplorePackages";
+import PackageCategories from "@/components/home/PackageCategories";
+import HowItWorks from "@/components/home/HowItWorks";
+import ContactFaq from "@/components/home/ContactFaq";
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <TrustPoints />
+      <ExplorePackages />
+      <PackageCategories />
+      <BrowseByMonth />
+      <DurationPackages />
+      <CityPackages />
+      <HowItWorks />
+      <ContactFaq />
+    </>
+  );
+}

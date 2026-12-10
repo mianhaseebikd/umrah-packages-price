@@ -1,0 +1,49 @@
+import { notFound } from "next/navigation";
+import PackageDetailHero from "@/components/packages/PackageDetailHero";
+import PackageDetailContent from "@/components/packages/PackageDetailContent";
+import PackageWhyChoose from "@/components/packages/PackageWhyChoose";
+import UmrahInquiry from "@/components/umrah/UmrahInquiry";
+import UmrahMonthContent from "@/components/umrah/UmrahMonthContent";
+import UmrahFaqs from "@/components/umrah/UmrahFaqs";
+import {
+  getPackageBySlug,
+  getPackageDetail,
+  getPackageSlug,
+  UMRAH_PACKAGES,
+} from "@/lib/packages";
+
+export function generateStaticParams() {
+  return UMRAH_PACKAGES.map((pkg) => ({
+    slug: getPackageSlug(pkg),
+  }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const pkg = getPackageBySlug(slug);
+  if (!pkg) return { title: "Package | UmrahPackagePrice.pk" };
+
+  return {
+    title: `${pkg.title} | UmrahPackagePrice.pk`,
+    description: `${pkg.title} — starting from PKR ${pkg.pricePerPerson.toLocaleString("en-PK")} per person. Hotels, flights and clear inclusions from ${pkg.departureCity}.`,
+  };
+}
+
+export default async function PackageDetailPage({ params }) {
+  const { slug } = await params;
+  const pkg = getPackageBySlug(slug);
+  if (!pkg) notFound();
+
+  const detail = getPackageDetail(pkg);
+
+  return (
+    <>
+      <PackageDetailHero detail={detail} />
+      <PackageDetailContent detail={detail} />
+      <PackageWhyChoose detail={detail} />
+      <UmrahMonthContent />
+      <UmrahFaqs />
+      <UmrahInquiry />
+    </>
+  );
+}
