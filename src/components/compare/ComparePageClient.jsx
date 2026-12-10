@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import CompareSearchForm from "@/components/compare/CompareSearchForm";
@@ -55,7 +55,7 @@ const COMPARE_FAQS = [
 ];
 
 export default function ComparePageClient() {
-  const { selected, count, max, removeCompare } = useCompare();
+  const { selected, count, max, hydrated, removeCompare } = useCompare();
   const [city, setCity] = useState(DEFAULT_COMPARE_CITY);
   const [month, setMonth] = useState("");
   const [packageType, setPackageType] = useState("");
@@ -67,6 +67,12 @@ export default function ComparePageClient() {
   const [userSearched, setUserSearched] = useState(false);
   const [ipReady, setIpReady] = useState(false);
   const [showResult, setShowResult] = useState(false);
+  const selectionSignature = useMemo(
+    () => selected.map((pkg) => pkg.id).join("|"),
+    [selected],
+  );
+  const lastSelectionRef = useRef("");
+  const comparedSelectionRef = useRef("");
 
   useEffect(() => {
     let active = true;
@@ -83,9 +89,31 @@ export default function ComparePageClient() {
     };
   }, [userSearched]);
 
+  // After result is open, any add/remove should bring the bottom bar back.
   useEffect(() => {
-    if (count < 2) setShowResult(false);
-  }, [count]);
+    if (!hydrated) return;
+
+    if (!lastSelectionRef.current) {
+      lastSelectionRef.current = selectionSignature;
+      return;
+    }
+
+    if (lastSelectionRef.current === selectionSignature) return;
+    lastSelectionRef.current = selectionSignature;
+
+    if (count < 2) {
+      setShowResult(false);
+      comparedSelectionRef.current = "";
+      return;
+    }
+
+    if (
+      showResult &&
+      selectionSignature !== comparedSelectionRef.current
+    ) {
+      setShowResult(false);
+    }
+  }, [selectionSignature, showResult, count, hydrated]);
 
   const result = useMemo(
     () =>
@@ -99,6 +127,7 @@ export default function ComparePageClient() {
 
   const packages = useMemo(() => result.packages.slice(0, 8), [result.packages]);
   const compared = showResult && count >= 2 ? enrichPackages(selected) : [];
+  const showBar = hydrated && count > 0 && !showResult;
 
   const handleSearch = () => {
     setUserSearched(true);
@@ -107,6 +136,7 @@ export default function ComparePageClient() {
 
   const handleCompare = () => {
     if (count < 2) return;
+    comparedSelectionRef.current = selectionSignature;
     setShowResult(true);
     requestAnimationFrame(() => {
       document
@@ -116,9 +146,7 @@ export default function ComparePageClient() {
   };
 
   return (
-    <div
-      className={`bg-white ${count > 0 && !showResult ? "pb-20" : ""}`}
-    >
+    <div className={`bg-white ${showBar ? "pb-20" : ""}`}>
       <section className="relative w-full px-5 pt-1">
         <div className="relative w-full">
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]">
@@ -205,7 +233,7 @@ export default function ComparePageClient() {
         className="!bg-white !py-5 sm:!py-6"
       />
 
-      {!showResult ? <CompareBar onCompare={handleCompare} /> : null}
+      {showBar ? <CompareBar onCompare={handleCompare} /> : null}
     </div>
   );
 }
