@@ -42,7 +42,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Instant scroll on route changes — smooth here makes pages feel like they slide up from the bottom */
+  scroll-behavior: auto;
 }
 
 body {
