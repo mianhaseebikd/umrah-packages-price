@@ -53,6 +53,18 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("login error", error);
-    return NextResponse.json({ error: "Login failed" }, { status: 500 });
+    const message = String(error?.message || "");
+    const isAtlasIp =
+      /IP that isn't whitelisted|MongoServerError|MongooseServerSelectionError|Could not connect to any servers/i.test(
+        message,
+      );
+    return NextResponse.json(
+      {
+        error: isAtlasIp
+          ? "Database unreachable. In MongoDB Atlas → Network Access, allow your current IP (or 0.0.0.0/0 for testing), then try again."
+          : "Login failed. Check MongoDB connection and admin credentials.",
+      },
+      { status: 500 },
+    );
   }
 }
