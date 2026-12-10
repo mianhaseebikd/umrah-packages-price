@@ -7,6 +7,8 @@ import UmrahMonthContent from "@/components/umrah/UmrahMonthContent";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahCategoryContent from "@/components/umrah/UmrahCategoryContent";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
+import { packagePostInquiryHtml } from "@/lib/postInquiryContent";
 import {
   getPackageBySlug,
   getPackageDetail,
@@ -48,6 +50,7 @@ export default async function PackageDetailPage({ params }) {
       <UmrahCta />
       <GuideFaqs faqs={detail.faqs || []} />
       <UmrahInquiry />
+      <PostInquiryContent html={packagePostInquiryHtml(detail)} />
     </>
   );
 }

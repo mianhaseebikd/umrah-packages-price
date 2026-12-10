@@ -3,8 +3,15 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Container from "@/components/ui/Container";
 import PageContent from "@/components/ui/PageContent";
+import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahCta from "@/components/umrah/UmrahCta";
-import { ABOUT_CONTENT_HTML } from "@/lib/pageContent";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
+import {
+  ABOUT_BEFORE_CTA_HTML,
+  ABOUT_CONTENT_HTML,
+  ABOUT_FAQS,
+} from "@/lib/pageContent";
+import { ABOUT_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
 import { SITE } from "@/lib/constants";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
@@ -90,8 +97,11 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <PageContent html={ABOUT_BEFORE_CTA_HTML} className="bg-white" />
       <UmrahCta />
+      <GuideFaqs faqs={ABOUT_FAQS} />
       <UmrahInquiry />
+      <PostInquiryContent html={ABOUT_POST_INQUIRY_HTML} />
     </>
   );
 }

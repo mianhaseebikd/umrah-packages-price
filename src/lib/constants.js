@@ -67,7 +67,6 @@ export const NAV_LINKS = [
     label: "Hotels",
     href: "/hotels",
     children: [
-      { label: "All Hotels", href: "/hotels" },
       { label: "3 Star Hotels", href: "/3-star-umrah-hotels" },
       { label: "4 Star Hotels", href: "/4-star-umrah-hotels" },
       { label: "5 Star Hotels", href: "/5-star-umrah-hotels" },

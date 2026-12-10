@@ -6,8 +6,10 @@ import HotelsChooseGuide from "@/components/hotels/HotelsChooseGuide";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import PageContent from "@/components/ui/PageContent";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import { HOTELS } from "@/lib/hotels";
 import { HOTELS_HOME_CONTENT_HTML } from "@/lib/pageContent";
+import { HOTELS_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-white" aria-hidden />,
@@ -63,6 +65,7 @@ export default function HotelsPage() {
       <UmrahCta />
       <GuideFaqs faqs={HOTELS_FAQS} />
       <UmrahInquiry />
+      <PostInquiryContent html={HOTELS_POST_INQUIRY_HTML} />
     </>
   );
 }

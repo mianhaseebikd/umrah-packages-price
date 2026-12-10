@@ -1,22 +1,55 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import Container from "@/components/ui/Container";
-import Select from "@/components/ui/Select";
-import {
-  INQUIRY_DURATIONS,
-  PACKAGE_TYPES,
-} from "@/lib/constants";
+import { INQUIRY_DURATIONS, PACKAGE_TYPES } from "@/lib/constants";
 
 const fieldClass =
   "w-full border-0 border-b border-border bg-transparent px-0 py-2.5 text-sm text-navy outline-none transition-colors placeholder:text-muted/70 focus:border-teal";
 
 const labelClass = "mb-1.5 block text-[12px] font-medium text-muted";
 
-const passengerOptions = Array.from({ length: 12 }, (_, i) => ({
-  label: String(i + 1),
-  value: String(i + 1),
-}));
+function UnderlineSelect({
+  label,
+  name,
+  value,
+  onChange,
+  placeholder,
+  options,
+  required = false,
+}) {
+  return (
+    <label className="block">
+      <span className={labelClass}>{label}</span>
+      <span className="relative block">
+        <select
+          required={required}
+          name={name}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={`${fieldClass} appearance-none pr-6 ${
+            value ? "text-navy" : "text-muted/70"
+          }`}
+        >
+          <option value="" disabled>
+            {placeholder}
+          </option>
+          {options.map((option) => (
+            <option key={option.value} value={option.value} className="text-navy">
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          className="pointer-events-none absolute top-1/2 right-0 h-4 w-4 -translate-y-1/2 text-muted"
+          strokeWidth={2}
+          aria-hidden
+        />
+      </span>
+    </label>
+  );
+}
 
 export default function UmrahInquiry() {
   const [submitted, setSubmitted] = useState(false);
@@ -35,7 +68,6 @@ export default function UmrahInquiry() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    if (!form.duration || !form.packageType || !form.passengers) return;
     setSubmitted(true);
   }
 
@@ -90,44 +122,39 @@ export default function UmrahInquiry() {
               />
             </label>
 
-            <div className="block">
-              <span className={labelClass}>Duration of Umrah *</span>
-              <Select
-                name="duration"
-                required
-                tone="light"
-                placeholder="Select Duration"
-                options={INQUIRY_DURATIONS}
-                value={form.duration}
-                onChange={(value) => updateField("duration", value)}
-              />
-            </div>
+            <UnderlineSelect
+              label="Duration of Umrah *"
+              name="duration"
+              required
+              placeholder="Select Duration"
+              options={INQUIRY_DURATIONS}
+              value={form.duration}
+              onChange={(value) => updateField("duration", value)}
+            />
 
-            <div className="block">
-              <span className={labelClass}>Package Type *</span>
-              <Select
-                name="packageType"
-                required
-                tone="light"
-                placeholder="Select Package Type"
-                options={PACKAGE_TYPES}
-                value={form.packageType}
-                onChange={(value) => updateField("packageType", value)}
-              />
-            </div>
+            <UnderlineSelect
+              label="Package Type *"
+              name="packageType"
+              required
+              placeholder="Select Package Type"
+              options={PACKAGE_TYPES}
+              value={form.packageType}
+              onChange={(value) => updateField("packageType", value)}
+            />
 
-            <div className="block">
+            <label className="block">
               <span className={labelClass}>Number of Passengers *</span>
-              <Select
-                name="passengers"
+              <input
                 required
-                tone="light"
-                placeholder="Select Passengers"
-                options={passengerOptions}
+                type="number"
+                min="1"
+                name="passengers"
+                placeholder="Enter Number of Passengers"
                 value={form.passengers}
-                onChange={(value) => updateField("passengers", value)}
+                onChange={(e) => updateField("passengers", e.target.value)}
+                className={fieldClass}
               />
-            </div>
+            </label>
           </div>
 
           <div>

@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { MapPin, Star } from "lucide-react";
 import Container from "@/components/ui/Container";
@@ -5,7 +6,13 @@ import UmrahCategoryWhy from "@/components/umrah/UmrahCategoryWhy";
 import UmrahCategoryContent from "@/components/umrah/UmrahCategoryContent";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
-import UmrahInquiry from "@/components/umrah/UmrahInquiry";
+import HotelGallery from "@/components/hotels/HotelGallery";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
+import { hotelPostInquiryHtml } from "@/lib/postInquiryContent";
+
+const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
+  loading: () => <div className="min-h-[260px] bg-light-blue" aria-hidden />,
+});
 
 export default function HotelDetailPage({ hotel }) {
   return (
@@ -18,8 +25,8 @@ export default function HotelDetailPage({ hotel }) {
               alt={hotel.heroTitle}
               fill
               priority
-              quality={45}
-              sizes="(max-width: 1280px) 100vw, 1280px"
+              quality={40}
+              sizes="(max-width: 768px) 100vw, 1200px"
               className="object-cover object-[center_35%]"
             />
             <div className="absolute inset-0 bg-navy/78" />
@@ -66,11 +73,13 @@ export default function HotelDetailPage({ hotel }) {
         </Container>
       </section>
 
+      <HotelGallery images={hotel.gallery || []} hotelName={hotel.name} />
       <UmrahCategoryContent category={hotel} />
       <UmrahCategoryWhy category={hotel} />
       <UmrahCta />
       <GuideFaqs faqs={hotel.faqs || []} />
       <UmrahInquiry />
+      <PostInquiryContent html={hotelPostInquiryHtml(hotel)} />
     </>
   );
 }

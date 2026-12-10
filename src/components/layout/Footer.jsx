@@ -9,15 +9,22 @@ import {
   Phone,
 } from "lucide-react";
 import Container from "@/components/ui/Container";
-import { NAV_LINKS, SITE } from "@/lib/constants";
+import { SITE } from "@/lib/constants";
 
-const SUPPORT_LINKS = [
+const QUICK_LINKS = [
+  { label: "Umrah packages", href: "/umrah" },
   { label: "7 Days Umrah", href: "/7-days-umrah-package" },
   { label: "City packages", href: "/karachi-umrah-package" },
-  { label: "Hotels", href: "/hotels" },
   { label: "5-Star packages", href: "/5-star-umrah-package" },
+  { label: "Hotels", href: "/hotels" },
+  { label: "Guides", href: "/guides" },
+];
+
+const SUPPORT_LINKS = [
   { label: "About us", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Terms and Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
 ];
 
 function SocialIcon({ path }) {
@@ -155,8 +162,8 @@ export default function Footer() {
             <div>
               <FooterHeading icon={Link2}>Quick Links</FooterHeading>
               <ul className="mt-4 space-y-3">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.label}>
+                {QUICK_LINKS.map((link) => (
+                  <li key={link.href + link.label}>
                     <FooterLink href={link.href}>{link.label}</FooterLink>
                   </li>
                 ))}

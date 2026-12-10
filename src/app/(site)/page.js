@@ -8,7 +8,9 @@ import ExplorePackages from "@/components/home/ExplorePackages";
 import PackageCategories from "@/components/home/PackageCategories";
 import HowItWorks from "@/components/home/HowItWorks";
 import GuideFaqs from "@/components/guides/GuideFaqs";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import { HOME_FAQS } from "@/lib/homeFaqs";
+import { HOME_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
@@ -27,6 +29,7 @@ export default function HomePage() {
       <HowItWorks />
       <GuideFaqs faqs={HOME_FAQS} />
       <UmrahInquiry />
+      <PostInquiryContent html={HOME_POST_INQUIRY_HTML} />
     </>
   );
 }

@@ -5,42 +5,31 @@ function paragraphs(...chunks) {
 function buildHotelContent(hotel) {
   const cityFocus =
     hotel.city === "Makkah"
-      ? "Masjid al-Haram, Tawaf routines and evening prayer timings"
-      : "Masjid Nabawi, Rawdah visits and calmer Madinah nights";
+      ? "Masjid al-Haram access and daily Tawaf routines"
+      : "Masjid Nabawi access and calmer Madinah nights";
 
   return `
 ${paragraphs(
-  `<strong>${hotel.name}</strong> is a popular ${hotel.stars}-star Umrah hotel choice in ${hotel.city} for Pakistani pilgrims who want clear walking distance, practical room options and a stay that supports worship rather than wasting energy on long transfers. Most travellers shortlist this hotel when comparing package comfort, elder-friendly access and overall value for their Umrah dates.`,
-  `Location is usually the first decision. ${hotel.name} is commonly described as ${hotel.distance}. That distance matters for Fajr and Isha walks, family groups with children, and elders who prefer shorter routes between the hotel and the Haram area. Always confirm the exact tower, entrance and shuttle plan on your written quotation before you pay.`,
-  `For Pakistani groups, room sharing changes both price and privacy. Quad and triple rooms keep package totals lower, while double rooms suit couples who want quieter rest between prayers. Ask whether rooms are connecting, whether cribs are available, and how late check-in works after Jeddah or Madinah airport arrivals.`,
+  `<strong>${hotel.name}</strong> is a popular ${hotel.stars}-star Umrah hotel in ${hotel.city} for Pakistani pilgrims who want clear walking guidance and practical rooms. It is commonly listed as ${hotel.distance}. Confirm the exact tower, entrance and shuttle plan on your written quotation before you pay.`,
+  `Room sharing changes both price and privacy. Quad and triple rooms keep totals lower, while double rooms suit couples. Ask about late check-in after Jeddah or Madinah airport arrivals, lifts for elders, and whether connecting rooms are available.`,
 )}
 <h2>Who ${hotel.name} suits best</h2>
 ${paragraphs(
-  `${hotel.shortFocus} Families often choose this hotel when they want predictable logistics and a clear night split between Makkah and Madinah. First-timers value simple directions from the lobby to prayer areas, while repeat pilgrims look for consistent housekeeping, reliable lifts and breakfast timing that fits Salah.`,
-  `If you are travelling in peak months such as Ramadan or December school holidays, book earlier. Nearer hotels fill faster and operators may offer alternate towers in the same category. A slightly farther hotel with a dependable shuttle can still work — but only if the shuttle frequency is confirmed in writing.`,
+  `${hotel.shortFocus} First-timers value simple lobby-to-prayer directions. In Ramadan or December, book earlier because nearer hotels fill faster. A slightly farther stay can still work if shuttle timing is confirmed in writing.`,
 )}
-<h2>Distance, transport and daily routine</h2>
+<h2>Distance, transport and booking checks</h2>
 ${paragraphs(
-  `A typical Umrah day around ${hotel.city} revolves around ${cityFocus}. Your hotel choice should reduce fatigue, not add it. Confirm whether the published distance is walking distance, approximate metres, or a shuttle-assisted route. Crowds, weather and construction can change the real feel of that walk.`,
-  `Airport transfers, Ziyarat departures and luggage handling should also be clear. Many Pakistan packages include group transport; private car options cost more but help elders. Keep the hotel voucher, WhatsApp group link and emergency contact saved offline for late-night arrivals.`,
+  `Daily routines around ${hotel.city} centre on ${cityFocus}. Confirm walking distance vs shuttle dependence, bed configuration, breakfast timing and airport transfer type. Keep the hotel voucher and emergency contact saved offline for late arrivals.`,
 )}
 <ul>
   <li>Confirm walking distance vs shuttle dependence</li>
   <li>Ask for exact room type and bed configuration</li>
-  <li>Check breakfast timing against Fajr and morning plans</li>
   <li>Verify late check-in after flight delays</li>
-  <li>Review refund and hotel change policy before deposit</li>
+  <li>Review refund and hotel-change policy before deposit</li>
 </ul>
-<h2>How ${hotel.name} fits Umrah package pricing</h2>
+<h2>How ${hotel.name} fits package pricing</h2>
 ${paragraphs(
-  `Hotel star rating does not change Umrah validity. It changes comfort, distance and package cost. ${hotel.name} sits in the ${hotel.categoryLabel} band used across many Pakistan packages. Compare this hotel against alternatives in the same star group before deciding — a nearer lobby can be worth more than a lower sticker price.`,
-  `When you request a quote from UmrahPackagePrice.pk, share your travel month, departure city, passenger count and whether you prefer ${hotel.city} nights on arrival or later in the itinerary. We help you compare ${hotel.name} with similar hotels so inclusions stay transparent. You can also browse <a href="/umrah">Umrah packages from Pakistan</a> and match this hotel to economy, family or 5 star styles.`,
-  `Always match the hotel name on marketing screenshots with the name printed on your voucher. Seasonal renovations, wing changes and operator substitutions happen. If the hotel changes, ask for the new distance and room basis immediately.`,
-)}
-<h2>Booking checklist for Pakistani pilgrims</h2>
-${paragraphs(
-  `Before finalising ${hotel.name}, confirm passport validity, Nusuk-related steps, flight timings and whether airfare is included. Pack unscented toiletries for Ihram days, comfortable sandals and any regular medicines. Keep a small buffer in shorter packages for delays.`,
-  `${hotel.name} works best when the rest of the package is equally clear: Makkah–Madinah night split, ground transport type, visa handling and meal plan. Compare more stays on our <a href="/hotels">Umrah hotels</a> page, then use the enquiry form here for a date-specific quotation with this hotel preference noted.`,
+  `Star rating does not change Umrah validity — it changes comfort and cost. ${hotel.name} sits in the ${hotel.categoryLabel} band used across many Pakistan packages. Share your month, city and passengers when you enquire, and match this hotel against similar stays on our <a href="/hotels">Umrah hotels</a> and <a href="/umrah">package</a> pages.`,
 )}
 <blockquote><p>${hotel.tagline} Compare distance and room type carefully — those two details decide comfort more than marketing labels.</p></blockquote>
 `;
@@ -293,6 +282,37 @@ const HOTEL_SEED = [
   },
 ];
 
+const MAKKAH_GALLERY = [
+  "/images/packages/makkah-1.jpg",
+  "/images/packages/makkah-2.jpg",
+  "/images/packages/makkah-3.jpg",
+  "/images/packages/makkah-4.jpg",
+  "/images/packages/makkah-night.jpg",
+  "/images/packages/hotel-1.jpg",
+  "/images/packages/hotel-2.jpg",
+];
+
+const MADINAH_GALLERY = [
+  "/images/packages/madinah-1.jpg",
+  "/images/packages/madinah-2.jpg",
+  "/images/packages/pkg-4.jpg",
+  "/images/packages/pkg-7.jpg",
+  "/images/packages/hotel-1.jpg",
+  "/images/packages/hotel-2.jpg",
+  "/images/packages/makkah-night.jpg",
+];
+
+function buildHotelGallery(hotel) {
+  const pool =
+    hotel.city === "Madinah" ? MADINAH_GALLERY : MAKKAH_GALLERY;
+  const unique = [];
+  for (const src of [hotel.image, ...pool]) {
+    if (!unique.includes(src)) unique.push(src);
+    if (unique.length === 6) break;
+  }
+  return unique;
+}
+
 /** Lightweight hotel cards for listing pages (no long HTML). */
 export const HOTELS = HOTEL_SEED.map((hotel) => ({
   ...hotel,
@@ -307,6 +327,7 @@ export const HOTELS = HOTEL_SEED.map((hotel) => ({
     hotel.distance,
     "Umrah package ready",
   ],
+  gallery: buildHotelGallery(hotel),
 }));
 
 export function getHotelBySlug(slug) {

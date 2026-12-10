@@ -55,6 +55,42 @@ export const ABOUT_CONTENT_HTML = `
 <p>Umrah is an act of worship. Our role is to support the planning side with honest structure — so your focus stays on intention, rituals and family care rather than confusing price labels.</p>
 `;
 
+export const ABOUT_BEFORE_CTA_HTML = `
+<p>Before you request a quote, it helps to decide what matters most for your group: leave days, elder comfort, private rooms or a controlled budget. UmrahPackagePrice.pk is organised around those real decisions, so you can move from browsing to a clear enquiry without repeating the same questions on every call.</p>
+<h2>How we keep comparisons practical</h2>
+<p>We highlight hotel distance, room sharing, duration and departure city because those details change daily energy and total cost. Package style labels are only a starting point. A written quotation should still name Makkah and Madinah hotels, nights in each city, transport type and whether airfare is included for your dates.</p>
+<h2>Your next step with us</h2>
+<p>Shortlist a package style or hotel category, then use the enquiry form with your month, city and passenger count. If you are still exploring, read our <a href="/guides">Umrah guides</a> first, then return to <a href="/umrah">packages</a> or <a href="/hotels">hotels</a> with clearer priorities.</p>
+<blockquote><p>Clear inclusions protect your worship time. Compare calmly, ask for hotel names in writing, then book with confidence.</p></blockquote>
+`;
+
+export const ABOUT_FAQS = [
+  {
+    q: "What is UmrahPackagePrice.pk?",
+    a: "It is a comparison-focused Umrah planning site for Pakistani pilgrims — organised by package style, duration, city, month and hotel category.",
+  },
+  {
+    q: "Do you only show the cheapest packages?",
+    a: "No. We help you compare comfort and clarity too: hotel distance, room sharing, night split and whether airfare is included.",
+  },
+  {
+    q: "Can families and couples use the same site?",
+    a: "Yes. Family pages focus on sharing and group logistics; couple pages focus on private double-room comfort and calmer planning.",
+  },
+  {
+    q: "How do I get a written quotation?",
+    a: "Use the enquiry form with travel month, departure city, passengers and any hotel preference. Ask for hotel names and inclusions in writing before paying.",
+  },
+  {
+    q: "Does hotel star rating change Umrah validity?",
+    a: "No. Rituals decide validity. Star rating mainly changes comfort, walking effort and package cost.",
+  },
+  {
+    q: "Where should I start if I am undecided?",
+    a: "Browse Umrah packages and hotels, read one or two guides, then enquire with your dates and passenger count for a clearer shortlist.",
+  },
+];
+
 export const CONTACT_CONTENT_HTML = `
 <p>Contact UmrahPackagePrice.pk when you are ready to shortlist dates, hotels or package styles for Umrah from Pakistan. Send your travel month, departure city, adult and child count, and any hotel preference such as nearer Haram stays or family sharing. Clear details help us respond with a more useful quotation instead of generic package lists.</p>
 <p>Before you message, you can browse <a href="/umrah">Umrah package categories</a> and <a href="/hotels">Umrah hotel options</a> so your enquiry already includes the style you prefer. If you are still deciding, tell us your budget range and whether elders are travelling — that usually matters more than choosing a label first.</p>

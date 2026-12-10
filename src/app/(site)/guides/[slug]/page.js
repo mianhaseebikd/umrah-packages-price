@@ -1,12 +1,19 @@
 import { notFound } from "next/navigation";
+import dynamic from "next/dynamic";
 import Container from "@/components/ui/Container";
 import GuideDetailHero from "@/components/guides/GuideDetailHero";
 import GuideArticleBody from "@/components/guides/GuideArticleBody";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import GuideCtaBanner from "@/components/guides/GuideCtaBanner";
 import RelatedGuides from "@/components/guides/RelatedGuides";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import { GUIDES } from "@/lib/guides";
 import { getGuideArticle } from "@/lib/guideArticles";
+import { guidePostInquiryHtml } from "@/lib/postInquiryContent";
+
+const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
+  loading: () => <div className="min-h-[280px] bg-light-blue" aria-hidden />,
+});
 
 export function generateStaticParams() {
   return GUIDES.map((guide) => ({ slug: guide.slug }));
@@ -42,6 +49,8 @@ export default async function GuideDetailPage({ params }) {
       {article?.faqs?.length ? <GuideFaqs faqs={article.faqs} /> : null}
 
       <GuideCtaBanner />
+      <UmrahInquiry />
+      <PostInquiryContent html={guidePostInquiryHtml(guide)} />
       <RelatedGuides currentSlug={slug} />
     </>
   );

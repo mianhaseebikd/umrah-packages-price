@@ -1,0 +1,26 @@
+export default function HotelDetailLoading() {
+  return (
+    <div className="px-5 pt-1">
+      <div className="h-[220px] animate-pulse rounded-[20px] bg-light-blue sm:h-[280px]" />
+      <div className="mx-auto mt-8 max-w-6xl space-y-4 px-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-16 animate-pulse rounded-2xl bg-light-blue"
+            />
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="aspect-[4/3] animate-pulse rounded-2xl bg-light-blue"
+            />
+          ))}
+        </div>
+        <div className="h-40 animate-pulse rounded-2xl bg-light-blue" />
+      </div>
+    </div>
+  );
+}

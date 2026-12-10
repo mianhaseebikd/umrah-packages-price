@@ -5,8 +5,10 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageContent from "@/components/ui/PageContent";
 import GuideFaqs from "@/components/guides/GuideFaqs";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import { CONTACT_CONTENT_HTML } from "@/lib/pageContent";
 import { CONTACT_FAQS } from "@/lib/homeFaqs";
+import { CONTACT_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
 import { SITE } from "@/lib/constants";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
@@ -92,9 +94,10 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <PageContent html={CONTACT_CONTENT_HTML} className="bg-[#F3F8FB]" />
+      <PageContent html={CONTACT_CONTENT_HTML} className="bg-white" />
       <GuideFaqs faqs={CONTACT_FAQS} />
       <UmrahInquiry />
+      <PostInquiryContent html={CONTACT_POST_INQUIRY_HTML} />
     </>
   );
 }

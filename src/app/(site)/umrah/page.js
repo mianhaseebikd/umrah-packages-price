@@ -9,7 +9,9 @@ import UmrahFaqs from "@/components/umrah/UmrahFaqs";
 import UmrahCta from "@/components/umrah/UmrahCta";
 import HowItWorks from "@/components/home/HowItWorks";
 import PageContent from "@/components/ui/PageContent";
+import PostInquiryContent from "@/components/ui/PostInquiryContent";
 import { UMRAH_HOME_CONTENT_HTML } from "@/lib/pageContent";
+import { UMRAH_POST_INQUIRY_HTML } from "@/lib/postInquiryContent";
 
 const UmrahInquiry = dynamic(() => import("@/components/umrah/UmrahInquiry"), {
   loading: () => <div className="min-h-[280px] bg-white" aria-hidden />,
@@ -35,6 +37,7 @@ export default function UmrahPage() {
       <UmrahCta />
       <UmrahFaqs />
       <UmrahInquiry />
+      <PostInquiryContent html={UMRAH_POST_INQUIRY_HTML} />
     </>
   );
 }
