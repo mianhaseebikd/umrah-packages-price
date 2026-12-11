@@ -73,6 +73,29 @@ a.hover\:text-white:hover {
   color: #fff;
 }
 
+/* Admin panel: one consistent type scale (14px base) */
+.admin-ui {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-ui h1 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.admin-ui h2 {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.admin-ui input,
+.admin-ui select,
+.admin-ui textarea,
+.admin-ui button {
+  font-size: 14px;
+}
+
 button,
 input,
 select {
