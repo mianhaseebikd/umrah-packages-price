@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   Building2,
+  ChevronDown,
   ExternalLink,
   FileText,
   LayoutDashboard,
@@ -14,20 +15,40 @@ import {
   LogOut,
   Menu,
   Package,
+  Plus,
   Search,
   Settings,
   UserRound,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const PACKAGE_CHILDREN = [
+  { href: "/admin/packages", label: "All Packages", exact: true },
+  { href: "/admin/packages/new", label: "Add New Package" },
+  { href: "/admin/packages/stars", label: "Star Wise Umrah" },
+  { href: "/admin/packages/durations", label: "Duration Wise Umrah" },
+  { href: "/admin/packages/months", label: "Month Wise Umrah" },
+  { href: "/admin/packages/cities", label: "City Wise Umrah" },
+];
+
 const NAV = [
-  { href: "/admin", label: "Dashboard", Icon: LayoutDashboard },
-  { href: "/admin/packages", label: "Packages", Icon: Package },
+  { href: "/admin", label: "Dashboard", Icon: LayoutDashboard, exact: true },
+  {
+    href: "/admin/packages",
+    label: "Umrah Packages",
+    Icon: Package,
+    children: PACKAGE_CHILDREN,
+  },
   { href: "/admin/hotels", label: "Hotels", Icon: Building2 },
   { href: "/admin/landings", label: "Categories", Icon: Layers },
   { href: "/admin/pages", label: "CMS Pages", Icon: FileText },
   { href: "/admin/settings", label: "Settings", Icon: Settings },
 ];
+
+function isActivePath(pathname, href, exact = false) {
+  if (exact) return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 function UserMenu({ user, logout, align = "right" }) {
   const [open, setOpen] = useState(false);
@@ -106,6 +127,12 @@ export default function AdminShell({ children, user }) {
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
+  const packagesOpenDefault = pathname.startsWith("/admin/packages");
+  const [packagesOpen, setPackagesOpen] = useState(packagesOpenDefault);
+
+  useEffect(() => {
+    if (pathname.startsWith("/admin/packages")) setPackagesOpen(true);
+  }, [pathname]);
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -135,9 +162,76 @@ export default function AdminShell({ children, user }) {
         </div>
 
         <nav className="flex-1 space-y-0.5 overflow-y-auto p-2.5">
-          {NAV.map(({ href, label, Icon }) => {
-            const active =
-              href === "/admin" ? pathname === href : pathname.startsWith(href);
+          {NAV.map((item) => {
+            const { href, label, Icon, children, exact } = item;
+            if (children) {
+              const groupActive = pathname.startsWith("/admin/packages");
+              return (
+                <div key={href} className="space-y-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (collapsed) {
+                        router.push("/admin/packages");
+                        return;
+                      }
+                      setPackagesOpen((v) => !v);
+                    }}
+                    className={cn(
+                      "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                      groupActive
+                        ? "bg-teal text-white"
+                        : "text-white/75 hover:bg-white/8 hover:text-white",
+                      collapsed && "justify-center px-2",
+                    )}
+                    title={label}
+                  >
+                    <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={2} />
+                    {!collapsed ? (
+                      <>
+                        <span className="flex-1 text-left">{label}</span>
+                        <ChevronDown
+                          className={cn(
+                            "h-3.5 w-3.5 transition-transform",
+                            packagesOpen && "rotate-180",
+                          )}
+                        />
+                      </>
+                    ) : null}
+                  </button>
+                  {!collapsed && packagesOpen ? (
+                    <div className="ml-3 space-y-0.5 border-l border-white/10 pl-2">
+                      {children.map((child) => {
+                        const childActive = isActivePath(
+                          pathname,
+                          child.href,
+                          child.exact,
+                        );
+                        return (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            className={cn(
+                              "flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm transition-colors",
+                              childActive
+                                ? "bg-white/10 font-semibold text-teal"
+                                : "text-white/65 hover:bg-white/8 hover:text-white",
+                            )}
+                          >
+                            {child.href.endsWith("/new") ? (
+                              <Plus className="h-3.5 w-3.5 shrink-0" />
+                            ) : null}
+                            {child.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            }
+
+            const active = isActivePath(pathname, href, exact);
             return (
               <Link
                 key={href}
@@ -201,26 +295,75 @@ export default function AdminShell({ children, user }) {
         </header>
 
         <nav className="flex gap-1 overflow-x-auto border-b border-[#d7e0ea] bg-[#0f1c2e] px-2 py-2 md:hidden">
-          {NAV.map(({ href, label }) => {
-            const active =
-              href === "/admin"
-                ? pathname === href
-                : pathname.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
-                  active
-                    ? "bg-teal text-white"
-                    : "text-white/75 hover:bg-white/10 hover:text-white",
-                )}
-              >
-                {label}
-              </Link>
-            );
-          })}
+          <Link
+            href="/admin"
+            className={cn(
+              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
+              pathname === "/admin"
+                ? "bg-teal text-white"
+                : "text-white/75 hover:bg-white/10",
+            )}
+          >
+            Dashboard
+          </Link>
+          {PACKAGE_CHILDREN.map((child) => (
+            <Link
+              key={child.href}
+              href={child.href}
+              className={cn(
+                "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
+                isActivePath(pathname, child.href, child.exact)
+                  ? "bg-teal text-white"
+                  : "text-white/75 hover:bg-white/10",
+              )}
+            >
+              {child.label}
+            </Link>
+          ))}
+          <Link
+            href="/admin/hotels"
+            className={cn(
+              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
+              pathname.startsWith("/admin/hotels")
+                ? "bg-teal text-white"
+                : "text-white/75 hover:bg-white/10",
+            )}
+          >
+            Hotels
+          </Link>
+          <Link
+            href="/admin/landings"
+            className={cn(
+              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
+              pathname.startsWith("/admin/landings")
+                ? "bg-teal text-white"
+                : "text-white/75 hover:bg-white/10",
+            )}
+          >
+            Categories
+          </Link>
+          <Link
+            href="/admin/pages"
+            className={cn(
+              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
+              pathname.startsWith("/admin/pages")
+                ? "bg-teal text-white"
+                : "text-white/75 hover:bg-white/10",
+            )}
+          >
+            CMS Pages
+          </Link>
+          <Link
+            href="/admin/settings"
+            className={cn(
+              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
+              pathname.startsWith("/admin/settings")
+                ? "bg-teal text-white"
+                : "text-white/75 hover:bg-white/10",
+            )}
+          >
+            Settings
+          </Link>
         </nav>
 
         <main className="flex-1 p-4 sm:p-5 lg:p-6">{children}</main>

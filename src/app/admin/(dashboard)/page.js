@@ -52,7 +52,7 @@ export default function AdminDashboardPage() {
         return;
       }
       setMessage(
-        `Seeded ${data.packages} packages, ${data.hotels} hotels, ${data.landings} category pages, ${data.pages} CMS pages.`,
+        `Seeded ${data.packages} packages, ${data.hotels} hotels, ${data.landings} category pages, ${data.definitions || 0} package definitions, ${data.pages} CMS pages.`,
       );
       await load();
     } catch {

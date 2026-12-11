@@ -6,12 +6,14 @@ import { Page } from "@/models/Page";
 import { Setting } from "@/models/Setting";
 import { Hotel } from "@/models/Hotel";
 import { CmsLanding } from "@/models/CmsLanding";
+import { PackageDefinition } from "@/models/PackageDefinition";
 import { CMS_PAGE_DEFS } from "@/lib/cmsPageDefaults";
 import {
   buildHotelSeedDocs,
   buildLandingSeedDocs,
   buildPackageSeedDocs,
 } from "@/lib/catalogSeed";
+import { buildDefinitionSeedDocs } from "@/lib/definitionSeed";
 import { SEED_HOME_PAGE, SEED_SETTINGS } from "@/lib/seedData";
 
 export async function runSeed({ reset = false } = {}) {
@@ -38,6 +40,7 @@ export async function runSeed({ reset = false } = {}) {
     await Setting.deleteMany({});
     await Hotel.deleteMany({});
     await CmsLanding.deleteMany({});
+    await PackageDefinition.deleteMany({});
   }
 
   const packageDocs = buildPackageSeedDocs();
@@ -62,6 +65,15 @@ export async function runSeed({ reset = false } = {}) {
     await CmsLanding.findOneAndUpdate(
       { seoSlug: landing.seoSlug },
       landing,
+      { upsert: true, new: true },
+    );
+  }
+
+  const definitionDocs = buildDefinitionSeedDocs();
+  for (const def of definitionDocs) {
+    await PackageDefinition.findOneAndUpdate(
+      { type: def.type, slug: def.slug },
+      def,
       { upsert: true, new: true },
     );
   }
@@ -100,6 +112,7 @@ export async function runSeed({ reset = false } = {}) {
     packages: packageDocs.length,
     hotels: hotelDocs.length,
     landings: landingDocs.length,
+    definitions: definitionDocs.length,
     pages: CMS_PAGE_DEFS.length,
   };
 }
