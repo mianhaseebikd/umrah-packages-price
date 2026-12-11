@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   Building2,
-  ChevronDown,
   ExternalLink,
   FileText,
   LayoutDashboard,
@@ -103,80 +102,6 @@ function UserMenu({ user, logout, align = "right" }) {
   );
 }
 
-function SidebarUserMenu({ user, logout, collapsed }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  const initial = (user?.email || "A").slice(0, 1).toUpperCase();
-
-  useEffect(() => {
-    function onDocClick(e) {
-      if (!ref.current?.contains(e.target)) setOpen(false);
-    }
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, []);
-
-  return (
-    <div className="relative border-b border-white/10 p-2" ref={ref}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/8",
-          collapsed && "justify-center px-0",
-          open && "bg-white/8",
-        )}
-      >
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal/25 text-xs font-semibold text-teal">
-          {initial}
-        </span>
-        {!collapsed ? (
-          <>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-white">
-                Site Admin
-              </p>
-              <p className="truncate text-[11px] text-white/50">{user?.email}</p>
-            </div>
-            <ChevronDown
-              className={cn(
-                "h-3.5 w-3.5 shrink-0 text-white/50 transition-transform",
-                open && "rotate-180",
-              )}
-            />
-          </>
-        ) : null}
-      </button>
-
-      {open ? (
-        <div className="absolute top-[calc(100%-4px)] left-2 z-50 w-[220px] overflow-hidden rounded-xl border border-white/10 bg-[#0f1c2e] shadow-xl">
-          <div className="p-1.5">
-            <Link
-              href="/admin/settings"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-white/80 hover:bg-white/8 hover:text-white"
-            >
-              <Settings className="h-4 w-4 text-teal" />
-              Settings
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                logout();
-              }}
-              className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-red-400 hover:bg-red-500/10"
-            >
-              <LogOut className="h-4 w-4" />
-              Logout
-            </button>
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 export default function AdminShell({ children, user }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -208,8 +133,6 @@ export default function AdminShell({ children, user }) {
             )}
           />
         </div>
-
-        <SidebarUserMenu user={user} logout={logout} collapsed={collapsed} />
 
         <nav className="flex-1 space-y-0.5 overflow-y-auto p-2">
           {NAV.map(({ href, label, Icon }) => {
