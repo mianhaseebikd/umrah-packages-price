@@ -7,9 +7,7 @@ export default function StarWisePage() {
     <DefinitionManager
       type="star"
       title="Star Wise Umrah"
-      description="Manage hotel/star categories used when creating packages (1–5 Star, Luxury, etc.)."
-      fieldsHint="These options appear in the Hotel / Star category dropdown on Add Package."
-      extraFields={[{ key: "image", label: "Image path" }, { key: "tagline", label: "Tagline" }]}
+      description="Manage package categories shown on the site: Economy, Family, Couple, Group, Customized, 3/4/5 Star and Luxury."
     />
   );
 }

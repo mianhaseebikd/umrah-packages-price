@@ -70,6 +70,10 @@ export async function runSeed({ reset = false } = {}) {
   }
 
   const definitionDocs = buildDefinitionSeedDocs();
+  // Refresh core wise definitions so UI catalog stays in sync
+  await PackageDefinition.deleteMany({
+    type: { $in: ["star", "duration", "month", "city"] },
+  });
   for (const def of definitionDocs) {
     await PackageDefinition.findOneAndUpdate(
       { type: def.type, slug: def.slug },

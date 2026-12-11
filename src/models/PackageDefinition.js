@@ -11,6 +11,7 @@ const PackageDefinitionSchema = new Schema(
     slug: { type: String, required: true },
     label: { type: String, required: true },
     value: { type: String, required: true },
+    image: { type: String, default: "" },
     meta: { type: Schema.Types.Mixed, default: {} },
     sortOrder: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },

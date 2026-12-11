@@ -2,13 +2,40 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { PackageDefinition } from "@/models/PackageDefinition";
-import { buildDefinitionSeedDocs } from "@/lib/definitionSeed";
+import {
+  STAR_WISE_SEED,
+  buildDefinitionSeedDocs,
+} from "@/lib/definitionSeed";
 
 async function ensureDefinitions() {
-  const count = await PackageDefinition.countDocuments();
-  if (count > 0) return;
   const docs = buildDefinitionSeedDocs();
-  if (docs.length) await PackageDefinition.insertMany(docs);
+  const coreTypes = ["star", "duration", "month", "city"];
+
+  for (const def of docs.filter((d) => coreTypes.includes(d.type))) {
+    await PackageDefinition.findOneAndUpdate(
+      { type: def.type, slug: def.slug },
+      def,
+      { upsert: true, new: true },
+    );
+  }
+
+  // Remove outdated star-wise rows that are not in the UI catalog
+  const starSlugs = STAR_WISE_SEED.map((s) => s.slug);
+  await PackageDefinition.deleteMany({
+    type: "star",
+    slug: { $nin: starSlugs },
+  });
+
+  // Keep helper types if missing
+  for (const def of docs.filter(
+    (d) => d.type === "packageType" || d.type === "roomSharing",
+  )) {
+    await PackageDefinition.findOneAndUpdate(
+      { type: def.type, slug: def.slug },
+      { $setOnInsert: def },
+      { upsert: true },
+    );
+  }
 }
 
 export async function GET(request) {
@@ -37,21 +64,23 @@ export async function POST(request) {
     await requireAdmin();
     await connectDB();
     const body = await request.json();
-    if (!body.type || !body.label || !body.value) {
+    if (!body.type || !body.label) {
       return NextResponse.json(
-        { error: "type, label and value required" },
+        { error: "type and label required" },
         { status: 400 },
       );
     }
     const slug =
       body.slug ||
-      String(body.value)
+      String(body.label)
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "");
     const item = await PackageDefinition.create({
       ...body,
       slug,
+      value: body.value || body.label,
+      image: body.image || body.meta?.image || "",
       sortOrder: Number(body.sortOrder) || 0,
       isActive: body.isActive !== false,
       meta: body.meta || {},

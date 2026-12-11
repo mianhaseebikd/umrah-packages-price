@@ -233,17 +233,37 @@ export default function PackageForm({
           required
         />
         <Select
-          label="Hotel / Star category"
-          value={form.hotelCategory}
-          onChange={(v) => setField("hotelCategory", v)}
-          options={starOptions}
+          label="Star / category (Star Wise)"
+          value={form.hotelCategory || form.packageType}
+          onChange={(v) => {
+            const found = starOptions.find((o) => o.value === v || o.label === v);
+            const slug = found?.slug || "";
+            if (/star|luxury/i.test(slug) || /\d\s*star|luxury/i.test(v)) {
+              setField("hotelCategory", found?.value || v);
+              if (/luxury/i.test(slug || v)) setField("packageType", "Luxury");
+            } else {
+              setField("packageType", found?.value || v);
+              setField("hotelCategory", form.hotelCategory || "3 Star");
+            }
+          }}
+          options={starOptions.map((o) => ({
+            ...o,
+            label: o.label,
+            value: o.value,
+          }))}
           required
         />
         <Select
           label="Package type"
           value={form.packageType}
           onChange={(v) => setField("packageType", v)}
-          options={typeOptions}
+          options={
+            typeOptions.length
+              ? typeOptions
+              : starOptions.filter(
+                  (o) => !/star|luxury/i.test(o.slug || ""),
+                )
+          }
           required
         />
         <Select
