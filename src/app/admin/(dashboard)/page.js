@@ -99,14 +99,14 @@ export default function AdminDashboardPage() {
     <div className="w-full space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#222e3c]">Dashboard</h1>
-          <p className="mt-0.5 text-[12px] text-[#6c757d]">
+          <h1 className="text-base font-semibold text-[#222e3c]">Dashboard</h1>
+          <p className="mt-0.5 text-sm text-[#6c757d]">
             Full catalog + CMS control — packages, hotels, categories and pages.
           </p>
         </div>
         <Link
           href="/admin/landings"
-          className="rounded-md bg-[#3b7ddd] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#326abc]"
+          className="rounded-md bg-teal px-3 py-2 text-sm font-semibold text-white hover:bg-teal-hover"
         >
           Open categories
         </Link>
@@ -121,12 +121,12 @@ export default function AdminDashboardPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[12px] font-medium text-[#6c757d]">{label}</p>
-                <p className="mt-1.5 text-2xl font-bold tracking-tight text-[#222e3c]">
+                <p className="text-sm font-medium text-[#6c757d]">{label}</p>
+                <p className="mt-1.5 text-xl font-bold tracking-tight text-[#222e3c]">
                   {value}
                 </p>
               </div>
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#e8f1fb] text-[#3b7ddd]">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#eef6f8] text-teal">
                 <Icon className="h-4 w-4" strokeWidth={2} />
               </span>
             </div>
@@ -135,10 +135,10 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)] sm:p-5">
-        <h2 className="text-[14px] font-semibold text-[#222e3c]">
+        <h2 className="text-sm font-semibold text-[#222e3c]">
           Import all site content into DB
         </h2>
-        <p className="mt-1 max-w-3xl text-[12px] leading-5 text-[#6c757d]">
+        <p className="mt-1 max-w-3xl text-sm leading-5 text-[#6c757d]">
           Seeds all packages, hotels (with galleries), category/day/month/city
           landings, CMS pages and settings into MongoDB for full admin control.
         </p>
@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
             type="button"
             disabled={seeding}
             onClick={() => seed(false)}
-            className="rounded-md bg-[#3b7ddd] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#326abc] disabled:opacity-60"
+            className="rounded-md bg-teal px-3 py-2 text-sm font-semibold text-white hover:bg-teal-hover disabled:opacity-60"
           >
             {seeding ? "Seeding..." : "Seed / update all content"}
           </button>
@@ -155,12 +155,12 @@ export default function AdminDashboardPage() {
             type="button"
             disabled={seeding}
             onClick={() => seed(true)}
-            className="rounded-md border border-[#dce3ee] bg-white px-3 py-2 text-[12px] font-semibold text-[#3e4676] hover:bg-[#f5f7fb] disabled:opacity-60"
+            className="rounded-md border border-[#dce3ee] bg-white px-3 py-2 text-sm font-semibold text-[#3e4676] hover:bg-[#f5f7fb] disabled:opacity-60"
           >
             Reset & reseed
           </button>
         </div>
-        {message ? <p className="mt-2 text-[12px] text-teal">{message}</p> : null}
+        {message ? <p className="mt-2 text-sm text-teal">{message}</p> : null}
       </div>
     </div>
   );

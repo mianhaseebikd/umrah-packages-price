@@ -74,7 +74,7 @@ export default function CkEditorField({
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-[12px] font-semibold text-[#3e4676]">
+      <label className="block text-sm font-semibold text-[#3e4676]">
         {label}
       </label>
       <div
@@ -88,7 +88,7 @@ export default function CkEditorField({
             value={value || ""}
             onChange={(e) => onChange?.(e.target.value)}
             rows={10}
-            className="min-h-[180px] w-full resize-y border-0 px-3 py-2 text-[13px] outline-none"
+            className="min-h-[180px] w-full resize-y border-0 px-3 py-2 text-sm outline-none"
             placeholder={
               failed ? "Paste HTML content here" : "Loading CKEditor..."
             }

@@ -19,8 +19,8 @@ const TYPES = [
 ];
 
 const inputClass =
-  "h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-[13px] outline-none focus:border-[#3b7ddd]";
-const labelClass = "mb-1 block text-[12px] font-semibold text-[#3e4676]";
+  "h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-sm outline-none focus:border-teal";
+const labelClass = "mb-1 block text-sm font-semibold text-[#3e4676]";
 const cardClass =
   "rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)]";
 
@@ -113,7 +113,7 @@ export default function AdminLandingsPage() {
   if (!form) {
     return (
       <div className="space-y-4">
-        <h1 className="text-lg font-semibold text-[#222e3c]">
+        <h1 className="text-base font-semibold text-[#222e3c]">
           Categories & landings
         </h1>
         <div className="flex flex-wrap gap-2">
@@ -122,9 +122,9 @@ export default function AdminLandingsPage() {
               key={t.value}
               type="button"
               onClick={() => setType(t.value)}
-              className={`rounded-md px-3 py-1.5 text-[12px] font-semibold ${
+              className={`rounded-md px-3 py-1.5 text-sm font-semibold ${
                 type === t.value
-                  ? "bg-[#3b7ddd] text-white"
+                  ? "bg-teal text-white"
                   : "border border-[#dce3ee] bg-white text-[#3e4676]"
               }`}
             >
@@ -132,7 +132,7 @@ export default function AdminLandingsPage() {
             </button>
           ))}
         </div>
-        <p className="text-[12px] text-[#6c757d]">
+        <p className="text-sm text-[#6c757d]">
           No landings yet. Run Seed from Dashboard first.
         </p>
       </div>
@@ -143,10 +143,10 @@ export default function AdminLandingsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#222e3c]">
+          <h1 className="text-base font-semibold text-[#222e3c]">
             Categories & landings
           </h1>
-          <p className="mt-0.5 text-[12px] text-[#6c757d]">
+          <p className="mt-0.5 text-sm text-[#6c757d]">
             CMS for package categories, day-wise, months, cities and hotel
             categories. Content here drives SEO pages.
           </p>
@@ -173,9 +173,9 @@ export default function AdminLandingsPage() {
             key={t.value}
             type="button"
             onClick={() => setType(t.value)}
-            className={`rounded-md px-3 py-1.5 text-[12px] font-semibold ${
+            className={`rounded-md px-3 py-1.5 text-sm font-semibold ${
               type === t.value
-                ? "bg-[#3b7ddd] text-white"
+                ? "bg-teal text-white"
                 : "border border-[#dce3ee] bg-white text-[#3e4676]"
             }`}
           >
@@ -186,7 +186,7 @@ export default function AdminLandingsPage() {
 
       <form onSubmit={onSave} className="space-y-4">
         <div className={cardClass}>
-          <h2 className="mb-3 text-[14px] font-semibold">Page information</h2>
+          <h2 className="mb-3 text-sm font-semibold">Page information</h2>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             <label>
               <span className={labelClass}>Title</span>
@@ -234,7 +234,7 @@ export default function AdminLandingsPage() {
                 value={form.seo?.metaDescription || ""}
                 onChange={(e) => setSeo("metaDescription", e.target.value)}
                 rows={2}
-                className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-[13px] outline-none focus:border-[#3b7ddd]"
+                className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-sm outline-none focus:border-teal"
               />
             </label>
             <label className="md:col-span-2 xl:col-span-3">
@@ -243,7 +243,7 @@ export default function AdminLandingsPage() {
                 value={form.shortDescription || form.description || ""}
                 onChange={(e) => setField("shortDescription", e.target.value)}
                 rows={2}
-                className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-[13px] outline-none focus:border-[#3b7ddd]"
+                className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-sm outline-none focus:border-teal"
               />
             </label>
           </div>
@@ -269,15 +269,15 @@ export default function AdminLandingsPage() {
         </div>
 
         <div className={cardClass}>
-          <h2 className="mb-1 text-[14px] font-semibold">FAQs</h2>
-          <p className="mb-2 text-[12px] text-[#6c757d]">
+          <h2 className="mb-1 text-sm font-semibold">FAQs</h2>
+          <p className="mb-2 text-sm text-[#6c757d]">
             Question on one line, answer on next. Blank line between FAQs.
           </p>
           <textarea
             value={faqText}
             onChange={(e) => setFaqText(e.target.value)}
             rows={8}
-            className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-[13px] outline-none focus:border-[#3b7ddd]"
+            className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-sm outline-none focus:border-teal"
           />
         </div>
 
@@ -293,19 +293,19 @@ export default function AdminLandingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-[#3b7ddd] px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60"
+            className="rounded-md bg-teal px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save landing"}
           </button>
           <button
             type="button"
             onClick={onDelete}
-            className="rounded-md border border-red-200 bg-red-50 px-4 py-2 text-[13px] font-semibold text-red-700"
+            className="rounded-md border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700"
           >
             Delete
           </button>
           {message ? (
-            <p className="self-center text-[12px] text-teal">{message}</p>
+            <p className="self-center text-sm text-teal">{message}</p>
           ) : null}
         </div>
       </form>

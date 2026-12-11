@@ -39,8 +39,8 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-lg font-semibold text-[#222e3c]">Settings</h1>
-        <p className="mt-0.5 text-[12px] text-[#6c757d]">
+        <h1 className="text-base font-semibold text-[#222e3c]">Settings</h1>
+        <p className="mt-0.5 text-sm text-[#6c757d]">
           Site contact and brand details.
         </p>
       </div>
@@ -56,12 +56,12 @@ export default function AdminSettingsPage() {
           ["address", "Address"],
           ["ctaLabel", "CTA label"],
         ].map(([key, label]) => (
-          <label key={key} className={`block text-[12px] ${key === "tagline" || key === "address" ? "md:col-span-2 xl:col-span-3" : ""}`}>
+          <label key={key} className={`block text-sm ${key === "tagline" || key === "address" ? "md:col-span-2 xl:col-span-3" : ""}`}>
             <span className="mb-1 block font-semibold text-[#3e4676]">{label}</span>
             <input
               value={form[key] || ""}
               onChange={(e) => setField(key, e.target.value)}
-              className="h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-[13px] outline-none focus:border-[#3b7ddd]"
+              className="h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-sm outline-none focus:border-teal"
             />
           </label>
         ))}
@@ -70,11 +70,11 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-[#3b7ddd] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#326abc] disabled:opacity-60"
+          className="rounded-md bg-teal px-4 py-2 text-sm font-semibold text-white hover:bg-teal-hover disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save settings"}
         </button>
-        {message ? <p className="text-[12px] text-teal">{message}</p> : null}
+        {message ? <p className="text-sm text-teal">{message}</p> : null}
       </form>
     </div>
   );

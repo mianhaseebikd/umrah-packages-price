@@ -11,8 +11,8 @@ const CkEditorField = dynamic(
 );
 
 const inputClass =
-  "h-9 w-full rounded-md border border-[#dce3ee] bg-white px-2.5 text-[13px] text-[#3e4676] outline-none focus:border-[#3b7ddd]";
-const labelClass = "mb-1 block text-[12px] font-semibold text-[#3e4676]";
+  "h-9 w-full rounded-md border border-[#dce3ee] bg-white px-2.5 text-sm text-[#3e4676] outline-none focus:border-teal";
+const labelClass = "mb-1 block text-sm font-semibold text-[#3e4676]";
 const cardClass =
   "rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)]";
 
@@ -137,15 +137,15 @@ export default function AdminPagesPage() {
   }
 
   if (!page) {
-    return <p className="text-[13px] text-[#6c757d]">Loading CMS...</p>;
+    return <p className="text-sm text-[#6c757d]">Loading CMS...</p>;
   }
 
   return (
     <div className="w-full space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#222e3c]">CMS Pages</h1>
-          <p className="mt-0.5 text-[12px] text-[#6c757d]">
+          <h1 className="text-base font-semibold text-[#222e3c]">CMS Pages</h1>
+          <p className="mt-0.5 text-sm text-[#6c757d]">
             Manage H1, SEO, 3 content editors and FAQs for every site page.
           </p>
         </div>
@@ -166,7 +166,7 @@ export default function AdminPagesPage() {
 
       <form onSubmit={onSave} className="space-y-4">
         <div className={cardClass}>
-          <h2 className="mb-3 text-[14px] font-semibold text-[#222e3c]">
+          <h2 className="mb-3 text-sm font-semibold text-[#222e3c]">
             Page information
           </h2>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -211,7 +211,7 @@ export default function AdminPagesPage() {
                 value={page.seo?.metaDescription || ""}
                 onChange={(e) => setSeo("metaDescription", e.target.value)}
                 rows={2}
-                className="w-full rounded-md border border-[#dce3ee] bg-white px-2.5 py-2 text-[13px] outline-none focus:border-[#3b7ddd]"
+                className="w-full rounded-md border border-[#dce3ee] bg-white px-2.5 py-2 text-sm outline-none focus:border-teal"
               />
             </Field>
           </div>
@@ -221,14 +221,14 @@ export default function AdminPagesPage() {
                 value={page.shortDescription || ""}
                 onChange={(e) => setField("shortDescription", e.target.value)}
                 rows={2}
-                className="w-full rounded-md border border-[#dce3ee] bg-white px-2.5 py-2 text-[13px] outline-none focus:border-[#3b7ddd]"
+                className="w-full rounded-md border border-[#dce3ee] bg-white px-2.5 py-2 text-sm outline-none focus:border-teal"
               />
             </Field>
           </div>
         </div>
 
         <div className={cardClass}>
-          <h2 className="mb-3 text-[14px] font-semibold text-[#222e3c]">
+          <h2 className="mb-3 text-sm font-semibold text-[#222e3c]">
             Description 1 — main page content
           </h2>
           <CkEditorField
@@ -239,7 +239,7 @@ export default function AdminPagesPage() {
         </div>
 
         <div className={cardClass}>
-          <h2 className="mb-3 text-[14px] font-semibold text-[#222e3c]">
+          <h2 className="mb-3 text-sm font-semibold text-[#222e3c]">
             Description 2 — below CTA
           </h2>
           <CkEditorField
@@ -250,10 +250,10 @@ export default function AdminPagesPage() {
         </div>
 
         <div className={cardClass}>
-          <h2 className="mb-1 text-[14px] font-semibold text-[#222e3c]">
+          <h2 className="mb-1 text-sm font-semibold text-[#222e3c]">
             Add multiple FAQs
           </h2>
-          <p className="mb-3 text-[12px] text-[#6c757d]">
+          <p className="mb-3 text-sm text-[#6c757d]">
             Paste multiple questions and answers
           </p>
           <textarea
@@ -263,9 +263,9 @@ export default function AdminPagesPage() {
             placeholder={
               "Is Sweden a Schengen country?\nYes. A Schengen visa issued by Sweden also covers travel to other Schengen countries.\n\nHow much is the Sweden visa fee for Pakistanis?\nIt’s €90 for adults and €45 for children under 12."
             }
-            className="w-full rounded-md border border-[#dce3ee] bg-white px-3 py-2.5 text-[13px] leading-6 outline-none focus:border-[#3b7ddd]"
+            className="w-full rounded-md border border-[#dce3ee] bg-white px-3 py-2.5 text-sm leading-6 outline-none focus:border-teal"
           />
-          <p className="mt-2 text-[11px] text-[#6c757d]">
+          <p className="mt-2 text-sm text-[#6c757d]">
             Question on one line, answer on next line(s). Blank line between each
             FAQ.
           </p>
@@ -273,7 +273,7 @@ export default function AdminPagesPage() {
             <button
               type="button"
               onClick={previewFaqs}
-              className="rounded-md border border-[#dce3ee] bg-white px-3 py-2 text-[12px] font-semibold text-[#3e4676] hover:bg-[#f5f7fb]"
+              className="rounded-md border border-[#dce3ee] bg-white px-3 py-2 text-sm font-semibold text-[#3e4676] hover:bg-[#f5f7fb]"
             >
               Preview below
             </button>
@@ -281,7 +281,7 @@ export default function AdminPagesPage() {
           {faqPreview.length ? (
             <div className="mt-3 space-y-2 rounded-md border border-[#e7ebf3] bg-[#f8fafc] p-3">
               {faqPreview.map((item, idx) => (
-                <div key={`${item.q}-${idx}`} className="text-[12px]">
+                <div key={`${item.q}-${idx}`} className="text-sm">
                   <p className="font-semibold text-[#222e3c]">Q: {item.q}</p>
                   <p className="mt-0.5 text-[#6c757d]">A: {item.a}</p>
                 </div>
@@ -291,7 +291,7 @@ export default function AdminPagesPage() {
         </div>
 
         <div className={cardClass}>
-          <h2 className="mb-3 text-[14px] font-semibold text-[#222e3c]">
+          <h2 className="mb-3 text-sm font-semibold text-[#222e3c]">
             Description 3 — below inquiry form
           </h2>
           <CkEditorField
@@ -305,12 +305,12 @@ export default function AdminPagesPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-[#3b7ddd] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#326abc] disabled:opacity-60"
+            className="rounded-md bg-teal px-4 py-2 text-sm font-semibold text-white hover:bg-teal-hover disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save page"}
           </button>
           {message ? (
-            <p className="text-[12px] font-medium text-teal">{message}</p>
+            <p className="text-sm font-medium text-teal">{message}</p>
           ) : null}
         </div>
       </form>

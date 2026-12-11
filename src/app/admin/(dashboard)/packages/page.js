@@ -39,7 +39,7 @@ const emptyForm = {
 };
 
 const inputClass =
-  "h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-[13px] outline-none focus:border-[#3b7ddd]";
+  "h-9 w-full rounded-md border border-[#dce3ee] px-2.5 text-sm outline-none focus:border-teal";
 
 export default function AdminPackagesPage() {
   const [items, setItems] = useState([]);
@@ -139,8 +139,8 @@ export default function AdminPackagesPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-semibold text-[#222e3c]">Packages</h1>
-        <p className="mt-0.5 text-[12px] text-[#6c757d]">
+        <h1 className="text-base font-semibold text-[#222e3c]">Packages</h1>
+        <p className="mt-0.5 text-sm text-[#6c757d]">
           Full package CRUD — criteria, detail content and FAQs. Detail pages
           generate from this data.
         </p>
@@ -150,7 +150,7 @@ export default function AdminPackagesPage() {
         onSubmit={onSave}
         className="space-y-4 rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)]"
       >
-        <h2 className="text-[14px] font-semibold text-[#222e3c]">
+        <h2 className="text-sm font-semibold text-[#222e3c]">
           {editingId ? "Edit package" : "Add package"}
         </h2>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -176,7 +176,7 @@ export default function AdminPackagesPage() {
             ["tagline", "Tagline"],
             ["sortOrder", "Sort order"],
           ].map(([key, label]) => (
-            <label key={key} className="block text-[12px]">
+            <label key={key} className="block text-sm">
               <span className="mb-1 block font-semibold text-[#3e4676]">
                 {label}
               </span>
@@ -188,7 +188,7 @@ export default function AdminPackagesPage() {
               />
             </label>
           ))}
-          <label className="block text-[12px]">
+          <label className="block text-sm">
             <span className="mb-1 block font-semibold text-[#3e4676]">
               Price / person
             </span>
@@ -200,7 +200,7 @@ export default function AdminPackagesPage() {
               required
             />
           </label>
-          <label className="block text-[12px]">
+          <label className="block text-sm">
             <span className="mb-1 block font-semibold text-[#3e4676]">
               Original price
             </span>
@@ -211,7 +211,7 @@ export default function AdminPackagesPage() {
               className={inputClass}
             />
           </label>
-          <label className="block text-[12px] md:col-span-2 xl:col-span-3">
+          <label className="block text-sm md:col-span-2 xl:col-span-3">
             <span className="mb-1 block font-semibold text-[#3e4676]">
               Includes (comma separated)
             </span>
@@ -223,7 +223,7 @@ export default function AdminPackagesPage() {
           </label>
         </div>
 
-        <div className="flex flex-wrap gap-4 text-[12px]">
+        <div className="flex flex-wrap gap-4 text-sm">
           <label className="inline-flex items-center gap-2">
             <input
               type="checkbox"
@@ -249,14 +249,14 @@ export default function AdminPackagesPage() {
         />
 
         <div>
-          <span className="mb-1 block text-[12px] font-semibold text-[#3e4676]">
+          <span className="mb-1 block text-sm font-semibold text-[#3e4676]">
             FAQs (paste Q/A)
           </span>
           <textarea
             value={faqText}
             onChange={(e) => setFaqText(e.target.value)}
             rows={7}
-            className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-[13px] outline-none focus:border-[#3b7ddd]"
+            className="w-full rounded-md border border-[#dce3ee] px-2.5 py-2 text-sm outline-none focus:border-teal"
             placeholder={"Question?\nAnswer\n\nNext question?\nNext answer"}
           />
         </div>
@@ -265,7 +265,7 @@ export default function AdminPackagesPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-[#3b7ddd] px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60"
+            className="rounded-md bg-teal px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
           >
             {saving
               ? "Saving..."
@@ -277,23 +277,23 @@ export default function AdminPackagesPage() {
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-md border border-[#dce3ee] px-4 py-2 text-[13px] font-semibold"
+              className="rounded-md border border-[#dce3ee] px-4 py-2 text-sm font-semibold"
             >
               Cancel
             </button>
           ) : null}
         </div>
-        {message ? <p className="text-[12px] text-teal">{message}</p> : null}
+        {message ? <p className="text-sm text-teal">{message}</p> : null}
       </form>
 
       <div className="overflow-hidden rounded-lg border border-[#e7ebf3] bg-white shadow-[0_1px_2px_rgba(34,46,60,0.04)]">
         <div className="border-b border-[#e7ebf3] px-4 py-3">
-          <h2 className="text-[14px] font-semibold text-[#222e3c]">
+          <h2 className="text-sm font-semibold text-[#222e3c]">
             All packages ({items.length})
           </h2>
         </div>
         {loading ? (
-          <p className="p-4 text-[12px] text-[#6c757d]">Loading...</p>
+          <p className="p-4 text-sm text-[#6c757d]">Loading...</p>
         ) : (
           <div className="divide-y divide-[#e7ebf3]">
             {items.map((item) => (
@@ -302,10 +302,10 @@ export default function AdminPackagesPage() {
                 className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-[13px] font-semibold text-[#222e3c]">
+                  <p className="text-sm font-semibold text-[#222e3c]">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 text-[12px] text-[#6c757d]">
+                  <p className="mt-0.5 text-sm text-[#6c757d]">
                     {item.duration} · {item.departureCity} · Rs{" "}
                     {Number(item.pricePerPerson).toLocaleString("en-PK")}
                     {!item.isActive ? " · Inactive" : ""}
@@ -315,14 +315,14 @@ export default function AdminPackagesPage() {
                   <button
                     type="button"
                     onClick={() => startEdit(item)}
-                    className="rounded-md bg-[#e8f1fb] px-3 py-1.5 text-[12px] font-medium text-[#3b7ddd]"
+                    className="rounded-md bg-[#eef6f8] px-3 py-1.5 text-sm font-medium text-teal"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => onDelete(item._id)}
-                    className="rounded-md bg-red-50 px-3 py-1.5 text-[12px] font-medium text-red-700"
+                    className="rounded-md bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700"
                   >
                     Delete
                   </button>
