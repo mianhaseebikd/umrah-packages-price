@@ -250,12 +250,15 @@ export async function getDbLandingBySeoSlug(seoSlug) {
             })
           : [];
 
+      const plain = toPlain(landing);
       return {
-        ...toPlain(landing),
+        ...plain,
         type: landing.type === "package-category" ? "category" : landing.type,
+        description:
+          plain.shortDescription || plain.description || plain.intro || "",
         packages: filteredPackages,
         hotels: filteredHotels,
-        contentHtml: landing.contentHtml || landing.description1 || "",
+        contentHtml: plain.contentHtml || plain.description1 || "",
       };
     }
   } catch {

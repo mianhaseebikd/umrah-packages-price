@@ -9,7 +9,6 @@ import UmrahCta from "@/components/umrah/UmrahCta";
 import GuideFaqs from "@/components/guides/GuideFaqs";
 import UmrahCategoryContent from "@/components/umrah/UmrahCategoryContent";
 import PostInquiryContent from "@/components/ui/PostInquiryContent";
-import PageContent from "@/components/ui/PageContent";
 import RouteFallback from "@/components/ui/RouteFallback";
 import { packagePostInquiryHtml } from "@/lib/postInquiryContent";
 import { getPackageSlug, UMRAH_PACKAGES } from "@/lib/packages";
@@ -57,9 +56,6 @@ async function PackageDetailContentPage({ params }) {
     <>
       <PackageDetailHero detail={detail} />
       <PackageDetailContent detail={detail} />
-      {detail.contentHtml ? (
-        <PageContent html={detail.contentHtml} className="bg-white" />
-      ) : null}
       <UmrahCategoryContent category={detail} />
       <UmrahMonthContent />
       <PackageWhyChoose detail={detail} />
