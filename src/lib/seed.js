@@ -4,12 +4,15 @@ import { AdminUser } from "@/models/AdminUser";
 import { Package } from "@/models/Package";
 import { Page } from "@/models/Page";
 import { Setting } from "@/models/Setting";
+import { Hotel } from "@/models/Hotel";
+import { CmsLanding } from "@/models/CmsLanding";
 import { CMS_PAGE_DEFS } from "@/lib/cmsPageDefaults";
 import {
-  SEED_HOME_PAGE,
-  SEED_PACKAGES,
-  SEED_SETTINGS,
-} from "@/lib/seedData";
+  buildHotelSeedDocs,
+  buildLandingSeedDocs,
+  buildPackageSeedDocs,
+} from "@/lib/catalogSeed";
+import { SEED_HOME_PAGE, SEED_SETTINGS } from "@/lib/seedData";
 
 export async function runSeed({ reset = false } = {}) {
   await connectDB();
@@ -33,13 +36,34 @@ export async function runSeed({ reset = false } = {}) {
     await Package.deleteMany({});
     await Page.deleteMany({});
     await Setting.deleteMany({});
+    await Hotel.deleteMany({});
+    await CmsLanding.deleteMany({});
   }
 
-  for (const pkg of SEED_PACKAGES) {
-    await Package.findOneAndUpdate({ slug: pkg.slug }, pkg, {
+  const packageDocs = buildPackageSeedDocs();
+  for (const pkg of packageDocs) {
+    await Package.findOneAndUpdate(
+      { $or: [{ slug: pkg.slug }, { legacyId: pkg.legacyId }] },
+      pkg,
+      { upsert: true, new: true },
+    );
+  }
+
+  const hotelDocs = buildHotelSeedDocs();
+  for (const hotel of hotelDocs) {
+    await Hotel.findOneAndUpdate({ slug: hotel.slug }, hotel, {
       upsert: true,
       new: true,
     });
+  }
+
+  const landingDocs = buildLandingSeedDocs();
+  for (const landing of landingDocs) {
+    await CmsLanding.findOneAndUpdate(
+      { seoSlug: landing.seoSlug },
+      landing,
+      { upsert: true, new: true },
+    );
   }
 
   const homeDef = CMS_PAGE_DEFS.find((p) => p.slug === "home");
@@ -73,7 +97,9 @@ export async function runSeed({ reset = false } = {}) {
 
   return {
     adminEmail: email,
-    packages: SEED_PACKAGES.length,
+    packages: packageDocs.length,
+    hotels: hotelDocs.length,
+    landings: landingDocs.length,
     pages: CMS_PAGE_DEFS.length,
   };
 }

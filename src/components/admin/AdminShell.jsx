@@ -6,9 +6,11 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
+  Building2,
   ExternalLink,
   FileText,
   LayoutDashboard,
+  Layers,
   LogOut,
   Menu,
   Package,
@@ -21,6 +23,8 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/admin", label: "Dashboard", Icon: LayoutDashboard },
   { href: "/admin/packages", label: "Packages", Icon: Package },
+  { href: "/admin/hotels", label: "Hotels", Icon: Building2 },
+  { href: "/admin/landings", label: "Categories", Icon: Layers },
   { href: "/admin/pages", label: "CMS Pages", Icon: FileText },
   { href: "/admin/settings", label: "Settings", Icon: Settings },
 ];

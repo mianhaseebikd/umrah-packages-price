@@ -2,23 +2,34 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FileText, Package, Settings } from "lucide-react";
+import { Building2, FileText, Layers, Package, Settings } from "lucide-react";
 
 export default function AdminDashboardPage() {
-  const [stats, setStats] = useState({ packages: 0, pages: 0 });
+  const [stats, setStats] = useState({
+    packages: 0,
+    pages: 0,
+    hotels: 0,
+    landings: 0,
+  });
   const [seeding, setSeeding] = useState(false);
   const [message, setMessage] = useState("");
 
   async function load() {
-    const [packagesRes, pagesRes] = await Promise.all([
+    const [packagesRes, pagesRes, hotelsRes, landingsRes] = await Promise.all([
       fetch("/api/admin/packages"),
       fetch("/api/admin/pages"),
+      fetch("/api/admin/hotels"),
+      fetch("/api/admin/landings"),
     ]);
     const packagesData = await packagesRes.json();
     const pagesData = await pagesRes.json();
+    const hotelsData = await hotelsRes.json();
+    const landingsData = await landingsRes.json();
     setStats({
       packages: packagesData.items?.length || 0,
       pages: pagesData.items?.length || 0,
+      hotels: hotelsData.items?.length || 0,
+      landings: landingsData.items?.length || 0,
     });
   }
 
@@ -41,7 +52,7 @@ export default function AdminDashboardPage() {
         return;
       }
       setMessage(
-        `Seeded ${data.packages} packages + ${data.pages || "CMS"} pages.`,
+        `Seeded ${data.packages} packages, ${data.hotels} hotels, ${data.landings} category pages, ${data.pages} CMS pages.`,
       );
       await load();
     } catch {
@@ -57,21 +68,30 @@ export default function AdminDashboardPage() {
       value: stats.packages,
       href: "/admin/packages",
       Icon: Package,
-      hint: "Live package listings",
     },
     {
-      label: "Total CMS pages",
+      label: "Total hotels",
+      value: stats.hotels,
+      href: "/admin/hotels",
+      Icon: Building2,
+    },
+    {
+      label: "Category pages",
+      value: stats.landings,
+      href: "/admin/landings",
+      Icon: Layers,
+    },
+    {
+      label: "CMS pages",
       value: stats.pages,
       href: "/admin/pages",
       Icon: FileText,
-      hint: "Editable site pages",
     },
     {
       label: "Settings",
       value: "Site",
       href: "/admin/settings",
       Icon: Settings,
-      hint: "Contact & brand config",
     },
   ];
 
@@ -81,19 +101,19 @@ export default function AdminDashboardPage() {
         <div>
           <h1 className="text-lg font-semibold text-[#222e3c]">Dashboard</h1>
           <p className="mt-0.5 text-[12px] text-[#6c757d]">
-            Manage live Umrah content for the public website.
+            Full catalog + CMS control — packages, hotels, categories and pages.
           </p>
         </div>
         <Link
-          href="/admin/pages"
+          href="/admin/landings"
           className="rounded-md bg-[#3b7ddd] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#326abc]"
         >
-          Open CMS Pages
+          Open categories
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {cards.map(({ label, value, href, Icon, hint }) => (
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        {cards.map(({ label, value, href, Icon }) => (
           <Link
             key={label}
             href={href}
@@ -105,7 +125,6 @@ export default function AdminDashboardPage() {
                 <p className="mt-1.5 text-2xl font-bold tracking-tight text-[#222e3c]">
                   {value}
                 </p>
-                <p className="mt-1 text-[11px] text-[#6c757d]">{hint}</p>
               </div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#e8f1fb] text-[#3b7ddd]">
                 <Icon className="h-4 w-4" strokeWidth={2} />
@@ -117,11 +136,11 @@ export default function AdminDashboardPage() {
 
       <div className="rounded-lg border border-[#e7ebf3] bg-white p-4 shadow-[0_1px_2px_rgba(34,46,60,0.04)] sm:p-5">
         <h2 className="text-[14px] font-semibold text-[#222e3c]">
-          Import researched content
+          Import all site content into DB
         </h2>
         <p className="mt-1 max-w-3xl text-[12px] leading-5 text-[#6c757d]">
-          Loads packages and CMS pages (Home, About, Contact, Umrah, Hotels,
-          Guides, Terms, Privacy) with H1, SEO, editors and FAQs.
+          Seeds all packages, hotels (with galleries), category/day/month/city
+          landings, CMS pages and settings into MongoDB for full admin control.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button
@@ -130,7 +149,7 @@ export default function AdminDashboardPage() {
             onClick={() => seed(false)}
             className="rounded-md bg-[#3b7ddd] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#326abc] disabled:opacity-60"
           >
-            {seeding ? "Seeding..." : "Seed / update content"}
+            {seeding ? "Seeding..." : "Seed / update all content"}
           </button>
           <button
             type="button"

@@ -2,25 +2,34 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import HotelDetailPage from "@/components/hotels/HotelDetailPage";
 import RouteFallback from "@/components/ui/RouteFallback";
-import { HOTELS, getHotelBySlug } from "@/lib/hotels";
+import { HOTELS } from "@/lib/hotels";
+import { getDbHotelBySlug, getDbHotels } from "@/lib/dbCatalog";
 
-export function generateStaticParams() {
-  return HOTELS.map((hotel) => ({ slug: hotel.slug }));
+export async function generateStaticParams() {
+  try {
+    const hotels = await getDbHotels({ includeInactive: true });
+    return hotels.map((hotel) => ({ slug: hotel.slug }));
+  } catch {
+    return HOTELS.map((hotel) => ({ slug: hotel.slug }));
+  }
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const hotel = getHotelBySlug(slug);
+  const hotel = await getDbHotelBySlug(slug);
   if (!hotel) return { title: "Hotel | UmrahPackagePrice.pk" };
   return {
-    title: `${hotel.name} Umrah Hotel | UmrahPackagePrice.pk`,
-    description: hotel.description,
+    title:
+      hotel.seo?.metaTitle ||
+      `${hotel.name} Umrah Hotel | UmrahPackagePrice.pk`,
+    description: hotel.seo?.metaDescription || hotel.description,
+    keywords: hotel.seo?.metaKeywords || undefined,
   };
 }
 
 async function HotelPageContent({ params }) {
   const { slug } = await params;
-  const hotel = getHotelBySlug(slug);
+  const hotel = await getDbHotelBySlug(slug);
   if (!hotel) notFound();
   return <HotelDetailPage hotel={hotel} />;
 }

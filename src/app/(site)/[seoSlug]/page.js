@@ -4,6 +4,7 @@ import UmrahCategoryPage from "@/components/umrah/UmrahCategoryPage";
 import HotelCategoryPage from "@/components/hotels/HotelCategoryPage";
 import RouteFallback from "@/components/ui/RouteFallback";
 import { getAllSeoStaticParams, getSeoPage } from "@/lib/seoRoutes";
+import { getDbLandingBySeoSlug } from "@/lib/dbCatalog";
 
 export function generateStaticParams() {
   return getAllSeoStaticParams();
@@ -11,26 +12,37 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { seoSlug } = await params;
-  const page = getSeoPage(seoSlug);
-  if (!page?.category) {
+  const category = await getDbLandingBySeoSlug(seoSlug);
+  if (!category) {
     return { title: "Umrah Package | UmrahPackagePrice.pk" };
   }
   return {
-    title: `${page.category.heroTitle} | UmrahPackagePrice.pk`,
-    description: page.category.description,
+    title:
+      category.seo?.metaTitle ||
+      `${category.heroTitle || category.title} | UmrahPackagePrice.pk`,
+    description:
+      category.seo?.metaDescription ||
+      category.shortDescription ||
+      category.description,
+    keywords: category.seo?.metaKeywords || undefined,
   };
 }
 
 async function SeoLandingContent({ params }) {
   const { seoSlug } = await params;
-  const page = getSeoPage(seoSlug);
-  if (!page?.category) notFound();
+  const category = await getDbLandingBySeoSlug(seoSlug);
+  if (!category) notFound();
 
-  if (page.kind === "hotel-category") {
-    return <HotelCategoryPage category={page.category} />;
+  const kind =
+    category.type === "hotel-category"
+      ? "hotel-category"
+      : getSeoPage(seoSlug)?.kind || "umrah";
+
+  if (kind === "hotel-category" || category.type === "hotel-category") {
+    return <HotelCategoryPage category={category} />;
   }
 
-  return <UmrahCategoryPage category={page.category} />;
+  return <UmrahCategoryPage category={category} />;
 }
 
 export default function SeoLandingPage({ params }) {
