@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-[#6c757d]">{label}</p>
-                <p className="mt-1.5 text-xl font-bold tracking-tight text-[#222e3c]">
+                <p className="admin-stat mt-1.5 font-bold tracking-tight text-[#222e3c]">
                   {value}
                 </p>
               </div>

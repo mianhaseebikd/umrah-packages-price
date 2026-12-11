@@ -73,27 +73,46 @@ a.hover\:text-white:hover {
   color: #fff;
 }
 
-/* Admin panel: one consistent type scale (14px base) */
+/* Admin panel: compact, one consistent type scale */
 .admin-ui {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
-.admin-ui h1 {
-  font-size: 1rem;
+.admin-ui :where(p, span, label, a, li, td, th, small) {
+  font-size: 12px;
+}
+
+.admin-ui :where(input, select, textarea, button) {
+  font-size: 12px !important;
   line-height: 1.4;
 }
 
-.admin-ui h2 {
-  font-size: 0.875rem;
-  line-height: 1.4;
+.admin-ui :where(h1) {
+  font-size: 15px !important;
+  line-height: 1.35;
 }
 
-.admin-ui input,
-.admin-ui select,
-.admin-ui textarea,
-.admin-ui button {
-  font-size: 14px;
+.admin-ui :where(h2) {
+  font-size: 13px !important;
+  line-height: 1.35;
+}
+
+.admin-ui .text-xs,
+.admin-ui .text-sm,
+.admin-ui .text-base {
+  font-size: 12px !important;
+}
+
+.admin-ui h1.text-base {
+  font-size: 15px !important;
+}
+
+.admin-ui .text-xl,
+.admin-ui .text-2xl,
+.admin-ui .admin-stat {
+  font-size: 18px !important;
+  line-height: 1.2;
 }
 
 button,

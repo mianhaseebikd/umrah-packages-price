@@ -114,7 +114,7 @@ export default function AdminShell({ children, user }) {
   }
 
   return (
-    <div className="admin-ui flex min-h-screen w-full bg-[#eef2f6] font-sans text-sm text-navy">
+    <div className="admin-ui flex min-h-screen w-full bg-[#eef2f6] font-sans text-navy">
       <aside
         className={cn(
           "sticky top-0 hidden h-screen shrink-0 flex-col bg-[#0f1c2e] text-white transition-[width] duration-200 md:flex",
@@ -144,7 +144,7 @@ export default function AdminShell({ children, user }) {
                 href={href}
                 title={label}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                   active
                     ? "bg-teal text-white"
                     : "text-white/75 hover:bg-white/8 hover:text-white",
@@ -175,7 +175,7 @@ export default function AdminShell({ children, user }) {
             <input
               type="search"
               placeholder="Search admin..."
-              className="h-9 w-full rounded-md border border-[#d7e0ea] bg-[#eef2f6] pr-3 pl-9 text-sm outline-none focus:border-teal"
+              className="h-8 w-full rounded-md border border-[#d7e0ea] bg-[#eef2f6] pr-3 pl-9 text-sm outline-none focus:border-teal"
             />
           </div>
 
@@ -183,7 +183,7 @@ export default function AdminShell({ children, user }) {
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#d7e0ea] bg-white px-3 py-2 text-sm font-medium text-navy hover:border-teal hover:text-teal"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#d7e0ea] bg-white px-2.5 py-1.5 text-sm font-medium text-navy hover:border-teal hover:text-teal"
             >
               View site
               <ExternalLink className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export default function AdminShell({ children, user }) {
                 key={href}
                 href={href}
                 className={cn(
-                  "whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium",
+                  "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium",
                   active
                     ? "bg-teal text-white"
                     : "text-white/75 hover:bg-white/10 hover:text-white",
